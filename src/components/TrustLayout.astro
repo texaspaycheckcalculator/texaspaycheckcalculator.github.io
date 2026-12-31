@@ -68,14 +68,13 @@ const schema = [
 
 <BaseLayout title={title} description={description} path={path} ogImage="/og/default.png" schema={schema}>
   <section class="trust-hero">
-    <div class="trust-glow" aria-hidden="true"></div>
     <div class="container trust-container">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{h1}</span>
       </nav>
-      <p class="trust-eyebrow">{eyebrow}</p>
+      <p class="trust-eyebrow"><span class="trust-mark" aria-hidden="true"></span>{eyebrow}</p>
       <h1>{h1}</h1>
       <p class="trust-lead">{lead}</p>
     </div>
@@ -97,7 +96,7 @@ const schema = [
         <a class="btn btn--primary" href="/#calculator">
           Open the calculator
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" />
           </svg>
         </a>
       </div>
@@ -108,36 +107,40 @@ const schema = [
 <style>
   .trust-hero {
     position: relative;
-    padding: 26px 0 8px;
+    padding: 24px 0 12px;
+    overflow-x: clip;
   }
 
-  .trust-glow {
+  .trust-hero::before {
+    content: '';
     position: absolute;
-    top: -180px;
-    left: 50%;
-    width: min(1100px, 110vw);
-    height: 520px;
-    transform: translateX(-50%);
-    background:
-      radial-gradient(ellipse 45% 55% at 70% 30%, rgba(23, 164, 122, 0.13) 0%, rgba(23, 164, 122, 0) 70%),
-      radial-gradient(ellipse 35% 45% at 25% 20%, rgba(242, 184, 75, 0.12) 0%, rgba(242, 184, 75, 0) 72%);
-    pointer-events: none;
+    inset: 0;
     z-index: -1;
+    background-image:
+      linear-gradient(rgba(20, 24, 28, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 24, 28, 0.045) 1px, transparent 1px);
+    background-size: 100% 32px, 48px 100%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 68%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 68%, transparent 100%);
+    pointer-events: none;
   }
 
   .trust-container {
-    width: min(calc(100% - 40px), 900px);
+    width: min(calc(100% - 48px), 900px);
   }
 
   .crumbs {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
+    gap: 7px;
+    margin-bottom: 18px;
     color: var(--muted);
-    font-size: 0.79rem;
-    font-weight: 550;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .crumbs a {
@@ -146,43 +149,50 @@ const schema = [
   }
 
   .crumbs a:hover {
-    color: var(--brand-dark);
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
   }
 
   .crumbs [aria-current='page'] {
-    color: var(--ink-2);
-    font-weight: 650;
+    color: var(--ink);
+    font-weight: 600;
   }
 
   .trust-eyebrow {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 7px;
-    margin: 0 0 10px;
-    padding: 5px 11px;
-    border: 1px solid #cfe6dc;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.72);
-    color: var(--brand-dark);
-    font-family: var(--font-display);
-    font-size: 0.7rem;
-    font-weight: 750;
-    letter-spacing: 0.035em;
-    line-height: 1.35;
+    margin: 0 0 13px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .trust-mark {
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
   }
 
   .trust-hero h1 {
-    font-size: clamp(2rem, 4vw, 2.85rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.038em;
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 4.8vw, 3.7rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    color: var(--ink);
   }
 
   .trust-lead {
-    max-width: 750px;
-    margin: 12px 0 22px;
+    max-width: 730px;
+    margin: 14px 0 22px;
     color: var(--ink-2);
-    font-size: 1.03rem;
+    font-size: 1.04rem;
     line-height: 1.65;
   }
 
@@ -192,35 +202,41 @@ const schema = [
 
   .trust-card {
     padding: 30px 34px;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: #fff;
-    box-shadow: var(--shadow-sm);
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    background: var(--card);
+    box-shadow: 7px 7px 0 var(--ink);
   }
 
   .trust-card :global(.prose h2) {
-    margin-top: 2rem;
+    margin-top: 2.1rem;
     margin-bottom: 0.75rem;
-    padding-top: 0.2rem;
-    font-size: 1.42rem;
-    font-weight: 800;
-    letter-spacing: -0.022em;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line-strong);
+    font-family: var(--font-display);
+    font-size: 1.46rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
     color: var(--ink);
     scroll-margin-top: calc(var(--header-h) + 22px);
   }
 
   .trust-card :global(.prose h2:first-child) {
     margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 
   .trust-card :global(.prose h3) {
-    margin-top: 1.5rem;
-    font-size: 1.1rem;
+    margin-top: 1.6rem;
+    font-size: 1.12rem;
   }
 
-  .trust-card :global(.prose p:first-child) {
+  .trust-card :global(.prose > p:first-child) {
     color: var(--ink-2);
-    font-size: 1.06rem;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    line-height: 1.58;
   }
 
   .trust-footer-card {
@@ -229,19 +245,20 @@ const schema = [
     justify-content: space-between;
     gap: 18px 28px;
     flex-wrap: wrap;
-    margin-top: 18px;
-    padding: 20px 24px;
-    border: 1px solid #cfe6dc;
-    border-radius: 20px;
-    background: linear-gradient(135deg, #f0faf5 0%, #ffffff 70%);
+    margin-top: 22px;
+    padding: 18px 22px;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    background: var(--paper-2);
   }
 
   .trust-footer-card strong {
     display: block;
     margin-bottom: 3px;
     font-family: var(--font-display);
-    font-size: 1.02rem;
-    font-weight: 800;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--ink);
   }
 
@@ -261,22 +278,32 @@ const schema = [
       width: min(calc(100% - 28px), 900px);
     }
 
+    .crumbs {
+      margin-bottom: 13px;
+      font-size: 0.57rem;
+    }
+
+    .trust-eyebrow {
+      margin-bottom: 10px;
+      font-size: 0.58rem;
+    }
+
     .trust-lead {
-      margin-bottom: 16px;
+      margin: 12px 0 17px;
       font-size: 0.97rem;
     }
 
     .trust-card {
       padding: 20px 17px;
-      border-radius: 20px;
+      box-shadow: 4px 4px 0 var(--ink);
     }
 
     .trust-card :global(.prose h2) {
-      font-size: 1.28rem;
+      font-size: 1.3rem;
     }
 
     .trust-footer-card {
-      padding: 18px 16px;
+      padding: 16px 15px;
     }
   }
 </style>

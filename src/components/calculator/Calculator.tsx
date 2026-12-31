@@ -117,7 +117,10 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
   useEffect(() => {
     const onScroll = () => {
       const rect = resultRef.current?.getBoundingClientRect();
-      setShowMobileBar(Boolean(rect && rect.bottom < 70));
+      const rootRect = resultRef.current?.closest('.calc-root')?.getBoundingClientRect();
+      setShowMobileBar(
+        Boolean(rect && rootRect && rect.bottom < 70 && rootRect.bottom > 150),
+      );
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });

@@ -8,20 +8,22 @@ const { light = false } = Astro.props;
 <a href="/" class:list={['brand', { 'brand--light': light }]}>
   <span class="brand-mark" aria-hidden="true">
     <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
-      <rect width="38" height="38" rx="12" fill="currentColor" />
-      <path d="M11 12.5h16M11 18.5h9.5M11 24.5h6.5" stroke="white" stroke-width="2.3" stroke-linecap="round" />
-      <circle cx="25.5" cy="24.5" r="6.2" fill="#F2B84B" />
-      <path d="M22.9 24.6l1.8 1.8 3.3-3.6" stroke="#0B1F2A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      <rect width="38" height="38" rx="3" fill="currentColor" />
+      <path d="M9 11.5h20M9 18h10.5M9 24.5h7.5" stroke="var(--mark-lines, #F3EEE3)" stroke-width="2.2" stroke-linecap="square" />
+      <circle cx="25.5" cy="25" r="6.4" fill="#D84A24" />
+      <path d="M22.7 25.1l1.9 1.9 3.5-4" stroke="var(--mark-check, #F3EEE3)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
   </span>
   <span class="brand-copy">
     <span class="brand-name">Texas Paycheck Calculator</span>
-    <span class="brand-sub">2027 take-home estimates</span>
+    <span class="brand-sub">The Paycheck Desk · Tax Year 2027</span>
   </span>
 </a>
 
 <style>
   .brand {
+    --mark-lines: #f3eee3;
+    --mark-check: #f3eee3;
     display: inline-flex;
     align-items: center;
     gap: 11px;
@@ -33,7 +35,7 @@ const { light = false } = Astro.props;
   .brand-mark {
     display: grid;
     place-items: center;
-    color: var(--brand);
+    color: var(--ink);
     flex-shrink: 0;
   }
 
@@ -50,48 +52,59 @@ const { light = false } = Astro.props;
 
   .brand-name {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1rem;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    font-size: 1.04rem;
+    letter-spacing: -0.015em;
     color: var(--ink);
     white-space: nowrap;
   }
 
   .brand-sub {
-    margin-top: 3px;
-    font-size: 0.69rem;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.57rem;
     font-weight: 600;
-    letter-spacing: 0.045em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
     white-space: nowrap;
   }
 
+  .brand--light {
+    --mark-lines: #14181c;
+    --mark-check: #f3eee3;
+  }
+
   .brand--light .brand-name {
-    color: #fff;
+    color: var(--paper);
   }
 
   .brand--light .brand-sub {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(243, 238, 227, 0.58);
   }
 
   .brand--light .brand-mark {
-    color: var(--brand-bright);
+    color: var(--paper);
   }
 
   @media (max-width: 520px) {
+    .brand {
+      gap: 9px;
+    }
+
     .brand-mark svg {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
     }
 
     .brand-name {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .brand-sub {
-      font-size: 0.61rem;
-      letter-spacing: 0.035em;
+      margin-top: 3px;
+      font-size: 0.5rem;
+      letter-spacing: 0.075em;
     }
   }
 </style>

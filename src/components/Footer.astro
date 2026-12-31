@@ -6,7 +6,6 @@ const year = SITE.taxYear;
 ---
 
 <footer class="site-footer">
-  <div class="footer-glow" aria-hidden="true"></div>
   <div class="container footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -16,11 +15,11 @@ const year = SITE.taxYear;
         </p>
         <div class="footer-trust">
           <span class="footer-trust-item">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.2l2.8 2.8 6.2-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.2l2.8 2.8 6.2-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter" /></svg>
             Official 2027 sources
           </span>
           <span class="footer-trust-item">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.2l2.8 2.8 6.2-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.2l2.8 2.8 6.2-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter" /></svg>
             No signup required
           </span>
         </div>
@@ -67,8 +66,9 @@ const year = SITE.taxYear;
     position: relative;
     overflow: hidden;
     margin-top: 80px;
-    background: #0b1f2a;
-    color: rgba(255, 255, 255, 0.72);
+    background: var(--ink);
+    color: rgba(243, 238, 227, 0.72);
+    border-top: 4px solid var(--accent);
     content-visibility: auto;
     contain-intrinsic-size: auto 560px;
   }
@@ -79,26 +79,15 @@ const year = SITE.taxYear;
     }
   }
 
-  .footer-glow {
-    position: absolute;
-    top: -240px;
-    right: -120px;
-    width: 620px;
-    height: 620px;
-    border-radius: 999px;
-    background: radial-gradient(circle, rgba(23, 164, 122, 0.24) 0%, rgba(23, 164, 122, 0) 66%);
-    pointer-events: none;
-  }
-
   .footer-inner {
     position: relative;
-    padding-top: 58px;
-    padding-bottom: 26px;
+    padding-top: 48px;
+    padding-bottom: 24px;
   }
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.35fr 1.3fr 0.9fr 1.05fr;
+    grid-template-columns: 1.35fr 1.25fr 0.95fr 1.05fr;
     gap: 40px;
   }
 
@@ -108,7 +97,7 @@ const year = SITE.taxYear;
 
   .footer-tagline {
     max-width: 330px;
-    color: rgba(255, 255, 255, 0.67);
+    color: rgba(243, 238, 227, 0.68);
     font-size: 0.9rem;
     line-height: 1.65;
   }
@@ -124,24 +113,29 @@ const year = SITE.taxYear;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #9fe3cd;
-    font-size: 0.78rem;
+    color: var(--accent-light);
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
     font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
   }
 
   .footer-heading {
     margin-bottom: 14px;
-    color: #fff;
-    font-family: var(--font-display);
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.09em;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(243, 238, 227, 0.24);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
   .footer-links {
     display: grid;
-    gap: 9px;
+    gap: 8px;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -149,11 +143,11 @@ const year = SITE.taxYear;
 
   .footer-links--two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 18px;
+    column-gap: 16px;
   }
 
   .footer-links a {
-    color: rgba(255, 255, 255, 0.73);
+    color: rgba(243, 238, 227, 0.78);
     font-size: 0.86rem;
     line-height: 1.45;
     text-decoration: none;
@@ -161,11 +155,14 @@ const year = SITE.taxYear;
   }
 
   .footer-links a span {
-    color: rgba(255, 255, 255, 0.62);
+    color: rgba(243, 238, 227, 0.5);
   }
 
   .footer-links a:hover {
-    color: #fff;
+    color: var(--paper);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
   }
 
   .footer-bottom {
@@ -174,11 +171,15 @@ const year = SITE.taxYear;
     justify-content: space-between;
     gap: 12px 24px;
     flex-wrap: wrap;
-    margin-top: 44px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.11);
-    color: rgba(255, 255, 255, 0.52);
-    font-size: 0.79rem;
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(243, 238, 227, 0.2);
+    color: rgba(243, 238, 227, 0.56);
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+    letter-spacing: 0.035em;
+    line-height: 1.6;
+    text-transform: uppercase;
   }
 
   .footer-bottom-meta {
@@ -188,7 +189,7 @@ const year = SITE.taxYear;
   @media (max-width: 1000px) {
     .footer-grid {
       grid-template-columns: 1fr 1fr;
-      gap: 34px 30px;
+      gap: 32px 28px;
     }
   }
 
@@ -198,12 +199,12 @@ const year = SITE.taxYear;
     }
 
     .footer-inner {
-      padding-top: 44px;
+      padding-top: 36px;
     }
 
     .footer-grid {
       grid-template-columns: 1fr;
-      gap: 30px;
+      gap: 28px;
     }
 
     .footer-links--two {
@@ -211,7 +212,8 @@ const year = SITE.taxYear;
     }
 
     .footer-bottom {
-      margin-top: 32px;
+      margin-top: 28px;
+      font-size: 0.57rem;
     }
 
     .footer-bottom-meta {
