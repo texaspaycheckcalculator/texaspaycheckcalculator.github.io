@@ -46,7 +46,7 @@ Trust pages: `/about/`, `/contact/`, `/privacy-policy/`, `/terms/`, `/disclaimer
 - `sharp` script for icons and Open Graph images
 - GitHub Actions â†’ GitHub Pages
 
-No backend, database or user accounts. Third-party scripts are limited to Google Tag Manager (`GTM-T4V92LRX`) and Google Analytics 4 (`G-M7NHGBTB9C`) loaded in `BaseLayout.astro`; calculator inputs stay in the browser and are not sent to the data layer.
+No backend, database or user accounts. The only third-party script is the Google Tag Manager container (`GTM-T4V92LRX`) loaded in `BaseLayout.astro`; analytics tags such as GA4 are managed inside that container. Calculator inputs stay in the browser and are not sent to the data layer.
 
 ## Local development
 
