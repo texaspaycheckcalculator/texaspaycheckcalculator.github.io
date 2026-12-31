@@ -1,0 +1,115 @@
+---
+import TrustLayout from '../components/TrustLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<TrustLayout
+  title="About & Methodology | Texas Paycheck Calculator"
+  description="Learn who builds Texas Paycheck Calculator, how our 2027 paycheck estimates work, which IRS and state sources we use, and the limits of every estimate."
+  path="/about/"
+  h1="About & methodology"
+  lead="Texas Paycheck Calculator is an independent set of free paycheck estimators. We explain every tax layer in plain English and show the math behind each 2027 estimate."
+  eyebrow="About this site"
+>
+  <h2>What we do</h2>
+  <p>
+    We build free, privacy-first paycheck calculators for the states people ask about most: Texas, Florida,
+    New York City, Illinois, Ohio, Michigan, Colorado and Oregon, plus a salary-focused estimator for
+    comparing offers and checking pay stubs. Every calculation runs inside your browser. You do not need an
+    account, and the salary or deduction numbers you type are not sent to a server or stored by us.
+  </p>
+  <p>
+    Our goal is simple: give you a clear, fast estimate of what a salary or hourly wage actually pays after
+    federal, state and local taxes — and explain the parts that surprise people, such as New York City's
+    resident tax, Ohio city taxes, Colorado's 2027 rate change, FAMLI and Paid Leave Oregon.
+  </p>
+
+  <h2 id="methodology">How our paycheck estimates work</h2>
+  <p>
+    The calculator uses annualized 2027 tax rules. It converts your salary or hourly schedule into annual
+    gross pay, subtracts pre-tax deductions, applies each tax layer, then divides the result by your number
+    of pay periods. Per-paycheck amounts are rounded to the nearest cent; annual amounts use unrounded
+    totals, so multiplying a per-paycheck line by 26 can differ by a few cents.
+  </p>
+
+  <h3>1. Federal income tax withholding</h3>
+  <p>
+    We follow <a href="https://www.irs.gov/publications/p15t" target="_blank" rel="noopener noreferrer">IRS Publication 15-T (2027)</a>,
+    Worksheet 1A — the percentage method for automated payroll systems. Federal taxable wages are annualized,
+    adjusted for your W-4 entries, and run through the standard or Step 2-checked annual table for your
+    filing status. Step 3 credits reduce withholding dollar for dollar; Step 4(a) other income and Step 4(b)
+    deductions adjust annual wages; Step 4(c) adds a flat amount per paycheck. We do not use the manual wage
+    bracket tables, so results can differ from an employer's system by a few cents because of rounding.
+  </p>
+
+  <h3>2. Social Security and Medicare (FICA)</h3>
+  <p>
+    For 2027, Social Security is 6.2% of wages up to the $192,300 wage base — a maximum of $11,922.60.
+    Medicare is 1.45% of all Medicare wages with no cap. An Additional Medicare Tax of 0.9% applies to wages
+    above $200,000 from one employer. Our calculator spreads the annual Social Security amount evenly across
+    paychecks; a real employer stops withholding Social Security once your year-to-date wages reach the cap,
+    so high earners may see larger take-home pay late in the year than an even per-paycheck estimate.
+  </p>
+
+  <h3>3. Pre-tax and post-tax deductions</h3>
+  <ul>
+    <li><strong>Traditional 401(k):</strong> lowers federal and most state income tax withholding, but not Social Security or Medicare. The 2027 employee limit is $25,500, which the calculator enforces.</li>
+    <li><strong>Section 125 health premiums, HSA and FSA:</strong> lower federal and state income tax where the state follows federal taxable wages, and also lower Social Security and Medicare. Health and HSA/FSA inputs in the calculator are per paycheck.</li>
+    <li><strong>Post-tax deductions:</strong> Roth 401(k), garnishments, union dues and similar items reduce take-home pay without lowering income tax.</li>
+  </ul>
+  <p>
+    State-specific deductions such as New York Paid Family Leave and disability insurance, Colorado FAMLI,
+    Paid Leave Oregon and the Oregon Statewide Transit Tax are post-tax deductions and do not reduce federal
+    or state taxable income. Local city taxes may be estimated on gross wages where noted on the state page.
+  </p>
+
+  <h3>4. State and local taxes</h3>
+  <ul>
+    <li><strong>Texas and Florida:</strong> no state or local wage income tax. Federal rules and FICA only.</li>
+    <li><strong>New York City:</strong> New York State 2027 rate schedule plus NYC resident tax on New York taxable income. Nonresidents and commuters do not pay NYC resident tax; Yonkers residents get a 16.75% state-tax surcharge. NY Paid Family Leave (0.452% of gross wages, max $451.81) and disability insurance (0.5%, max $0.60/week) are included by default.</li>
+    <li><strong>Illinois:</strong> 4.95% flat tax after IL-W-4 basic allowances ($3,025 each in 2027; one for single, two for married filing jointly in this calculator).</li>
+    <li><strong>Ohio:</strong> 2027 state withholding bands (1.6%, 2.99%, 3.4%) after $650 per IT-4 exemption, plus optional city tax (presets or custom rate) and school district rate estimated on gross wages.</li>
+    <li><strong>Michigan:</strong> 4.25% flat tax after a $6,100 personal exemption per exemption, plus optional Detroit, Grand Rapids or custom city tax estimated on gross wages.</li>
+    <li><strong>Colorado:</strong> 2027 graduated withholding schedule (3.7% to 8.4%) after the Colorado allowance ($5,500 single, $11,000 joint, $8,500 head of household), plus the 0.43% employee FAMLI premium on gross wages up to $192,300.</li>
+    <li><strong>Oregon:</strong> 2027 Oregon brackets with the federal income tax subtraction (up to $9,000, phased out at higher incomes), $272/$544 credit, Paid Leave Oregon (0.6% employee share, capped at $192,300), 0.1% Statewide Transit Tax, and optional Portland-area Metro SHS and Multnomah County PFA estimates.</li>
+  </ul>
+
+  <h3>5. What an estimate does not include</h3>
+  <p>
+    These calculators are <strong>estimates, not payroll or tax advice</strong>. They assume a full-year
+    resident with one job, a single employer, no supplemental wages and standard withholding except for the
+    W-4 entries you add. They do not model bonuses, commissions, RSUs, imputed income, employer payroll
+    taxes, itemized deductions, most tax credits, part-year residency, multi-state allocation, PERS
+    contributions, or local taxes outside the options shown. Your employer's payroll provider may round,
+    cap or classify items differently, and tax laws can change after our review date. Always confirm
+    important decisions with your payroll department or a qualified tax professional.
+  </p>
+
+  <h2>Editorial standards and sources</h2>
+  <p>
+    We write every guide and calculator note originally. Rates and thresholds are checked against primary
+    sources — the IRS, the Social Security Administration, and state departments of revenue or labor — and
+    each calculator page lists the sources used for that state. The {SITE.taxYear} federal and state rules
+    on this site were last reviewed on {SITE.updatedLabel}. When a state publishes revised guidance or a new
+    tax year begins, we update the numbers and the review date.
+  </p>
+  <p>
+    We do not accept payment to rank a payroll provider, and no payroll company or government agency sponsors
+    this site. “ADP” is a trademark of its owner and is used only to describe an independent salary
+    calculator that answers common “ADP paycheck calculator” searches; we are not affiliated with ADP.
+    If you find an error, please <a href="/contact/">tell us</a> with the page and the official source.
+  </p>
+
+  <h2>Core sources for 2027</h2>
+  <ul>
+    <li><a href="https://www.irs.gov/publications/p15t" target="_blank" rel="noopener noreferrer">IRS Publication 15-T (2027): Federal Income Tax Withholding Methods</a></li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/p15.pdf" target="_blank" rel="noopener noreferrer">IRS Publication 15 (2027): Employer’s Tax Guide</a></li>
+    <li><a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener noreferrer">Social Security Administration: Contribution and Benefit Base (2027)</a></li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/fw4.pdf" target="_blank" rel="noopener noreferrer">IRS Form W-4 (2027)</a></li>
+    <li><a href="https://www.irs.gov/pub/irs-drop/n-26-66.pdf" target="_blank" rel="noopener noreferrer">IRS Notice 2026-66: 2027 retirement plan limits</a></li>
+  </ul>
+  <p>
+    State-specific sources are listed at the bottom of each calculator page. For corrections, questions or
+    partnership requests, visit our <a href="/contact/">contact page</a>.
+  </p>
+</TrustLayout>

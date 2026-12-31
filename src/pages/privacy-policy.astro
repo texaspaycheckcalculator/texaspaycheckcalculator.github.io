@@ -1,0 +1,73 @@
+---
+import TrustLayout from '../components/TrustLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<TrustLayout
+  title="Privacy Policy | Texas Paycheck Calculator"
+  description="Privacy policy for Texas Paycheck Calculator: calculator inputs stay in your browser, we do not store salary data, and we do not use advertising cookies."
+  path="/privacy-policy/"
+  h1="Privacy policy"
+  lead="Your salary is your business. Our calculator runs entirely in your browser; we do not receive or store the numbers you enter."
+  eyebrow="Legal"
+>
+  <p><strong>Effective date:</strong> {SITE.updatedLabel}</p>
+
+  <h2>The short version</h2>
+  <ul class="check-list">
+    <li>Calculator inputs are processed locally in your browser. We do not transmit or store them on a server.</li>
+    <li>Shared result links put your inputs in the URL itself; anyone with the link can decode them. Share links only with people you trust.</li>
+    <li>We do not require an account, email address or payment information.</li>
+    <li>We do not use advertising cookies or sell personal information.</li>
+  </ul>
+
+  <h2>Information you enter in the calculator</h2>
+  <p>
+    Salary, hourly rate, hours, deductions, filing status, W-4 entries and state or local selections are used
+    only to calculate your estimate inside your browser. They are not sent to us and are not saved by this
+    website. If you reload the page, the inputs reset to the page defaults unless the URL contains a shared
+    result link.
+  </p>
+
+  <h2>Shared result links</h2>
+  <p>
+    When you click “Copy link,” the page builds a URL that encodes your calculator inputs. That URL stays on
+    your device until you paste or send it somewhere. Anyone who receives the link can open it and see or
+    decode the inputs. Do not share a link if it contains information you want to keep private.
+  </p>
+
+  <h2>Cookies and analytics</h2>
+  <p>
+    This website does not set advertising or tracking cookies. At the time of writing we do not run
+    third-party analytics scripts that identify individual visitors. If we add privacy-friendly aggregate
+    analytics in the future, this policy will be updated before or when that change takes effect.
+  </p>
+
+  <h2>Hosting and server logs</h2>
+  <p>
+    This site is hosted on GitHub Pages. Like most web hosts, GitHub may automatically record technical
+    information such as an IP address, browser type, requested page and timestamp for security and
+    operational purposes. That processing is governed by GitHub's own privacy statement, which we do not
+    control. We do not combine hosting logs with calculator inputs.
+  </p>
+
+  <h2>Outbound links</h2>
+  <p>
+    Our pages link to official government sources (IRS, SSA, state tax agencies) and to the GitHub repository
+    for corrections. Those websites have their own privacy practices. Clicking an outbound link takes you to
+    a third-party site, and this policy no longer applies there.
+  </p>
+
+  <h2>Children's privacy</h2>
+  <p>
+    This site is intended for a general audience and is not directed to children under 13. We do not
+    knowingly collect personal information from children.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    We may update this policy if the site's features change — for example, if we add analytics or a contact
+    form. The effective date above will be revised when we do. Questions can be raised through our
+    <a href="/contact/">contact page</a>.
+  </p>
+</TrustLayout>

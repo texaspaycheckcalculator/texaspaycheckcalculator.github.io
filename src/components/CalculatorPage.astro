@@ -1,0 +1,1219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from './calculator/Calculator.tsx';
+import { CALCULATORS, SITE, getCalculator } from '../data/site';
+import type { CalculatorPageData } from '../data/types';
+import { buildExamplesTable, buildStateComparisonTable } from '../lib/examples';
+
+interface Props {
+  page: CalculatorPageData;
+}
+
+const { page } = Astro.props;
+const navItem = getCalculator(page.slug);
+if (!navItem) {
+  throw new Error(`Unknown calculator slug: ${page.slug}`);
+}
+
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const pageUrl = `${siteBase}${navItem.path}`;
+const isHome = page.slug === '';
+const ogImage = `/og/${isHome ? 'home' : page.slug}.png`;
+const ogImageUrl = `${siteBase}${ogImage}`;
+
+// Build example tables and inject them into section HTML.
+const examplesHtml = page.examples ? buildExamplesTable(page.examples) : '';
+const comparisonHtml = page.showStateComparison ? buildStateComparisonTable() : '';
+const sections = page.sections.map((section) => ({
+  ...section,
+  tocLabel: section.tocLabel ?? section.title,
+  html: section.html
+    .replace('{{EXAMPLES_TABLE}}', examplesHtml)
+    .replace('{{STATE_COMPARISON_TABLE}}', comparisonHtml),
+}));
+
+const tocItems = [
+  ...sections.map((section) => ({ id: section.id, label: section.tocLabel })),
+  { id: 'faq', label: 'FAQs' },
+];
+
+const faqTitle = page.faqTitle ?? `${navItem.navLabel} paycheck FAQs`;
+const related = page.related
+  .map((slug) => getCalculator(slug) ?? CALCULATORS.find((item) => item.slug === slug))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const stripHtml = (value: string) => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
+/* ------------------------------ Structured data ------------------------------ */
+const orgId = `${siteBase}/#organization`;
+const websiteId = `${siteBase}/#website`;
+const webPageId = `${pageUrl}#webpage`;
+const webAppId = `${pageUrl}#calculator`;
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: SITE.name,
+    url: `${siteBase}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteBase}/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
+    description: SITE.description,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: `${siteBase}/`,
+    name: SITE.name,
+    description: SITE.description,
+    publisher: { '@id': orgId },
+    inLanguage: 'en-US',
+  },
+  {
+    '@type': 'WebApplication',
+    '@id': webAppId,
+    name: page.h1,
+    url: pageUrl,
+    description: page.description,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    featureList: [
+      'Salary and hourly paycheck estimates',
+      'Federal income tax withholding (IRS Publication 15-T, 2027)',
+      'Social Security and Medicare taxes',
+      'State and local income tax estimates for 2027',
+      'Pre-tax 401(k), health insurance and HSA/FSA deductions',
+      'W-4 adjustments and shareable results',
+    ],
+    publisher: { '@id': orgId },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': webPageId,
+    url: pageUrl,
+    name: page.title,
+    description: page.description,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': webAppId },
+    inLanguage: 'en-US',
+    datePublished: SITE.updatedIso,
+    dateModified: SITE.updatedIso,
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: ogImageUrl,
+      width: 1200,
+      height: 630,
+    },
+    ...(isHome ? {} : { breadcrumb: { '@id': `${pageUrl}#breadcrumb` } }),
+  },
+];
+
+if (page.faqs.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: page.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: stripHtml(faq.question),
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: stripHtml(faq.answer),
+      },
+    })),
+  });
+}
+
+if (!isHome) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${siteBase}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: page.h1,
+        item: pageUrl,
+      },
+    ],
+  });
+}
+
+const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={navItem.path}
+  ogImage={ogImage}
+  schema={schema}
+>
+  <!-- Hero + calculator -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      {
+        !isHome && (
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <span aria-current="page">{page.h1}</span>
+          </nav>
+        )
+      }
+
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Free {page.h1} · Tax year 2027
+        </p>
+        <h1>{page.h1}</h1>
+        <p class="hero-lead">{page.heroLead}</p>
+      </div>
+
+      <div id="calculator" class="hero-calc">
+        <Calculator client:load defaultState={navItem.stateKey} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick answer -->
+  <section class="quick-wrap" aria-label="Quick answer">
+    <div class="container">
+      <div class="quick-answer">
+        <span class="quick-label">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M7 1.8l1.55 3.35 3.65.45-2.7 2.5.72 3.6L7 9.85l-3.22 1.85.72-3.6-2.7-2.5 3.65-.45L7 1.8z" fill="currentColor" />
+          </svg>
+          Quick answer
+        </span>
+        <div class="quick-body" set:html={page.quickAnswer} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide + FAQ -->
+  <section class="guide-section">
+    <div class="container guide-grid">
+      <article class="guide-article">
+        <details class="mobile-toc">
+          <summary>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2.5 4h11M2.5 8h11M2.5 12h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              On this page
+            </span>
+            <span class="mobile-toc-count">{tocItems.length} sections</span>
+          </summary>
+          <ol>
+            {tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+          </ol>
+        </details>
+
+        {
+          sections.map((section) => (
+            <section id={section.id} class="guide-block">
+              <h2>{section.title}</h2>
+              <div class="prose" set:html={section.html} />
+            </section>
+          ))
+        }
+
+        <section id="faq" class="guide-block faq-block">
+          <h2>{faqTitle}</h2>
+          <p class="section-lead">
+            Short, direct answers about {page.h1.replace(' Calculator', '').toLowerCase()} and 2027 take-home pay.
+          </p>
+          <div class="faq-list">
+            {
+              page.faqs.map((faq, index) => (
+                <details class="faq-item" open={index === 0}>
+                  <summary>
+                    <span>{faq.question}</span>
+                    <span class="faq-icon" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class="faq-answer" set:html={faq.answer} />
+                </details>
+              ))
+            }
+          </div>
+        </section>
+
+        <section id="sources" class="sources-block">
+          <h2>Sources and methodology</h2>
+          <p class="sources-intro">
+            Every estimate combines the 2027 federal withholding method from IRS Publication 15-T with the
+            published 2027 state rules for {navItem.navLabel}. Rates and thresholds were reviewed on {SITE.updatedLabel}.
+            Read our <a href="/about/#methodology">methodology</a> for the assumptions behind each figure.
+          </p>
+          <ul class="source-list">
+            {
+              page.sources.map((source) => (
+                <li>
+                  <a href={source.url} target="_blank" rel="noopener noreferrer">
+                    {source.label}
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M3.5 8.5l5-5M5 3.5h3.5V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="author-box">
+            <span class="author-avatar" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="6" fill="#0b7a5b" />
+                <path d="M7 8.5h10M7 12h6.5M7 15.5h4.5" stroke="white" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="16" cy="15.5" r="3.6" fill="#f2b84b" />
+                <path d="M14.5 15.6l1.1 1.1 2-2.2" stroke="#0b1f2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <strong>Texas Paycheck Calculator Editorial Team</strong>
+              <p>
+                We build independent personal-finance tools and check every rate against IRS and state revenue
+                department publications. No payroll provider or government agency sponsors this calculator.
+                <a href="/about/">Learn more about us</a>.
+              </p>
+            </div>
+          </div>
+
+          <p class="small-disclaimer">
+            This calculator provides educational estimates only and is not tax, legal, financial or payroll advice.
+            Your actual withholding depends on your employer's payroll system, elections and personal circumstances.
+            Last reviewed {SITE.updatedLabel}.
+          </p>
+        </section>
+
+        {
+          related.length > 0 && (
+            <section class="related-block" aria-labelledby="related-title">
+              <h2 id="related-title">More paycheck calculators</h2>
+              <div class="related-grid">
+                {related.map((item) => (
+                  <a href={item.path} class="related-card">
+                    <span class="related-badge">{item.badge}</span>
+                    <span class="related-copy">
+                      <strong>{item.title}</strong>
+                      <span>{item.blurb}</span>
+                    </span>
+                    <span class="related-arrow" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </article>
+
+      <aside class="guide-aside" aria-label="On this page">
+        <div class="aside-card toc-card">
+          <h2>On this page</h2>
+          <ol>
+            {tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+          </ol>
+        </div>
+
+        <div class="aside-card facts-card">
+          <h2>2027 quick facts</h2>
+          <dl>
+            <div>
+              <dt>Social Security wage base</dt>
+              <dd>$192,300</dd>
+            </div>
+            <div>
+              <dt>401(k) employee limit</dt>
+              <dd>$25,500</dd>
+            </div>
+            <div>
+              <dt>Standard deduction (single)</dt>
+              <dd>$16,600</dd>
+            </div>
+            <div>
+              <dt>Top federal rate</dt>
+              <dd>37%</dd>
+            </div>
+          </dl>
+          <p class="facts-note">Federal figures from IRS Publication 15-T (2027), IRS Notice 2026-66 and SSA.</p>
+        </div>
+
+        <div class="aside-card help-card">
+          <h2>Found an error?</h2>
+          <p>We review rates every tax year. If something looks off, tell us and we will check it against the official source.</p>
+          <a href="/contact/">Contact the editorial team <span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ------------------------------ Hero ------------------------------ */
+  .hero {
+    position: relative;
+    padding: 24px 0 4px;
+  }
+
+  .hero {
+    overflow-x: clip;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -160px;
+    left: 50%;
+    width: min(1280px, 120vw);
+    height: 580px;
+    transform: translateX(-50%);
+    background:
+      radial-gradient(ellipse 42% 52% at 72% 32%, rgba(23, 164, 122, 0.16) 0%, rgba(23, 164, 122, 0) 70%),
+      radial-gradient(ellipse 36% 46% at 22% 18%, rgba(242, 184, 75, 0.15) 0%, rgba(242, 184, 75, 0) 72%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .hero-inner {
+    position: relative;
+  }
+
+  .crumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 0.79rem;
+    font-weight: 550;
+  }
+
+  .crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .crumbs a:hover {
+    color: var(--brand-dark);
+  }
+
+  .crumb-sep {
+    color: var(--line-strong);
+  }
+
+  .crumbs [aria-current='page'] {
+    color: var(--ink-2);
+    font-weight: 650;
+  }
+
+  .hero-copy {
+    max-width: 960px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 5px 11px 5px 9px;
+    border: 1px solid #cfe6dc;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--brand-dark);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.025em;
+    line-height: 1.35;
+  }
+
+  .eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--brand-bright);
+    box-shadow: 0 0 0 3px rgba(23, 164, 122, 0.16);
+    flex-shrink: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .hero-lead {
+    max-width: 850px;
+    margin: 11px 0 20px;
+    color: var(--ink-2);
+    font-size: clamp(1rem, 1.35vw, 1.1rem);
+    line-height: 1.62;
+    text-wrap: pretty;
+  }
+
+  .hero-calc {
+    scroll-margin-top: calc(var(--header-h) + 18px);
+  }
+
+  /* ------------------------------ Quick answer ------------------------------ */
+  .quick-wrap {
+    margin-top: 16px;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 140px;
+  }
+
+  .quick-answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 18px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(11, 31, 42, 0.03);
+  }
+
+  .quick-label {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-family: var(--font-display);
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.065em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .quick-body {
+    color: var(--ink-2);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .quick-body :global(p) {
+    margin: 0;
+  }
+
+  .quick-body :global(p + p) {
+    margin-top: 6px;
+  }
+
+  .quick-body :global(strong) {
+    color: var(--ink);
+    font-weight: 680;
+  }
+
+  .quick-body :global(a) {
+    color: var(--brand-dark);
+    font-weight: 600;
+    text-decoration-color: rgba(11, 122, 91, 0.4);
+    text-underline-offset: 3px;
+  }
+
+  /* ------------------------------ Guide layout ------------------------------ */
+  .guide-section {
+    padding: 32px 0 20px;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 3600px;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 282px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .guide-article {
+    min-width: 0;
+    max-width: 840px;
+  }
+
+  .guide-block {
+    scroll-margin-top: calc(var(--header-h) + 22px);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 620px;
+  }
+
+  .guide-block + .guide-block {
+    margin-top: 46px;
+  }
+
+  .guide-block > h2,
+  .sources-block > h2,
+  .related-block > h2 {
+    position: relative;
+    margin-bottom: 16px;
+    padding-left: 17px;
+    font-size: clamp(1.45rem, 2.4vw, 1.88rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .guide-block > h2::before,
+  .sources-block > h2::before,
+  .related-block > h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.2em;
+    bottom: 0.14em;
+    width: 4px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, var(--brand-bright), var(--brand));
+  }
+
+  .section-lead {
+    margin: -7px 0 18px;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  /* ------------------------------ FAQ ------------------------------ */
+  .faq-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .faq-item {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    overflow: hidden;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .faq-item[open] {
+    border-color: #c7e3d8;
+    box-shadow: 0 16px 34px -26px rgba(11, 31, 42, 0.28);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px 17px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.99rem;
+    font-weight: 750;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:hover {
+    color: var(--brand-dark);
+  }
+
+  .faq-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+  }
+
+  .faq-answer {
+    padding: 0 17px 17px;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    line-height: 1.68;
+  }
+
+  .faq-answer :global(p) {
+    margin: 0;
+  }
+
+  .faq-answer :global(p + p) {
+    margin-top: 8px;
+  }
+
+  .faq-answer :global(ul) {
+    margin: 8px 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 5px;
+  }
+
+  .faq-answer :global(strong) {
+    color: var(--ink);
+    font-weight: 680;
+  }
+
+  .faq-answer :global(a) {
+    color: var(--brand-dark);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+
+  /* ------------------------------ Sources ------------------------------ */
+  .sources-block {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
+    margin-top: 48px;
+    padding-top: 34px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: calc(var(--header-h) + 22px);
+  }
+
+  .sources-intro {
+    margin: 0 0 16px;
+    color: var(--ink-2);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .sources-intro a {
+    color: var(--brand-dark);
+    font-weight: 600;
+  }
+
+  .source-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 18px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .source-list li {
+    min-width: 0;
+  }
+
+  .source-list a {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    color: var(--ink-2);
+    font-size: 0.86rem;
+    font-weight: 550;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .source-list a:hover {
+    color: var(--brand-dark);
+  }
+
+  .source-list svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--brand);
+  }
+
+  .author-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px 17px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .author-avatar {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--brand-tint);
+    border: 1px solid #d7ebe3;
+  }
+
+  .author-box strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 800;
+  }
+
+  .author-box p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .author-box p a {
+    color: var(--brand-dark);
+    font-weight: 600;
+  }
+
+  .small-disclaimer {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.65;
+  }
+
+  /* ------------------------------ Related ------------------------------ */
+  .related-block {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+    margin-top: 46px;
+  }
+
+  .related-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .related-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    text-decoration: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+
+  .related-card:hover {
+    border-color: #bfdfd2;
+    box-shadow: 0 18px 36px -26px rgba(11, 31, 42, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .related-badge {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-family: var(--font-display);
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .related-card:nth-child(3n + 2) .related-badge {
+    background: #e8f1f9;
+    color: #1c4f75;
+  }
+
+  .related-card:nth-child(3n + 3) .related-badge {
+    background: #fff1d8;
+    color: #85560a;
+  }
+
+  .related-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .related-copy strong {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.93rem;
+    font-weight: 750;
+    line-height: 1.3;
+  }
+
+  .related-copy span {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .related-arrow {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+
+  .related-card:hover .related-arrow {
+    background: var(--brand);
+    color: #fff;
+    transform: translateX(2px);
+  }
+
+  /* ------------------------------ Aside ------------------------------ */
+  .guide-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 22px);
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .aside-card {
+    padding: 17px 17px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+  }
+
+  .aside-card h2 {
+    margin-bottom: 11px;
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .toc-card ol {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: toc;
+  }
+
+  .toc-card a {
+    display: flex;
+    gap: 9px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    font-weight: 550;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .toc-card a::before {
+    counter-increment: toc;
+    content: counter(toc, decimal-leading-zero);
+    flex-shrink: 0;
+    padding-top: 2px;
+    color: var(--muted-2);
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+  }
+
+  .toc-card a:hover {
+    background: var(--brand-tint);
+    color: var(--brand-dark);
+  }
+
+  .facts-card {
+    border-color: transparent;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(36, 185, 139, 0.25) 0%, rgba(36, 185, 139, 0) 55%),
+      linear-gradient(155deg, #0b1f2a 0%, #0d352f 100%);
+    color: #fff;
+  }
+
+  .facts-card h2 {
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .facts-card dl {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+
+  .facts-card dl div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .facts-card dt {
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .facts-card dd {
+    margin: 0;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 750;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .facts-note {
+    margin: 11px 0 0;
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 0.68rem;
+    line-height: 1.55;
+  }
+
+  .help-card {
+    background: var(--brand-tint);
+    border-color: #d3e9e0;
+  }
+
+  .help-card h2 {
+    color: var(--brand-dark);
+  }
+
+  .help-card p {
+    margin: 0 0 10px;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .help-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--brand-dark);
+    font-family: var(--font-display);
+    font-size: 0.81rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .help-card a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ------------------------------ Mobile TOC ------------------------------ */
+  .mobile-toc {
+    display: none;
+    margin-bottom: 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .mobile-toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 750;
+  }
+
+  .mobile-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-toc summary > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobile-toc-count {
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    font-weight: 500;
+  }
+
+  .mobile-toc ol {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 4px 12px 13px;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+
+  .mobile-toc a {
+    display: block;
+    padding: 7px 6px;
+    border-radius: 8px;
+    color: var(--ink-2);
+    font-size: 0.87rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .mobile-toc a:hover {
+    background: var(--brand-tint);
+    color: var(--brand-dark);
+  }
+
+  /* ------------------------------ Responsive ------------------------------ */
+  @media print {
+    .quick-wrap,
+    .guide-section,
+    .guide-block,
+    .sources-block,
+    .related-block {
+      content-visibility: visible;
+    }
+  }
+
+  @media (max-width: 1040px) {
+    .guide-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .guide-aside {
+      display: none;
+    }
+
+    .mobile-toc {
+      display: block;
+    }
+
+    .guide-article {
+      max-width: 100%;
+    }
+
+    .prose {
+      max-width: 860px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 16px;
+    }
+
+    .crumbs {
+      margin-bottom: 10px;
+      font-size: 0.74rem;
+    }
+
+    .eyebrow {
+      margin-bottom: 9px;
+      font-size: 0.67rem;
+    }
+
+    .hero-lead {
+      margin: 10px 0 15px;
+      font-size: 0.97rem;
+    }
+
+    .quick-wrap {
+      margin-top: 12px;
+    }
+
+    .quick-answer {
+      flex-direction: column;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: 16px;
+    }
+
+    .quick-body {
+      font-size: 0.9rem;
+    }
+
+    .guide-section {
+      padding-top: 24px;
+    }
+
+    .guide-block + .guide-block {
+      margin-top: 38px;
+    }
+
+    .source-list {
+      grid-template-columns: 1fr;
+    }
+
+    .faq-item summary {
+      padding: 14px 14px;
+      font-size: 0.94rem;
+    }
+
+    .faq-answer {
+      padding: 0 14px 15px;
+      font-size: 0.92rem;
+    }
+
+    .author-box {
+      padding: 14px;
+    }
+
+    .related-card {
+      padding: 12px;
+    }
+
+    .related-arrow {
+      display: none;
+    }
+  }
+</style>

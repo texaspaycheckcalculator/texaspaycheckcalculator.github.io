@@ -1,0 +1,28 @@
+{
+  "name": "texas-paycheck-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free 2027 paycheck calculators for Texas, Florida, NYC and more. Static, privacy-first, and built for GitHub Pages.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "og": "node scripts/generate-assets.mjs",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "astro": "^7.5.5",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

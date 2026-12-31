@@ -1,0 +1,63 @@
+---
+import TrustLayout from '../components/TrustLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<TrustLayout
+  title="Contact & Corrections | Texas Paycheck Calculator"
+  description="Report a tax rate error, calculator bug or content correction for Texas Paycheck Calculator. Contact our editorial team through GitHub Issues."
+  path="/contact/"
+  h1="Contact & corrections"
+  lead="Found a rate that looks out of date, a calculator bug or a confusing explanation? Tell us where to look and we will check it against the official source."
+  eyebrow="Contact"
+>
+  <h2>How to reach us</h2>
+  <p>
+    Texas Paycheck Calculator is a static, privacy-first website, so we do not run a contact form that
+    collects personal information. The best way to report a correction or technical issue is through our
+    public issue tracker:
+  </p>
+  <p>
+    <a class="btn btn--primary" href={SITE.repoIssuesUrl} target="_blank" rel="noopener noreferrer">
+      Open an issue on GitHub
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M3.5 10.5l7-7M5.5 3.5h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </p>
+  <p>
+    GitHub Issues is public, which keeps corrections transparent. Please do not include salary, Social
+    Security numbers, W-4 images or other personal tax information in an issue.
+  </p>
+
+  <h2>What to include in a correction</h2>
+  <ul class="check-list">
+    <li>The page URL and the exact figure or sentence you believe is wrong.</li>
+    <li>The input values you used (salary, state, pay frequency, filing status, deductions) if it is a calculator issue.</li>
+    <li>What you expected and what the calculator or page showed.</li>
+    <li>A link to the official IRS, state revenue department or other primary source that supports the correct number.</li>
+    <li>For technical bugs: your browser, device type and a screenshot if helpful.</li>
+  </ul>
+
+  <h2>What we can and cannot help with</h2>
+  <p>
+    We are happy to review tax-rate errors, calculation logic, accessibility problems, typos and outdated
+    source links. We cannot give personalized tax, legal or payroll advice, prepare returns, or resolve a
+    dispute with your employer. For questions about your own withholding, filing status or tax bill, speak
+    with a qualified tax professional or your payroll department.
+  </p>
+
+  <h2>Response times</h2>
+  <p>
+    This is an independent editorial project, not a staffed support desk. We review reported corrections on
+    a best-effort basis and prioritize issues that affect a published 2027 rate, a calculation result or a
+    broken page. If a correction is confirmed, we update the page and, when the number changes, add the
+    source to the page's source list.
+  </p>
+
+  <h2>Editorial updates</h2>
+  <p>
+    Tax rules for 2027 were last reviewed on {SITE.updatedLabel}. See our <a href="/about/#methodology">methodology</a>
+    for the assumptions behind each estimate, or read our <a href="/disclaimer/">disclaimer</a>.
+  </p>
+</TrustLayout>

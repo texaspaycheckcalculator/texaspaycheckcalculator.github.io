@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  h1: string;
+  lead: string;
+  eyebrow?: string;
+}
+
+const { title, description, path, h1, lead, eyebrow = 'About this site' } = Astro.props;
+
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const pageUrl = `${siteBase}${path}`;
+const orgId = `${siteBase}/#organization`;
+const websiteId = `${siteBase}/#website`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': orgId,
+        name: SITE.name,
+        url: `${siteBase}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteBase}/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': websiteId,
+        url: `${siteBase}/`,
+        name: SITE.name,
+        publisher: { '@id': orgId },
+        inLanguage: 'en-US',
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: title,
+        description,
+        isPartOf: { '@id': websiteId },
+        dateModified: SITE.updatedIso,
+        inLanguage: 'en-US',
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+          { '@type': 'ListItem', position: 2, name: h1, item: pageUrl },
+        ],
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} ogImage="/og/default.png" schema={schema}>
+  <section class="trust-hero">
+    <div class="trust-glow" aria-hidden="true"></div>
+    <div class="container trust-container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{h1}</span>
+      </nav>
+      <p class="trust-eyebrow">{eyebrow}</p>
+      <h1>{h1}</h1>
+      <p class="trust-lead">{lead}</p>
+    </div>
+  </section>
+
+  <section class="trust-section">
+    <div class="container trust-container">
+      <div class="trust-card">
+        <div class="prose">
+          <slot />
+        </div>
+      </div>
+
+      <div class="trust-footer-card">
+        <div>
+          <strong>Ready to run your numbers?</strong>
+          <p>Try the free 2027 paycheck calculator for Texas, Florida, NYC and five more states.</p>
+        </div>
+        <a class="btn btn--primary" href="/#calculator">
+          Open the calculator
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .trust-hero {
+    position: relative;
+    padding: 26px 0 8px;
+  }
+
+  .trust-glow {
+    position: absolute;
+    top: -180px;
+    left: 50%;
+    width: min(1100px, 110vw);
+    height: 520px;
+    transform: translateX(-50%);
+    background:
+      radial-gradient(ellipse 45% 55% at 70% 30%, rgba(23, 164, 122, 0.13) 0%, rgba(23, 164, 122, 0) 70%),
+      radial-gradient(ellipse 35% 45% at 25% 20%, rgba(242, 184, 75, 0.12) 0%, rgba(242, 184, 75, 0) 72%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .trust-container {
+    width: min(calc(100% - 40px), 900px);
+  }
+
+  .crumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 0.79rem;
+    font-weight: 550;
+  }
+
+  .crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--brand-dark);
+  }
+
+  .crumbs [aria-current='page'] {
+    color: var(--ink-2);
+    font-weight: 650;
+  }
+
+  .trust-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 10px;
+    padding: 5px 11px;
+    border: 1px solid #cfe6dc;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--brand-dark);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.035em;
+    line-height: 1.35;
+  }
+
+  .trust-hero h1 {
+    font-size: clamp(2rem, 4vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.038em;
+  }
+
+  .trust-lead {
+    max-width: 750px;
+    margin: 12px 0 22px;
+    color: var(--ink-2);
+    font-size: 1.03rem;
+    line-height: 1.65;
+  }
+
+  .trust-section {
+    padding-bottom: 16px;
+  }
+
+  .trust-card {
+    padding: 30px 34px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .trust-card :global(.prose h2) {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    padding-top: 0.2rem;
+    font-size: 1.42rem;
+    font-weight: 800;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    scroll-margin-top: calc(var(--header-h) + 22px);
+  }
+
+  .trust-card :global(.prose h2:first-child) {
+    margin-top: 0;
+  }
+
+  .trust-card :global(.prose h3) {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+  }
+
+  .trust-card :global(.prose p:first-child) {
+    color: var(--ink-2);
+    font-size: 1.06rem;
+  }
+
+  .trust-footer-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 28px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding: 20px 24px;
+    border: 1px solid #cfe6dc;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f0faf5 0%, #ffffff 70%);
+  }
+
+  .trust-footer-card strong {
+    display: block;
+    margin-bottom: 3px;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .trust-footer-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 640px) {
+    .trust-hero {
+      padding-top: 16px;
+    }
+
+    .trust-container {
+      width: min(calc(100% - 28px), 900px);
+    }
+
+    .trust-lead {
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+    }
+
+    .trust-card {
+      padding: 20px 17px;
+      border-radius: 20px;
+    }
+
+    .trust-card :global(.prose h2) {
+      font-size: 1.28rem;
+    }
+
+    .trust-footer-card {
+      padding: 18px 16px;
+    }
+  }
+</style>
