@@ -131,6 +131,7 @@ Each calculation is an annualized estimate. Per-paycheck values are rounded to t
 - Exact primary keywords in title/H1/URL; secondary variants from the keyword clusters are handled as H2/H3/FAQ on the same page rather than thin duplicate URLs.
 - Home (`/`) is the Texas calculator and also exposes quick tabs for Florida and NYC.
 - `sitemap.xml` and `robots.txt` are generated at build time from the page registry.
+- `llms.txt` (concise AI index) and `llms-full.txt` (full guide + FAQ text) follow the [llmstxt.org](https://llmstxt.org/) convention for AI crawlers and assistants; both are generated from the same page data so they stay in sync with the site.
 - Trust content (methodology, official sources, privacy, terms, disclaimer) supports finance/YMYL E-E-A-T.
 - No competitor copy, images or branding were copied; all guide text and graphics are original.
 
