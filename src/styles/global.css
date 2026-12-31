@@ -334,6 +334,27 @@ ol {
   text-decoration-color: currentColor;
 }
 
+/* Buttons placed inside article copy must keep their own colours and no underline. */
+.prose a.btn {
+  text-decoration: none;
+}
+
+.prose a.btn.btn--primary {
+  color: var(--paper);
+}
+
+.prose a.btn.btn--primary:hover {
+  color: #fff;
+}
+
+.prose a.btn.btn--ghost {
+  color: var(--ink);
+}
+
+.prose a.btn.btn--ghost:hover {
+  color: var(--paper);
+}
+
 .prose ul,
 .prose ol {
   margin: 1rem 0 0;
