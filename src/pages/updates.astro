@@ -1,0 +1,40 @@
+---
+import TrustLayout from '../components/TrustLayout.astro';
+---
+
+<TrustLayout
+  title="Site updates & changelog | Texas Paycheck Calculator"
+  description="Public changelog for Texas Paycheck Calculator: calculator releases, new states, tools, guides, Spanish edition, tax source reviews and corrections."
+  path="/updates/"
+  h1="Site updates & changelog"
+  lead="A public record of what changed on The Paycheck Desk: new calculators and tools, rate source reviews, corrections and accessibility fixes. Estimates and content are reviewed before publishing."
+  eyebrow="Changelog"
+>
+  <p><strong>Last updated:</strong> January 1, 2027</p>
+
+  <h2>January 1, 2027 — Full Spanish edition</h2>
+  <ul>
+    <li>Added a complete Spanish edition at <a href="/es/">/es/</a>: 18 state and city paycheck calculators, 8 planning tools, 8 guides, the embeddable widget, and localized privacy, terms, disclaimer, methodology and contact pages.</li>
+    <li>Added Spanish Open Graph images, Spanish <code>llms.txt</code> / <code>llms-full.txt</code> sections, language switcher and <code>hreflang</code> pairs across calculators, tools, guides and legal pages.</li>
+    <li>Added 10 new state calculators to the English edition (California, New Jersey, Georgia, Arizona, Pennsylvania, North Carolina, Virginia, Washington, Massachusetts, Maryland).</li>
+    <li>Added Google Consent Mode v2 defaults with a localized cookie banner and cookie-settings control.</li>
+    <li>Added a public <a href="/editorial-policy/">editorial and corrections policy</a>, this changelog, page feedback buttons and site search.</li>
+    <li>Added static validation, Playwright smoke tests, accessibility checks and the weekly tax source monitor to the deployment workflow.</li>
+  </ul>
+
+  <h2>December 31, 2026 — 2027 tax year update</h2>
+  <ul>
+    <li>Updated federal withholding tables to IRS Publication 15-T (2027), the 2027 Social Security wage base of $192,300, and 2027 retirement plan limits from IRS Notice 2026-66.</li>
+    <li>Reviewed state rules for Texas, Florida, New York City, Illinois, Ohio, Michigan, Colorado and Oregon; added the 2027 Colorado graduated withholding schedule and FAMLI rate.</li>
+    <li>Published 8 pay planning tools and 8 plain-English paycheck guides, plus the embeddable calculator at <a href="/embed/">/embed/</a>.</li>
+    <li>Added structured data, Open Graph images, <code>sitemap.xml</code>, <code>robots.txt</code>, <code>llms.txt</code> and <code>llms-full.txt</code>.</li>
+  </ul>
+
+  <h2>How updates work</h2>
+  <p>
+    Each tax year we re-check the official federal and state sources listed on every calculator page and update
+    rates, thresholds, worked examples and the review date together. Changes are reviewed by a person before
+    publishing; the scheduled source monitor only opens a GitHub issue when an official page changes. If you
+    spot an error, please report it through the <a href="/contact/">contact page</a> with the official source.
+  </p>
+</TrustLayout>

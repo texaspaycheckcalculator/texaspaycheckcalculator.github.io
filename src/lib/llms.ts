@@ -285,6 +285,47 @@ Index file: ${base}/llms.txt
   const pages = CALCULATOR_PAGES.map((page) => pageMarkdown(page.slug)).join('\n\n---\n\n');
   const tools = TOOLS.map((tool) => toolMarkdown(tool.slug)).join('\n\n---\n\n');
   const guides = GUIDES.map((guide) => guideMarkdown(guide.slug)).join('\n\n---\n\n');
+
+  const esPagesMd = ES_CALCULATOR_PAGES.map((page) =>
+    genericMarkdown({
+      h1: page.h1,
+      url: `${base}${page.path}`,
+      topic: page.stateKey,
+      lead: page.heroLead,
+      quickAnswer: page.quickAnswer,
+      sections: page.sections,
+      faqs: page.faqs,
+      faqTitle: page.faqTitle ?? 'Preguntas frecuentes',
+      sources: page.sources,
+    }),
+  ).join('\n\n---\n\n');
+  const esToolsMd = ES_TOOLS.map((tool) =>
+    genericMarkdown({
+      h1: tool.h1,
+      url: `${base}${tool.path}`,
+      topic: tool.kicker,
+      lead: tool.heroLead,
+      quickAnswer: tool.quickAnswer,
+      sections: tool.sections,
+      faqs: tool.faqs,
+      faqTitle: 'Preguntas frecuentes',
+      sources: tool.sources,
+    }),
+  ).join('\n\n---\n\n');
+  const esGuidesMd = ES_GUIDES.map((guide) =>
+    genericMarkdown({
+      h1: guide.h1,
+      url: `${base}${guide.path}`,
+      topic: guide.kicker,
+      lead: guide.heroLead,
+      quickAnswer: guide.quickAnswer,
+      sections: guide.sections,
+      faqs: guide.faqs,
+      faqTitle: 'Preguntas frecuentes',
+      sources: guide.sources,
+    }),
+  ).join('\n\n---\n\n');
+  const esBlock = `\n\n---\n\n# Edición en español (Español)\n\n${esPagesMd}\n\n---\n\n${esToolsMd}\n\n---\n\n${esGuidesMd}`;
   const trust = `
 
 ---
@@ -304,5 +345,5 @@ ${base}/terms/ and ${base}/disclaimer/ — Educational estimates only; not tax, 
 ${base}/contact/ — Corrections and bug reports through GitHub Issues: ${SITE.repoIssuesUrl}
 `;
 
-  return `${header}${pages}\n\n---\n\n${tools}\n\n---\n\n${guides}${trust}`;
+  return `${header}${pages}\n\n---\n\n${tools}\n\n---\n\n${guides}${esBlock}\n\n---\n\n${trust}`;
 }

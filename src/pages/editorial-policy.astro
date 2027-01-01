@@ -1,0 +1,75 @@
+---
+import TrustLayout from '../components/TrustLayout.astro';
+---
+
+<TrustLayout
+  title="Editorial & corrections policy | Texas Paycheck Calculator"
+  description="How Texas Paycheck Calculator researches tax rules, reviews official sources, handles corrections and uses automation — without sponsored rankings or invented credentials."
+  path="/editorial-policy/"
+  h1="Editorial & corrections policy"
+  lead="How we decide what goes on this site, how every tax figure is checked, and what happens when a rate, calculation or explanation is wrong."
+  eyebrow="Standards"
+>
+  <p><strong>Last updated:</strong> January 1, 2027</p>
+
+  <h2>Who publishes the site</h2>
+  <p>
+    Texas Paycheck Calculator (The Paycheck Desk) is an independent educational project published by its
+    editorial team through an open GitHub repository. We do not use personal author bylines or stock
+    “tax expert” personas. Every page is published under the editorial team name, and the full calculation
+    code is available for inspection in the public repository. No payroll company, tax preparer, advertiser or
+    government agency sponsors or controls our content.
+  </p>
+
+  <h2>Source hierarchy</h2>
+  <ol class="steps">
+    <li><strong>Primary official sources:</strong> IRS publications, notices and forms; the Social Security Administration; and state departments of revenue, taxation or labor.</li>
+    <li><strong>Enacted statutes and session laws:</strong> used when a 2027 rate or threshold is scheduled in law but agency tables are still preliminary.</li>
+    <li><strong>Agency guidance and FAQs:</strong> used for administrative details such as local wage bases, leave-program rates and withholding forms.</li>
+    <li><strong>Secondary explanations:</strong> never used as the sole basis for a rate. If a figure cannot be traced to an official source or enacted law, it is not published as fact.</li>
+  </ol>
+
+  <h2>Review process and annual updates</h2>
+  <p>
+    Rates, thresholds, bracket tables, local rates and worked examples are stored in one source file
+    (<code>src/lib/tax/rates2027.ts</code> and the state page data) and reviewed each tax year. A change is only
+    published after a person compares the official source, updates the figures in code, updates the page copy
+    and FAQs, adds or adjusts unit tests, and changes the review date. When official 2027 guidance is still
+    draft or not published (for example, a preliminary inflation-adjusted threshold), the page says so next to
+    the figure. We never auto-publish a tax rate change from a scraper or monitor.
+  </p>
+
+  <h2>How automation is used</h2>
+  <ul>
+    <li><strong>Source monitor:</strong> a scheduled GitHub Action fetches the official URLs in <code>scripts/tax-sources.json</code>, hashes their text or PDF bytes, and opens a GitHub issue for manual review if something changes. It does not edit or deploy rates.</li>
+    <li><strong>Build-time calculations:</strong> worked examples, take-home tables, FAQ dollar figures and Spanish translations of numbers are generated from the same tax engine used by the calculator, so numbers stay consistent across languages and pages.</li>
+    <li><strong>Automated checks:</strong> unit tests, static validation, browser smoke tests, accessibility checks and link checks catch broken links, missing metadata, hreflang mistakes and calculation regressions before deployment.</li>
+    <li><strong>Editorial review:</strong> prose, explanations, assumptions and any new tax rule are reviewed by a person before publishing. Automation never invents a credential, review, or official endorsement.</li>
+  </ul>
+
+  <h2>Corrections policy</h2>
+  <p>
+    If you find a rate, formula, translation or explanation that looks wrong, open an issue through the
+    <a href="/contact/">contact page</a> with the page URL and the official source. We aim to verify reports
+    against the primary source, correct confirmed errors in code and content, add a regression test, and note
+    material changes in the <a href="/updates/">site updates &amp; changelog</a>. We do not remove or hide
+    substantive errors silently. If a source changes after publication, we update the page and its review date
+    rather than leaving stale guidance live.
+  </p>
+
+  <h2>Advertising, sponsorships and rankings</h2>
+  <p>
+    The site currently has no paid placements, sponsored rankings, affiliate recommendations or display ads. If
+    that changes in the future, paid content or affiliate links will be clearly labeled and will not change
+    how calculators are ordered or how rates are calculated. We do not accept payment to rank a payroll
+    provider, tax product or financial company.
+  </p>
+
+  <h2>Independence and trademarks</h2>
+  <p>
+    “ADP” and other third-party names are used only to describe independent calculators that address common
+    search queries. We are not affiliated with, endorsed by or connected to ADP, SmartAsset, any government
+    agency or any payroll provider. See our <a href="/disclaimer/">disclaimer</a> and
+    <a href="/terms/">terms of use</a>.
+  </p>
+</TrustLayout>

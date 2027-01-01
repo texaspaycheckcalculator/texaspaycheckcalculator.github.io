@@ -124,6 +124,7 @@ const OG_PAGES = [
 ];
 
 function ogSvg(page) {
+  const es = page.locale === 'es';
   const maxLen = Math.max(page.line1.length, page.line2.length);
   const titleSize = maxLen > 19 ? 64 : maxLen > 15 ? 72 : 80;
   const badgeWidth = page.badge.length > 2 ? 72 : 58;
@@ -142,10 +143,10 @@ function ogSvg(page) {
   <!-- Masthead -->
   <rect width="1200" height="50" fill="${INK}"/>
   <text x="56" y="31" font-family="${MONO}" font-size="14" font-weight="700" letter-spacing="2.2" fill="${PAPER}">THE PAYCHECK DESK</text>
-  <text x="1144" y="31" text-anchor="end" font-family="${MONO}" font-size="13" letter-spacing="1.4" fill="#C9C2B3">TAX YEAR 2027  /  SOURCES REVIEWED DEC 31, 2026</text>
+  <text x="1144" y="31" text-anchor="end" font-family="${MONO}" font-size="13" letter-spacing="1.4" fill="#C9C2B3">${es ? 'AÑO FISCAL 2027  /  FUENTES REVISADAS 1 ENE 2027' : 'TAX YEAR 2027  /  SOURCES REVIEWED DEC 31, 2026'}</text>
 
   <!-- Left editorial block -->
-  <text x="60" y="116" font-family="${MONO}" font-size="14" font-weight="700" letter-spacing="2.4" fill="${ACCENT_DARK}">FREE 2027 PAYCHECK CALCULATOR  /  ${esc(page.badge)}</text>
+  <text x="60" y="116" font-family="${MONO}" font-size="14" font-weight="700" letter-spacing="2.4" fill="${ACCENT_DARK}">${es ? 'CALCULADORA GRATIS 2027  /  ' : 'FREE 2027 PAYCHECK CALCULATOR  /  '}${esc(page.badge)}</text>
   <text x="58" y="218" font-family="${SERIF}" font-size="${titleSize}" font-weight="700" letter-spacing="-2.8" fill="${INK}">${esc(page.line1)}</text>
   <text x="58" y="${218 + titleSize + 6}" font-family="${SERIF}" font-size="${titleSize}" font-weight="700" font-style="italic" letter-spacing="-2.8" fill="${ACCENT}">${esc(page.line2)}</text>
 
@@ -156,7 +157,7 @@ function ogSvg(page) {
   <!-- Bottom bar -->
   <rect x="60" y="536" width="${badgeWidth}" height="38" fill="${INK}"/>
   <text x="${60 + badgeWidth / 2}" y="562" text-anchor="middle" font-family="${MONO}" font-size="16" font-weight="700" letter-spacing="1" fill="${PAPER}">${esc(page.badge)}</text>
-  <text x="${60 + badgeWidth + 18}" y="562" font-family="${MONO}" font-size="13" letter-spacing="0.9" fill="${MUTED}">NO SIGNUP  ·  PRIVATE BY DESIGN  ·  BROWSER-ONLY MATH</text>
+  <text x="${60 + badgeWidth + 18}" y="562" font-family="${MONO}" font-size="13" letter-spacing="0.9" fill="${MUTED}">${es ? 'SIN REGISTRO  ·  PRIVADO  ·  CÁLCULO EN TU NAVEGADOR' : 'NO SIGNUP  ·  PRIVATE BY DESIGN  ·  BROWSER-ONLY MATH'}</text>
   <text x="1144" y="592" text-anchor="end" font-family="${MONO}" font-size="13" letter-spacing="0.8" fill="${ACCENT_DARK}">texaspaycheckcalculator.github.io</text>
 
   <!-- Pay stub card -->
@@ -167,9 +168,9 @@ function ogSvg(page) {
     <text x="1130" y="154" text-anchor="end" font-family="${MONO}" font-size="11.5" letter-spacing="1.4" fill="#F29A7C">2027</text>
     <line x1="884" y1="170" x2="1130" y2="170" stroke="${PAPER}" stroke-opacity="0.32" stroke-dasharray="4 4"/>
 
-    <text x="884" y="198" font-family="${MONO}" font-size="10.5" letter-spacing="1.6" fill="#BFB7A7">ESTIMATED TAKE-HOME</text>
+    <text x="884" y="198" font-family="${MONO}" font-size="10.5" letter-spacing="1.6" fill="#BFB7A7">${es ? 'PAGO NETO ESTIMADO' : 'ESTIMATED TAKE-HOME'}</text>
     <text x="882" y="262" font-family="${SANS}" font-size="62" font-weight="800" letter-spacing="-3.4" fill="#FFFDF8">${esc(page.keep)}</text>
-    <text x="884" y="288" font-family="${SANS}" font-size="${(page.keepLabel || 'of gross pay kept').length > 28 ? 13 : 15}" fill="#BFB7A7">${esc(page.keepLabel || 'of gross pay kept')}</text>
+    <text x="884" y="288" font-family="${SANS}" font-size="${(page.keepLabel || 'of gross pay kept').length > 28 ? 12.5 : 15}" fill="#BFB7A7">${esc(page.keepLabel || 'of gross pay kept')}</text>
 
     <rect x="884" y="312" width="246" height="12" fill="${PAPER}" fill-opacity="0.14"/>
     <rect x="884" y="312" width="160" height="12" fill="#2A9D78"/>
@@ -177,16 +178,16 @@ function ogSvg(page) {
     <rect x="1082" y="312" width="26" height="12" fill="#E2A63D"/>
     <rect x="1110" y="312" width="20" height="12" fill="#6B9BCC"/>
 
-    <text x="884" y="356" font-family="${MONO}" font-size="10.5" letter-spacing="1" fill="${PAPER}">■ TAKE-HOME</text>
-    <text x="1130" y="356" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="#BFB7A7">EST.</text>
+    <text x="884" y="356" font-family="${MONO}" font-size="10.5" letter-spacing="1" fill="${PAPER}">■ ${es ? 'PAGO NETO' : 'TAKE-HOME'}</text>
+    <text x="1130" y="356" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="#BFB7A7">${es ? 'EST.' : 'EST.'}</text>
     <line x1="884" y1="372" x2="1130" y2="372" stroke="${PAPER}" stroke-opacity="0.2"/>
-    <text x="884" y="398" font-family="${MONO}" font-size="10.5" letter-spacing="1" fill="#E4572E">■ FEDERAL</text>
-    <text x="1130" y="398" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="#BFB7A7">WITHHELD</text>
+    <text x="884" y="398" font-family="${MONO}" font-size="10.5" letter-spacing="1" fill="#E4572E">■ ${es ? 'FEDERAL' : 'FEDERAL'}</text>
+    <text x="1130" y="398" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="#BFB7A7">${es ? 'RETENIDO' : 'WITHHELD'}</text>
     <line x1="884" y1="414" x2="1130" y2="414" stroke="${PAPER}" stroke-opacity="0.2"/>
     <text x="884" y="440" font-family="${MONO}" font-size="10.5" letter-spacing="1" fill="#E2A63D">■ FICA</text>
     <text x="1130" y="440" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="#BFB7A7">6.2% + 1.45%</text>
     <line x1="884" y1="456" x2="1130" y2="456" stroke="${PAPER}" stroke-opacity="0.2"/>
-    <text x="884" y="478" font-family="${MONO}" font-size="10" letter-spacing="1.2" fill="#8F897C">UPDATED FOR 2027 RULES</text>
+    <text x="884" y="478" font-family="${MONO}" font-size="10" letter-spacing="1.2" fill="#8F897C">${es ? 'REGLAS 2027' : 'UPDATED FOR 2027 RULES'}</text>
   </g>
 </svg>`;
 }
@@ -232,7 +233,45 @@ const EXTRA_OG_PAGES = [
   { file: 'maryland-paycheck-calculator.png', badge: 'MD', line1: 'Maryland Paycheck', line2: 'Calculator', sub1: 'State brackets, county tax, the new 0.45%', sub2: 'FAMLI deduction and federal tax for 2027.', keep: '76.8%', keepLabel: 'of $60,000 kept in Maryland (3% county)', meta: 'No. 19 / Maryland' },
 ];
 
-for (const page of [...OG_PAGES, ...EXTRA_OG_PAGES]) {
+const ES_OG_PAGES = [
+  { file: 'es-home.png', badge: 'TX', locale: 'es', line1: 'Calculadora de', line2: 'cheque de Texas', sub1: 'Tu pago neto de 2027 después del impuesto', sub2: 'federal y FICA. Texas no tiene impuesto estatal.', keep: '84.1%', keepLabel: 'de $60,000 conservado en Texas', meta: 'Texas / 2027' },
+  { file: 'es-florida-paycheck-calculator.png', badge: 'FL', locale: 'es', line1: 'Calculadora de', line2: 'cheque de Florida', sub1: 'Sin impuesto estatal sobre la renta.', sub2: 'Impuesto federal, Seguro Social y Medicare.', keep: '84.1%', keepLabel: 'de $60,000 conservado en Florida', meta: 'Florida / 2027' },
+  { file: 'es-nyc-paycheck-calculator.png', badge: 'NYC', locale: 'es', line1: 'Cheque de pago', line2: 'de Nueva York', sub1: 'Impuesto estatal, de la ciudad, licencia', sub2: 'familiar pagada y discapacidad.', keep: '76.1%', keepLabel: 'de $60,000 conservado en NYC', meta: 'Nueva York / 2027' },
+  { file: 'es-illinois-paycheck-calculator.png', badge: 'IL', locale: 'es', line1: 'Cheque de pago', line2: 'de Illinois', sub1: 'Tasa fija de 4.95% y asignación', sub2: 'básica del IL-W-4 para 2027.', keep: '79.4%', keepLabel: 'de $60,000 conservado en Illinois', meta: 'Illinois / 2027' },
+  { file: 'es-ohio-paycheck-calculator.png', badge: 'OH', locale: 'es', line1: 'Cheque de pago', line2: 'de Ohio', sub1: 'Tramos estatales, impuesto municipal', sub2: 'y distrito escolar en 2027.', keep: '81.7%', keepLabel: 'de $60,000 conservado en Ohio', meta: 'Ohio / 2027' },
+  { file: 'es-michigan-paycheck-calculator.png', badge: 'MI', locale: 'es', line1: 'Cheque de pago', line2: 'de Míchigan', sub1: '4.25% estatal, exención personal y', sub2: 'impuesto municipal de Detroit o Grand Rapids.', keep: '80.3%', keepLabel: 'de $60,000 conservado en Míchigan', meta: 'Míchigan / 2027' },
+  { file: 'es-colorado-paycheck-calculator.png', badge: 'CO', locale: 'es', line1: 'Cheque de pago', line2: 'de Colorado', sub1: 'Tramos de 3.7% a 8.4% y prima', sub2: 'FAMLI del 0.43% en 2027.', keep: '80.1%', keepLabel: 'de $60,000 conservado en Colorado', meta: 'Colorado / 2027' },
+  { file: 'es-oregon-paycheck-calculator.png', badge: 'OR', locale: 'es', line1: 'Cheque de pago', line2: 'de Oregón', sub1: 'Tramos estatales, Paid Leave, tránsito', sub2: 'e impuestos locales de Portland.', keep: '76.8%', keepLabel: 'de $60,000 conservado en Oregón', meta: 'Oregón / 2027' },
+  { file: 'es-california-paycheck-calculator.png', badge: 'CA', locale: 'es', line1: 'Cheque de pago', line2: 'de California', sub1: 'Tramos de 1% a 13.3%, SDI del 1.4%', sub2: 'y retención federal en 2027.', keep: '80.1%', keepLabel: 'de $60,000 conservado en California', meta: 'California / 2027' },
+  { file: 'es-new-jersey-paycheck-calculator.png', badge: 'NJ', locale: 'es', line1: 'Cheque de pago de', line2: 'Nueva Jersey', sub1: 'Impuesto estatal, TDI, FLI, UI y', sub2: 'fondo laboral en 2027.', keep: '80.3%', keepLabel: 'de $60,000 conservado en Nueva Jersey', meta: 'Nueva Jersey / 2027' },
+  { file: 'es-georgia-paycheck-calculator.png', badge: 'GA', locale: 'es', line1: 'Cheque de pago', line2: 'de Georgia', sub1: 'Tasa fija de 4.99% y deducción', sub2: 'estándar de $15,000 en 2027.', keep: '80.4%', keepLabel: 'de $60,000 conservado en Georgia', meta: 'Georgia / 2027' },
+  { file: 'es-arizona-paycheck-calculator.png', badge: 'AZ', locale: 'es', line1: 'Cheque de pago', line2: 'de Arizona', sub1: 'Tasa fija de 2.5% con deducción', sub2: 'estándar igual a la federal.', keep: '82.3%', keepLabel: 'de $60,000 conservado en Arizona', meta: 'Arizona / 2027' },
+  { file: 'es-pennsylvania-paycheck-calculator.png', badge: 'PA', locale: 'es', line1: 'Cheque de pago de', line2: 'Pensilvania', sub1: '3.07% estatal más impuesto local', sub2: 'sobre ingresos y FICA.', keep: '80.0%', keepLabel: 'de $60,000 conservado en Pensilvania', meta: 'Pensilvania / 2027' },
+  { file: 'es-north-carolina-paycheck-calculator.png', badge: 'NC', locale: 'es', line1: 'Cheque de pago de', line2: 'Carolina del Norte', sub1: 'Nueva tasa fija de 3.49% y', sub2: 'deducción de $12,750 en 2027.', keep: '81.3%', keepLabel: 'de $60,000 conservado en Carolina del Norte', meta: 'Carolina del Norte / 2027' },
+  { file: 'es-virginia-paycheck-calculator.png', badge: 'VA', locale: 'es', line1: 'Cheque de pago', line2: 'de Virginia', sub1: 'Tramos de 2% a 5.75% y deducción', sub2: 'estándar de $9,200 en 2027.', keep: '79.7%', keepLabel: 'de $60,000 conservado en Virginia', meta: 'Virginia / 2027' },
+  { file: 'es-washington-paycheck-calculator.png', badge: 'WA', locale: 'es', line1: 'Cheque de pago', line2: 'de Washington', sub1: 'Sin impuesto sobre la renta: solo', sub2: 'PFML, WA Cares, impuesto federal y FICA.', keep: '82.7%', keepLabel: 'de $60,000 conservado en Washington', meta: 'Washington / 2027' },
+  { file: 'es-massachusetts-paycheck-calculator.png', badge: 'MA', locale: 'es', line1: 'Cheque de pago de', line2: 'Massachusetts', sub1: '5% estatal, recargo para ingresos', sub2: 'altos, PFML y FICA en 2027.', keep: '79.0%', keepLabel: 'de $60,000 conservado en Massachusetts', meta: 'Massachusetts / 2027' },
+  { file: 'es-maryland-paycheck-calculator.png', badge: 'MD', locale: 'es', line1: 'Cheque de pago', line2: 'de Maryland', sub1: 'Tramos estatales, impuesto del condado,', sub2: 'FAMLI del 0.45% y FICA.', keep: '76.8%', keepLabel: 'de $60,000 conservado en Maryland', meta: 'Maryland / 2027' },
+  { file: 'es-bonus-tax-calculator.png', badge: 'BONO', locale: 'es', line1: 'Impuesto de', line2: 'bonos', sub1: 'Cuánto queda de un bono de 2027 después', sub2: 'del 22% federal, FICA e impuesto estatal.', keep: '$7,035', keepLabel: 'netos de un bono de $10,000 en Texas', meta: 'Herramientas / Bonos' },
+  { file: 'es-compare-paycheck-offers.png', badge: 'OFERTAS', locale: 'es', line1: 'Comparar', line2: 'ofertas', sub1: 'Dos empleos o dos estados, lado a lado', sub2: 'después de impuestos federales y estatales.', keep: '$2,711', keepLabel: 'más neto: $70k Texas vs $75k NYC', meta: 'Herramientas / Ofertas' },
+  { file: 'es-target-take-home-pay-calculator.png', badge: 'META', locale: 'es', line1: 'Pago neto', line2: 'deseado', sub1: 'Escribe el neto que quieres por cheque', sub2: 'y calcula el salario bruto necesario.', keep: '$62K', keepLabel: 'salario para $2,000 netos en Texas', meta: 'Herramientas / Meta' },
+  { file: 'es-hourly-to-salary-calculator.png', badge: 'HORA', locale: 'es', line1: 'Salario por', line2: 'hora', sub1: 'Convierte una tarifa por hora en pago', sub2: 'anual, mensual y quincenal con horas extra.', keep: '$52K', keepLabel: '$25/hora a 40 horas por 52 semanas', meta: 'Herramientas / Hora' },
+  { file: 'es-pay-raise-calculator.png', badge: 'AUMENTO', locale: 'es', line1: 'Aumento de', line2: 'sueldo', sub1: 'Mira cuánto de un aumento de 2027 llega', sub2: 'a tu cuenta después de impuestos.', keep: '+$4,821', keepLabel: 'netos de un aumento del 10% sobre $60k', meta: 'Herramientas / Aumento' },
+  { file: 'es-1099-tax-calculator.png', badge: '1099', locale: 'es', line1: 'Impuestos', line2: '1099', sub1: 'Calcula el impuesto de trabajo independiente,', sub2: 'la renta y el pago trimestral de 2027.', keep: '$25,477', keepLabel: 'impuesto total sobre $100,000 en Texas', meta: 'Herramientas / 1099' },
+  { file: 'es-employer-payroll-tax-calculator.png', badge: 'EMPLEADOR', locale: 'es', line1: 'Costo del', line2: 'empleador', sub1: 'Salario más Seguro Social, Medicare,', sub2: 'FUTA y desempleo estatal del empleador.', keep: '8.0%', keepLabel: 'de recargo sobre un salario de $75,000', meta: 'Herramientas / Empleador' },
+  { file: 'es-401k-calculator.png', badge: '401(K)', locale: 'es', line1: 'Calculadora', line2: 'de 401(k)', sub1: 'Mira el ahorro de impuestos y el cambio en', sub2: 'tu pago neto con una aportación en 2027.', keep: '$360', keepLabel: 'ahorrados con 5% sobre $60,000 en Texas', meta: 'Herramientas / 401(k)' },
+  { file: 'es-guias.png', badge: 'GUÍAS', locale: 'es', line1: 'Guías de cheque', line2: 'de pago 2027', sub1: 'Guías claras en español sobre FICA, OASDI,', sub2: 'FIT, YTD, salario por hora y estados.', keep: '08', keepLabel: 'guías con ejemplos y calculadoras', meta: 'Guías / Índice' },
+  { file: 'es-tabla-de-salario-por-hora.png', badge: 'GUÍA', locale: 'es', line1: 'Tabla de salario', line2: 'por hora 2027', sub1: 'Convierte de $15 a $60 por hora en pago', sub2: 'semanal, quincenal, mensual y anual.', keep: '$52K', keepLabel: '$25 por hora a tiempo completo', meta: 'Guía / Salario por hora' },
+  { file: 'es-que-es-fica-en-mi-cheque-de-pago.png', badge: 'GUÍA', locale: 'es', line1: '¿Qué es FICA', line2: 'en mi cheque?', sub1: 'Tasas de 2027 del Seguro Social y Medicare,', sub2: 'base salarial y ejemplos claros.', keep: '7.65%', keepLabel: 'tasa FICA del empleado en 2027', meta: 'Guía / FICA' },
+  { file: 'es-que-es-oasdi-en-mi-cheque-de-pago.png', badge: 'GUÍA', locale: 'es', line1: '¿Qué es OASDI', line2: 'en mi cheque?', sub1: 'La línea del Seguro Social, la base de', sub2: '$192,300 y ejemplos para 2027.', keep: '6.2%', keepLabel: 'Seguro Social hasta $192,300', meta: 'Guía / OASDI' },
+  { file: 'es-que-es-fit-en-mi-cheque-de-pago.png', badge: 'GUÍA', locale: 'es', line1: '¿Qué es FIT', line2: 'en mi cheque?', sub1: 'Impuesto federal retenido: en qué se', sub2: 'diferencia de FICA y cómo lo fija tu W-4.', keep: 'FIT', keepLabel: 'impuesto federal retenido del pago', meta: 'Guía / FIT' },
+  { file: 'es-cuantos-cheques-de-pago-en-un-ano.png', badge: 'GUÍA', locale: 'es', line1: '¿Cuántos cheques', line2: 'de pago al año?', sub1: 'Calendario de 2027: 53 viernes con pago', sub2: 'semanal, 26 o 27 quincenales, 24 o 12.', keep: '53', keepLabel: 'viernes en 2027 con pago semanal', meta: 'Guía / Frecuencia de pago' },
+  { file: 'es-cuanto-impuesto-se-quita-de-mi-cheque-de-pago.png', badge: 'GUÍA', locale: 'es', line1: '¿Cuánto impuesto', line2: 'se quita?', sub1: 'Tasas efectivas y capas de retención', sub2: 'federal, estatal y local en 2027.', keep: '15.9%', keepLabel: 'de retención sobre $60,000 en Texas', meta: 'Guía / Retención' },
+  { file: 'es-que-significa-ytd-en-mi-cheque-de-pago.png', badge: 'GUÍA', locale: 'es', line1: 'YTD en tu', line2: 'cheque de pago', sub1: 'Qué significa año hasta la fecha, cuándo', sub2: 'se reinicia y cómo detectar errores.', keep: 'YTD', keepLabel: 'año hasta la fecha en tu recibo', meta: 'Guía / YTD' },
+  { file: 'es-texas-vs-florida-vs-nyc-comparacion.png', badge: 'GUÍA', locale: 'es', line1: 'Texas vs. Florida', line2: 'vs. NYC', sub1: 'Comparación de pago neto 2027 y salario', sub2: 'equivalente para igualar a Texas.', keep: '$4,784', keepLabel: 'menos neto en NYC con $60,000', meta: 'Guía / Comparación' },
+];
+
+for (const page of [...OG_PAGES, ...EXTRA_OG_PAGES, ...ES_OG_PAGES]) {
   const svg = ogSvg(page);
   await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(path.join(ogDir, page.file));
   console.log(`generated og/${page.file}`);

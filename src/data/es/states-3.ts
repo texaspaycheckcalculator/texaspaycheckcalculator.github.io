@@ -184,7 +184,7 @@ export const virginiaEs = buildEsStatePage({
   related: ['NC', 'MD', 'PA'],
   sources: [
     { label: 'Virginia Tax: resumen legislativo 26-82 (deducción estándar 2027)', url: 'https://tax.virginia.gov/laws-rules-decisions/legislative-summaries/26-82' },
-    { label: 'Virginia Tax: impuesto sobre la renta individual', url: 'https://tax.virginia.gov/tax-types/individual-income-tax' },
+    { label: 'Virginia Tax: impuesto sobre la renta individual', url: 'https://tax.virginia.gov/individuals' },
   ],
 });
 

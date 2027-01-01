@@ -26,6 +26,10 @@ export const ES_ROUTES: Record<string, string> = {
   '/massachusetts-paycheck-calculator/': '/es/calculadora-de-cheque-massachusetts/',
   '/maryland-paycheck-calculator/': '/es/calculadora-de-cheque-maryland/',
   '/guides/': '/es/guias/',
+  '/calculators/': '/es/calculadoras/',
+  '/search/': '/es/buscar/',
+  '/updates/': '/es/actualizaciones/',
+  '/editorial-policy/': '/es/politica-editorial/',
   '/guides/hourly-to-salary-chart/': '/es/guias/tabla-de-salario-por-hora/',
   '/guides/what-is-fica-on-my-paycheck/': '/es/guias/que-es-fica-en-mi-cheque-de-pago/',
   '/guides/what-is-oasdi-on-my-paycheck/': '/es/guias/que-es-oasdi-en-mi-cheque-de-pago/',
@@ -70,6 +74,8 @@ export const ES_TRUST_PATHS = [
   '/es/contacto/',
   '/es/terminos/',
   '/es/aviso-legal/',
+  '/es/actualizaciones/',
+  '/es/politica-editorial/',
 ];
 
 /* ------------------------------------------------------------------ */
@@ -87,24 +93,24 @@ export interface EsCalculatorNav {
 }
 
 export const ES_CALCULATORS: EsCalculatorNav[] = [
-  { slug: 'inicio', path: '/es/', stateKey: 'TX', navLabel: 'Texas', badge: 'TX', title: 'Calculadora de cheque de pago de Texas', ogSlug: 'home' },
-  { slug: 'calculadora-de-cheque-florida', path: '/es/calculadora-de-cheque-florida/', stateKey: 'FL', navLabel: 'Florida', badge: 'FL', title: 'Calculadora de cheque de pago de Florida', ogSlug: 'florida-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-nyc', path: '/es/calculadora-de-cheque-nyc/', stateKey: 'NYC', navLabel: 'Nueva York (NYC)', badge: 'NYC', title: 'Calculadora de cheque de pago de NYC', ogSlug: 'nyc-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-illinois', path: '/es/calculadora-de-cheque-illinois/', stateKey: 'IL', navLabel: 'Illinois', badge: 'IL', title: 'Calculadora de cheque de pago de Illinois', ogSlug: 'illinois-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-ohio', path: '/es/calculadora-de-cheque-ohio/', stateKey: 'OH', navLabel: 'Ohio', badge: 'OH', title: 'Calculadora de cheque de pago de Ohio', ogSlug: 'ohio-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-michigan', path: '/es/calculadora-de-cheque-michigan/', stateKey: 'MI', navLabel: 'Míchigan', badge: 'MI', title: 'Calculadora de cheque de pago de Míchigan', ogSlug: 'michigan-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-colorado', path: '/es/calculadora-de-cheque-colorado/', stateKey: 'CO', navLabel: 'Colorado', badge: 'CO', title: 'Calculadora de cheque de pago de Colorado', ogSlug: 'colorado-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-oregon', path: '/es/calculadora-de-cheque-oregon/', stateKey: 'OR', navLabel: 'Oregón', badge: 'OR', title: 'Calculadora de cheque de pago de Oregón', ogSlug: 'oregon-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-california', path: '/es/calculadora-de-cheque-california/', stateKey: 'CA', navLabel: 'California', badge: 'CA', title: 'Calculadora de cheque de pago de California', ogSlug: 'california-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-nueva-jersey', path: '/es/calculadora-de-cheque-nueva-jersey/', stateKey: 'NJ', navLabel: 'Nueva Jersey', badge: 'NJ', title: 'Calculadora de cheque de pago de Nueva Jersey', ogSlug: 'new-jersey-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-georgia', path: '/es/calculadora-de-cheque-georgia/', stateKey: 'GA', navLabel: 'Georgia', badge: 'GA', title: 'Calculadora de cheque de pago de Georgia', ogSlug: 'georgia-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-arizona', path: '/es/calculadora-de-cheque-arizona/', stateKey: 'AZ', navLabel: 'Arizona', badge: 'AZ', title: 'Calculadora de cheque de pago de Arizona', ogSlug: 'arizona-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-pensilvania', path: '/es/calculadora-de-cheque-pensilvania/', stateKey: 'PA', navLabel: 'Pensilvania', badge: 'PA', title: 'Calculadora de cheque de pago de Pensilvania', ogSlug: 'pennsylvania-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-carolina-del-norte', path: '/es/calculadora-de-cheque-carolina-del-norte/', stateKey: 'NC', navLabel: 'Carolina del Norte', badge: 'NC', title: 'Calculadora de cheque de pago de Carolina del Norte', ogSlug: 'north-carolina-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-virginia', path: '/es/calculadora-de-cheque-virginia/', stateKey: 'VA', navLabel: 'Virginia', badge: 'VA', title: 'Calculadora de cheque de pago de Virginia', ogSlug: 'virginia-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-washington', path: '/es/calculadora-de-cheque-washington/', stateKey: 'WA', navLabel: 'Washington', badge: 'WA', title: 'Calculadora de cheque de pago de Washington', ogSlug: 'washington-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-massachusetts', path: '/es/calculadora-de-cheque-massachusetts/', stateKey: 'MA', navLabel: 'Massachusetts', badge: 'MA', title: 'Calculadora de cheque de pago de Massachusetts', ogSlug: 'massachusetts-paycheck-calculator' },
-  { slug: 'calculadora-de-cheque-maryland', path: '/es/calculadora-de-cheque-maryland/', stateKey: 'MD', navLabel: 'Maryland', badge: 'MD', title: 'Calculadora de cheque de pago de Maryland', ogSlug: 'maryland-paycheck-calculator' },
+  { slug: 'inicio', path: '/es/', stateKey: 'TX', navLabel: 'Texas', badge: 'TX', title: 'Calculadora de cheque de pago de Texas', ogSlug: 'es-home' },
+  { slug: 'calculadora-de-cheque-florida', path: '/es/calculadora-de-cheque-florida/', stateKey: 'FL', navLabel: 'Florida', badge: 'FL', title: 'Calculadora de cheque de pago de Florida', ogSlug: 'es-florida-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-nyc', path: '/es/calculadora-de-cheque-nyc/', stateKey: 'NYC', navLabel: 'Nueva York (NYC)', badge: 'NYC', title: 'Calculadora de cheque de pago de NYC', ogSlug: 'es-nyc-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-illinois', path: '/es/calculadora-de-cheque-illinois/', stateKey: 'IL', navLabel: 'Illinois', badge: 'IL', title: 'Calculadora de cheque de pago de Illinois', ogSlug: 'es-illinois-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-ohio', path: '/es/calculadora-de-cheque-ohio/', stateKey: 'OH', navLabel: 'Ohio', badge: 'OH', title: 'Calculadora de cheque de pago de Ohio', ogSlug: 'es-ohio-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-michigan', path: '/es/calculadora-de-cheque-michigan/', stateKey: 'MI', navLabel: 'Míchigan', badge: 'MI', title: 'Calculadora de cheque de pago de Míchigan', ogSlug: 'es-michigan-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-colorado', path: '/es/calculadora-de-cheque-colorado/', stateKey: 'CO', navLabel: 'Colorado', badge: 'CO', title: 'Calculadora de cheque de pago de Colorado', ogSlug: 'es-colorado-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-oregon', path: '/es/calculadora-de-cheque-oregon/', stateKey: 'OR', navLabel: 'Oregón', badge: 'OR', title: 'Calculadora de cheque de pago de Oregón', ogSlug: 'es-oregon-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-california', path: '/es/calculadora-de-cheque-california/', stateKey: 'CA', navLabel: 'California', badge: 'CA', title: 'Calculadora de cheque de pago de California', ogSlug: 'es-california-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-nueva-jersey', path: '/es/calculadora-de-cheque-nueva-jersey/', stateKey: 'NJ', navLabel: 'Nueva Jersey', badge: 'NJ', title: 'Calculadora de cheque de pago de Nueva Jersey', ogSlug: 'es-new-jersey-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-georgia', path: '/es/calculadora-de-cheque-georgia/', stateKey: 'GA', navLabel: 'Georgia', badge: 'GA', title: 'Calculadora de cheque de pago de Georgia', ogSlug: 'es-georgia-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-arizona', path: '/es/calculadora-de-cheque-arizona/', stateKey: 'AZ', navLabel: 'Arizona', badge: 'AZ', title: 'Calculadora de cheque de pago de Arizona', ogSlug: 'es-arizona-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-pensilvania', path: '/es/calculadora-de-cheque-pensilvania/', stateKey: 'PA', navLabel: 'Pensilvania', badge: 'PA', title: 'Calculadora de cheque de pago de Pensilvania', ogSlug: 'es-pennsylvania-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-carolina-del-norte', path: '/es/calculadora-de-cheque-carolina-del-norte/', stateKey: 'NC', navLabel: 'Carolina del Norte', badge: 'NC', title: 'Calculadora de cheque de pago de Carolina del Norte', ogSlug: 'es-north-carolina-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-virginia', path: '/es/calculadora-de-cheque-virginia/', stateKey: 'VA', navLabel: 'Virginia', badge: 'VA', title: 'Calculadora de cheque de pago de Virginia', ogSlug: 'es-virginia-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-washington', path: '/es/calculadora-de-cheque-washington/', stateKey: 'WA', navLabel: 'Washington', badge: 'WA', title: 'Calculadora de cheque de pago de Washington', ogSlug: 'es-washington-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-massachusetts', path: '/es/calculadora-de-cheque-massachusetts/', stateKey: 'MA', navLabel: 'Massachusetts', badge: 'MA', title: 'Calculadora de cheque de pago de Massachusetts', ogSlug: 'es-massachusetts-paycheck-calculator' },
+  { slug: 'calculadora-de-cheque-maryland', path: '/es/calculadora-de-cheque-maryland/', stateKey: 'MD', navLabel: 'Maryland', badge: 'MD', title: 'Calculadora de cheque de pago de Maryland', ogSlug: 'es-maryland-paycheck-calculator' },
 ];
 
 export function getEsCalculator(slug: string): EsCalculatorNav | undefined {
@@ -501,6 +507,8 @@ export const PAGE_TEXT = {
     helpLink: 'Contact the editors',
     factsAria: 'Key 2027 tax fact',
     taxYearLabel: 'Tax year 2027',
+    guidesTitle: 'Guides to read next',
+    guidesAll: 'All paycheck guides →',
     inLanguage: 'en-US',
   },
   es: {
@@ -533,6 +541,8 @@ export const PAGE_TEXT = {
     helpLink: 'Contacta al equipo editorial',
     factsAria: 'Dato fiscal clave de 2027',
     taxYearLabel: 'Año fiscal 2027',
+    guidesTitle: 'Guías para seguir leyendo',
+    guidesAll: 'Todas las guías →',
     inLanguage: 'es-US',
   },
 } as const;

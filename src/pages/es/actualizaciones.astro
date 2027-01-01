@@ -1,0 +1,42 @@
+---
+import TrustLayout from '../../components/TrustLayout.astro';
+---
+
+<TrustLayout
+  title="Actualizaciones y registro de cambios | Texas Paycheck Calculator"
+  description="Registro público de cambios de Texas Paycheck Calculator: nuevas calculadoras, estados, herramientas, guías, edición en español, revisión de fuentes fiscales y correcciones."
+  path="/es/actualizaciones/"
+  h1="Actualizaciones y registro de cambios"
+  lead="Un registro público de lo que cambió en The Paycheck Desk: nuevas calculadoras y herramientas, revisión de fuentes de tasas, correcciones y mejoras de accesibilidad. Las estimaciones y el contenido se revisan antes de publicarse."
+  eyebrow="Registro"
+  locale="es"
+>
+  <p><strong>Última actualización:</strong> 1 de enero de 2027</p>
+
+  <h2>1 de enero de 2027 — Edición completa en español</h2>
+  <ul>
+    <li>Se agregó una edición completa en español en <a href="/es/">/es/</a>: 18 calculadoras de cheque de pago por estado y ciudad, 8 herramientas de planificación, 8 guías, el widget para incrustar y páginas localizadas de privacidad, términos, aviso legal, metodología y contacto.</li>
+    <li>Se agregaron imágenes Open Graph en español, secciones en español en <code>llms.txt</code> y <code>llms-full.txt</code>, selector de idioma y pares <code>hreflang</code> en calculadoras, herramientas, guías y páginas legales.</li>
+    <li>Se agregaron 10 nuevas calculadoras estatales a la edición en inglés (California, Nueva Jersey, Georgia, Arizona, Pensilvania, Carolina del Norte, Virginia, Washington, Massachusetts, Maryland).</li>
+    <li>Se agregaron valores predeterminados de Google Consent Mode v2 con un aviso de cookies localizado y un control de configuración de cookies.</li>
+    <li>Se agregaron una <a href="/es/politica-editorial/">política editorial y de correcciones</a> pública, este registro de cambios, botones de comentarios por página y búsqueda en el sitio.</li>
+    <li>Se agregaron validación estática, pruebas Playwright, controles de accesibilidad y el monitor semanal de fuentes fiscales al flujo de despliegue.</li>
+  </ul>
+
+  <h2>31 de diciembre de 2026 — Actualización del año fiscal 2027</h2>
+  <ul>
+    <li>Se actualizaron las tablas federales de retención a la Publicación 15-T del IRS (2027), la base del Seguro Social de $192,300 y los límites de retiro de 2027 del Aviso 2026-66 del IRS.</li>
+    <li>Se revisaron las reglas de Texas, Florida, Nueva York (NYC), Illinois, Ohio, Míchigan, Colorado y Oregón; se agregó la tabla graduada de retención de Colorado 2027 y la tasa de FAMLI.</li>
+    <li>Se publicaron 8 herramientas de planificación de pago y 8 guías de cheque de pago, además de la calculadora para incrustar en <a href="/es/embed/">/es/embed/</a>.</li>
+    <li>Se agregaron datos estructurados, imágenes Open Graph, <code>sitemap.xml</code>, <code>robots.txt</code>, <code>llms.txt</code> y <code>llms-full.txt</code>.</li>
+  </ul>
+
+  <h2>Cómo funcionan las actualizaciones</h2>
+  <p>
+    Cada año fiscal volvemos a revisar las fuentes oficiales federales y estatales enumeradas en cada página de
+    calculadora y actualizamos tasas, umbrales, ejemplos y la fecha de revisión juntos. Los cambios los revisa
+    una persona antes de publicarse; el monitor programado de fuentes solo abre un issue de GitHub cuando cambia
+    una página oficial. Si encuentras un error, repórtalo mediante la <a href="/es/contacto/">página de contacto</a>
+    con la fuente oficial.
+  </p>
+</TrustLayout>

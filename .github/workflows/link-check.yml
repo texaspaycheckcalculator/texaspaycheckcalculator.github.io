@@ -1,0 +1,50 @@
+name: External link check
+
+on:
+  schedule:
+    # Every Tuesday at 09:00 UTC
+    - cron: '0 9 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+        env:
+          SITE_URL: https://texaspaycheckcalculator.github.io
+
+      - name: Check external links
+        run: node scripts/check-external-links.mjs
+
+      - name: Open issue if external links fail
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          EXISTING=$(gh issue list --state open --search "External link check failed in:title" --json number --jq '.[0].number // empty')
+          BODY=$(printf 'The scheduled external link check failed on %s.\n\nRun `npm run test:links` locally to see the failing URLs and update or remove outdated source links.' "$(date -u +%Y-%m-%dT%H:%MZ)")
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh label create link-check --color "D84A24" --description "Scheduled external link check failure" 2>/dev/null || true
+            gh issue create --title "External link check failed" --label link-check --body "$BODY"
+          fi

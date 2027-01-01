@@ -1,0 +1,456 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CALCULATORS, GUIDE_NAV, TOOL_NAV, SITE } from '../data/site';
+import { GUIDES } from '../data/guides';
+import { TOOLS } from '../data/tools';
+import {
+  ES_CALCULATORS,
+  getAlternatePath,
+  type Locale,
+} from '../lib/i18n';
+import { ES_TOOLS, ES_TOOL_NAV } from '../data/es/tools';
+import { ES_GUIDES } from '../data/es/guides';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const isEs = locale === 'es';
+const path = isEs ? '/es/calculadoras/' : '/calculators/';
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const pageUrl = `${siteBase}${path}`;
+
+const title = isEs
+  ? 'Todas las calculadoras y herramientas 2027 | The Paycheck Desk'
+  : 'All Paycheck Calculators, Tools & Guides 2027 | The Paycheck Desk';
+const description = isEs
+  ? 'Directorio completo: 18 calculadoras de cheque de pago por estado y ciudad, 8 herramientas de pago y 8 guías en español para 2027.'
+  : 'Full directory: 18 state and city paycheck calculators, 8 pay planning tools and 8 paycheck guides for 2027.';
+
+const calculators = isEs
+  ? ES_CALCULATORS.map((item) => ({
+      href: item.path,
+      badge: item.badge,
+      title: item.title,
+      blurb:
+        item.stateKey === 'TX'
+          ? 'Sin impuesto estatal sobre la renta: solo impuesto federal y FICA en 2027.'
+          : `Estimación de pago neto 2027 para ${item.navLabel}, con reglas estatales y locales.`,
+    }))
+  : CALCULATORS.map((item) => ({
+      href: item.path,
+      badge: item.badge,
+      title: item.title,
+      blurb: item.blurb,
+    }));
+
+const tools = isEs
+  ? ES_TOOLS.map((tool) => ({
+      href: tool.path,
+      badge: ES_TOOL_NAV.find((item) => item.path === tool.path)?.badge ?? 'TOOL',
+      title: tool.h1,
+      blurb: tool.description,
+    }))
+  : TOOL_NAV.map((item) => {
+      const tool = TOOLS.find((entry) => entry.path === item.path);
+      return {
+        href: item.path,
+        badge: 'TOOL',
+        title: tool?.h1 ?? item.label,
+        blurb: tool?.description ?? '',
+      };
+    });
+
+const guides = isEs
+  ? ES_GUIDES.map((guide) => ({
+      href: guide.path,
+      badge: 'GUÍA',
+      title: guide.h1,
+      blurb: guide.description,
+    }))
+  : GUIDE_NAV.map((guide) => {
+      const item = GUIDES.find((entry) => entry.path === guide.path);
+      return {
+        href: guide.path,
+        badge: 'GUIDE',
+        title: item?.h1 ?? guide.label,
+        blurb: item?.description ?? '',
+      };
+    });
+
+const labels = isEs
+  ? {
+      home: 'Inicio',
+      crumb: 'Calculadoras',
+      eyebrow: 'Directorio',
+      h1: 'Todas las calculadoras,',
+      h1Em: 'herramientas y guías.',
+      lead: 'Cada calculadora y herramienta de 2027 en un solo lugar: 18 sistemas estatales y de ciudad, 8 herramientas de planificación y guías claras en español.',
+      calculators: 'Calculadoras de cheque de pago',
+      tools: 'Herramientas de pago',
+      guides: 'Guías de cheque de pago',
+      open: 'Abrir',
+      calcCount: (n: number) => `${n} calculadoras`,
+      toolCount: (n: number) => `${n} herramientas`,
+      guideCount: (n: number) => `${n} guías`,
+    }
+  : {
+      home: 'Home',
+      crumb: 'All calculators',
+      eyebrow: 'Directory',
+      h1: 'Every calculator, tool',
+      h1Em: 'and guide.',
+      lead: 'Every 2027 paycheck calculator, planning tool and plain-English guide in one place: 18 state and city systems, 8 tools and 8 guides.',
+      calculators: 'Paycheck calculators',
+      tools: 'Pay tools',
+      guides: 'Paycheck guides',
+      open: 'Open',
+      calcCount: (n: number) => `${n} calculators`,
+      toolCount: (n: number) => `${n} tools`,
+      guideCount: (n: number) => `${n} guides`,
+    };
+
+const altPath = getAlternatePath(path);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: title,
+        description,
+        inLanguage: isEs ? 'es-US' : 'en-US',
+        isPartOf: { '@id': `${siteBase}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: [...calculators, ...tools, ...guides].map((item, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: item.title,
+            url: `${siteBase}${item.href}`,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: labels.home, item: `${siteBase}${isEs ? '/es/' : '/'}` },
+          { '@type': 'ListItem', position: 2, name: labels.crumb, item: pageUrl },
+        ],
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} ogImage={isEs ? '/og/es-guias.png' : '/og/default.png'} schema={schema} locale={locale}>
+  <section class="idx-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={isEs ? '/es/' : '/'}>{labels.home}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{labels.crumb}</span>
+      </nav>
+      <p class="eyebrow"><span aria-hidden="true"></span>{labels.eyebrow} <i>/</i> {isEs ? 'Año fiscal 2027' : 'Tax year 2027'}</p>
+      <h1>{labels.h1} <em>{labels.h1Em}</em></h1>
+      <p class="lead">{labels.lead}</p>
+      <div class="hero-meta">
+        {altPath && (
+          <a href={altPath} hreflang={isEs ? 'en-US' : 'es-US'}>{isEs ? 'Ver en inglés' : 'Ver en español'}</a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="idx-section">
+    <div class="container">
+      <div class="idx-head">
+        <h2>{labels.calculators}</h2>
+        <span>{labels.calcCount(calculators.length)}</span>
+      </div>
+      <div class="idx-grid">
+        {calculators.map((item) => (
+          <a href={item.href} class="idx-card">
+            <span class="idx-badge">{item.badge}</span>
+            <span class="idx-copy">
+              <strong>{item.title}</strong>
+              {item.blurb && <span>{item.blurb}</span>}
+            </span>
+            <span class="idx-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="idx-head">
+        <h2>{labels.tools}</h2>
+        <span>{labels.toolCount(tools.length)}</span>
+      </div>
+      <div class="idx-grid">
+        {tools.map((item) => (
+          <a href={item.href} class="idx-card">
+            <span class="idx-badge">{item.badge}</span>
+            <span class="idx-copy">
+              <strong>{item.title}</strong>
+              {item.blurb && <span>{item.blurb}</span>}
+            </span>
+            <span class="idx-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="idx-head">
+        <h2>{labels.guides}</h2>
+        <span>{labels.guideCount(guides.length)}</span>
+      </div>
+      <div class="idx-grid">
+        {guides.map((item) => (
+          <a href={item.href} class="idx-card">
+            <span class="idx-badge">{item.badge}</span>
+            <span class="idx-copy">
+              <strong>{item.title}</strong>
+              {item.blurb && <span>{item.blurb}</span>}
+            </span>
+            <span class="idx-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .idx-hero {
+    position: relative;
+    padding: 24px 0 14px;
+    overflow-x: clip;
+  }
+
+  .idx-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(20, 24, 28, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 24, 28, 0.045) 1px, transparent 1px);
+    background-size: 100% 32px, 48px 100%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 65%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 65%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  .crumbs span[aria-hidden] {
+    color: var(--accent-dark);
+  }
+
+  .crumbs [aria-current='page'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow > span {
+    width: 9px;
+    height: 9px;
+    margin-right: 2px;
+    background: var(--accent);
+  }
+
+  .eyebrow i {
+    color: var(--muted-2);
+    font-style: normal;
+  }
+
+  .idx-hero h1 {
+    max-width: 960px;
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 5vw, 4.15rem);
+    font-weight: 700;
+    line-height: 0.99;
+    letter-spacing: -0.045em;
+  }
+
+  .idx-hero h1 em {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .lead {
+    max-width: 760px;
+    margin: 16px 0 20px;
+    color: var(--ink-2);
+    font-size: clamp(1rem, 1.25vw, 1.08rem);
+    line-height: 1.66;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+
+  .hero-meta a {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-transform: uppercase;
+  }
+
+  .idx-section {
+    padding: 22px 0 20px;
+  }
+
+  .idx-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 10px;
+    margin-top: 34px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .idx-head:first-child {
+    margin-top: 0;
+  }
+
+  .idx-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .idx-head span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .idx-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 28px;
+  }
+
+  .idx-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: background-color 0.14s ease;
+  }
+
+  .idx-card:hover {
+    background: rgba(235, 228, 213, 0.5);
+  }
+
+  .idx-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 38px;
+    height: 28px;
+    padding: 0 6px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: var(--paper-2);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .idx-copy {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .idx-copy strong {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .idx-copy span {
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .idx-arrow {
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 760px) {
+    .idx-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .idx-copy span {
+      display: none;
+    }
+  }
+</style>

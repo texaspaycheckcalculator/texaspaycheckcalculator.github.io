@@ -1,0 +1,77 @@
+---
+import TrustLayout from '../../components/TrustLayout.astro';
+---
+
+<TrustLayout
+  title="Política editorial y de correcciones | Texas Paycheck Calculator"
+  description="Cómo Texas Paycheck Calculator investiga las reglas fiscales, revisa fuentes oficiales, gestiona correcciones y usa automatización, sin rankings patrocinados ni credenciales inventadas."
+  path="/es/politica-editorial/"
+  h1="Política editorial y de correcciones"
+  lead="Cómo decidimos qué se publica en este sitio, cómo se verifica cada cifra fiscal y qué ocurre cuando una tasa, un cálculo o una explicación están equivocados."
+  eyebrow="Estándares"
+  locale="es"
+>
+  <p><strong>Última actualización:</strong> 1 de enero de 2027</p>
+
+  <h2>Quién publica el sitio</h2>
+  <p>
+    Texas Paycheck Calculator (The Paycheck Desk) es un proyecto educativo independiente publicado por su equipo
+    editorial mediante un repositorio abierto de GitHub. No usamos firmas personales ni personajes de “experto
+    fiscal”. Cada página se publica bajo el nombre del equipo editorial y el código completo de cálculo está
+    disponible para revisión en el repositorio público. Ninguna empresa de nómina, preparador de impuestos,
+    anunciante o agencia gubernamental patrocina ni controla nuestro contenido.
+  </p>
+
+  <h2>Jerarquía de fuentes</h2>
+  <ol class="steps">
+    <li><strong>Fuentes oficiales primarias:</strong> publicaciones, avisos y formularios del IRS; la Administración del Seguro Social; y departamentos estatales de ingresos, impuestos o trabajo.</li>
+    <li><strong>Estatutos y leyes aprobadas:</strong> se usan cuando una tasa o umbral de 2027 está programado en la ley pero las tablas de la agencia aún son preliminares.</li>
+    <li><strong>Guías y preguntas frecuentes de agencias:</strong> se usan para detalles administrativos como bases salariales locales, tasas de licencias y formularios de retención.</li>
+    <li><strong>Explicaciones secundarias:</strong> nunca se usan como única base para una tasa. Si una cifra no se puede rastrear a una fuente oficial o a una ley aprobada, no se publica como hecho.</li>
+  </ol>
+
+  <h2>Proceso de revisión y actualizaciones anuales</h2>
+  <p>
+    Las tasas, umbrales, tablas de tramos, tasas locales y ejemplos se guardan en un solo archivo fuente
+    (<code>src/lib/tax/rates2027.ts</code> y los datos de cada página estatal) y se revisan cada año fiscal. Un
+    cambio se publica solo después de que una persona compara la fuente oficial, actualiza las cifras en el
+    código, actualiza el texto y las preguntas frecuentes, ajusta las pruebas unitarias y cambia la fecha de
+    revisión. Cuando la guía oficial de 2027 aún es preliminar o no está publicada (por ejemplo, un umbral
+    preliminar ajustado por inflación), la página lo indica junto a la cifra. Nunca publicamos automáticamente un
+    cambio de tasa desde un scraper o monitor.
+  </p>
+
+  <h2>Cómo se usa la automatización</h2>
+  <ul>
+    <li><strong>Monitor de fuentes:</strong> un GitHub Action programado consulta las URLs oficiales de <code>scripts/tax-sources.json</code>, genera hashes de su texto o PDF y abre un issue de GitHub para revisión manual si algo cambia. No edita ni publica tasas.</li>
+    <li><strong>Cálculos en tiempo de compilación:</strong> los ejemplos, tablas de pago neto, cifras de las preguntas frecuentes y la traducción de números al español se generan con el mismo motor fiscal de la calculadora, para que las cifras sean coherentes entre idiomas y páginas.</li>
+    <li><strong>Controles automáticos:</strong> pruebas unitarias, validación estática, pruebas de navegador, controles de accesibilidad y revisión de enlaces detectan enlaces rotos, metadatos faltantes, errores de hreflang y regresiones de cálculo antes del despliegue.</li>
+    <li><strong>Revisión editorial:</strong> el texto, las explicaciones, los supuestos y cualquier regla fiscal nueva los revisa una persona antes de publicarse. La automatización nunca inventa una credencial, una revisión ni un respaldo oficial.</li>
+  </ul>
+
+  <h2>Política de correcciones</h2>
+  <p>
+    Si encuentras una tasa, fórmula, traducción o explicación que parece incorrecta, abre un issue mediante la
+    <a href="/es/contacto/">página de contacto</a> con la URL de la página y la fuente oficial. Procuramos
+    verificar los reportes con la fuente primaria, corregir los errores confirmados en código y contenido, añadir
+    una prueba de regresión y anotar los cambios importantes en el <a href="/es/actualizaciones/">registro de
+    actualizaciones</a>. No eliminamos ni ocultamos errores sustanciales en silencio. Si una fuente cambia
+    después de la publicación, actualizamos la página y su fecha de revisión en lugar de dejar guías obsoletas.
+  </p>
+
+  <h2>Publicidad, patrocinios y rankings</h2>
+  <p>
+    Actualmente el sitio no tiene espacios pagados, rankings patrocinados, recomendaciones de afiliados ni
+    anuncios. Si eso cambia en el futuro, el contenido pagado o los enlaces de afiliados se etiquetarán con
+    claridad y no cambiarán el orden de las calculadoras ni el cálculo de las tasas. No aceptamos pagos para
+    posicionar a un proveedor de nómina, producto fiscal o empresa financiera.
+  </p>
+
+  <h2>Independencia y marcas registradas</h2>
+  <p>
+    “ADP” y otros nombres de terceros se usan solo para describir calculadoras independientes que responden a
+    búsquedas comunes. No estamos afiliados, respaldados ni conectados con ADP, SmartAsset, ninguna agencia
+    gubernamental ni ningún proveedor de nómina. Consulta nuestro <a href="/es/aviso-legal/">aviso legal</a> y
+    nuestros <a href="/es/terminos/">términos de uso</a>.
+  </p>
+</TrustLayout>

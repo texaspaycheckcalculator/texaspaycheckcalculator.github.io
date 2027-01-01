@@ -68,7 +68,7 @@ export const virginia = buildStatePage({
     },
     {
       label: 'Virginia Tax: Individual income tax rates',
-      url: 'https://tax.virginia.gov/tax-types/individual-income-tax',
+      url: 'https://tax.virginia.gov/individuals',
     },
   ],
   faqRate: {

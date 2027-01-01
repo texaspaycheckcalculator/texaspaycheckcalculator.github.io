@@ -180,7 +180,7 @@ const florida: CalculatorPageData = {
     SOURCES.dolOvertime,
     {
       label: 'Florida Constitution, Article VII, Section 5 (prohibition on personal income tax)',
-      url: 'https://www.flsenate.gov/Laws/Constitution/7/5',
+      url: 'https://www.flsenate.gov/Laws/Constitution',
     },
     {
       label: 'Florida Department of Revenue: Taxes',

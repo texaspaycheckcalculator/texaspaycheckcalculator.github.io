@@ -1,0 +1,165 @@
+---
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const isEs = locale === 'es';
+const T = isEs
+  ? {
+      title: '¿Te resultó útil esta página?',
+      yes: 'Sí, me ayudó',
+      no: 'No del todo',
+      thanksYes: 'Gracias. Nos alegra que te haya servido.',
+      thanksNo: 'Gracias. Cuéntanos qué falta en la página de contacto.',
+      contact: 'Enviar comentarios',
+      contactHref: '/es/contacto/',
+    }
+  : {
+      title: 'Was this page helpful?',
+      yes: 'Yes, it helped',
+      no: 'Not quite',
+      thanksYes: 'Thanks — glad it helped.',
+      thanksNo: 'Thanks — tell us what was missing on the contact page.',
+      contact: 'Send feedback',
+      contactHref: '/contact/',
+    };
+---
+
+<section class="feedback-widget no-print" data-feedback-root data-feedback-locale={locale} aria-label={T.title}>
+  <div class="container">
+    <div class="feedback-card">
+      <span class="feedback-label">{T.title}</span>
+      <div class="feedback-actions">
+        <button type="button" class="feedback-btn" data-feedback="yes">{T.yes}</button>
+        <button type="button" class="feedback-btn" data-feedback="no">{T.no}</button>
+      </div>
+      <p class="feedback-done" data-feedback-done hidden></p>
+      <a class="feedback-contact" href={T.contactHref}>{T.contact} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-feedback-root]');
+    if (!root) return;
+    var locale = root.getAttribute('data-feedback-locale') || 'en';
+    var messages = {
+      yes: locale === 'es' ? 'Gracias. Nos alegra que te haya servido.' : 'Thanks — glad it helped.',
+      no: locale === 'es' ? 'Gracias. Cuéntanos qué falta en la página de contacto.' : 'Thanks — tell us what was missing on the contact page.',
+    };
+    var buttons = root.querySelectorAll('[data-feedback]');
+    var done = root.querySelector('[data-feedback-done]');
+    root.addEventListener('click', function (event) {
+      var button = event.target && event.target.closest ? event.target.closest('[data-feedback]') : null;
+      if (!button) return;
+      var choice = button.getAttribute('data-feedback');
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'page_feedback',
+        feedback: choice,
+        page_path: window.location.pathname,
+        page_locale: locale,
+      });
+      if (done) {
+        done.textContent = messages[choice] || '';
+        done.hidden = false;
+      }
+      for (var i = 0; i < buttons.length; i += 1) {
+        buttons[i].disabled = true;
+        buttons[i].classList.add('is-disabled');
+      }
+      try {
+        sessionStorage.setItem('tpc_feedback_' + window.location.pathname, choice);
+      } catch (e) {
+        /* ignore storage errors */
+      }
+    });
+  })();
+</script>
+
+<style>
+  .feedback-widget {
+    margin: 34px 0 8px;
+  }
+
+  .feedback-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 12px 15px;
+    border: 1px solid var(--line-strong);
+    border-left: 3px solid var(--accent);
+    background: var(--card);
+  }
+
+  .feedback-label {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+  }
+
+  .feedback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .feedback-btn {
+    padding: 6px 10px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .feedback-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .feedback-btn.is-disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .feedback-done {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .feedback-contact {
+    margin-left: auto;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .feedback-contact {
+      margin-left: 0;
+    }
+  }
+</style>

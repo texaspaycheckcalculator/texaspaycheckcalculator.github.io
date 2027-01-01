@@ -623,6 +623,36 @@ ol {
     background: #fff;
   }
 
+  .guide-block,
+  .faq-item,
+  .related-card,
+  .source-list li,
+  .calc-result,
+  .feedback-widget,
+  .consent-banner {
+    break-inside: avoid;
+  }
+
+  .guide-article {
+    max-width: 100%;
+  }
+
+  .crumbs {
+    display: none;
+  }
+
+  .hero::before {
+    display: none;
+  }
+
+  .related-card {
+    box-shadow: none;
+  }
+
+  .related-arrow {
+    display: none;
+  }
+
   .guide-grid {
     display: block !important;
   }

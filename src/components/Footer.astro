@@ -28,16 +28,26 @@ const ES_GUIDE_LINKS = [
 const ES_RESOURCE_LINKS = [
   { href: '/es/metodologia/', label: 'Sobre y metodología' },
   { href: '/es/contacto/', label: 'Contacto y correcciones' },
+  { href: '/es/politica-editorial/', label: 'Política editorial' },
+  { href: '/es/actualizaciones/', label: 'Actualizaciones del sitio' },
   { href: '/es/privacidad/', label: 'Política de privacidad' },
   { href: '/es/terminos/', label: 'Términos de uso' },
   { href: '/es/aviso-legal/', label: 'Aviso legal' },
+  { href: '/es/buscar/', label: 'Buscar en el sitio' },
   { href: '/es/embed/', label: 'Incrustar calculadora' },
+];
+
+const EN_RESOURCE_LINKS = [
+  ...FOOTER_RESOURCE_LINKS,
+  { href: '/updates/', label: 'Site updates & changelog' },
+  { href: '/editorial-policy/', label: 'Editorial & corrections policy' },
+  { href: '/search/', label: 'Search the site' },
 ];
 
 const resourceLinks: { href: string; label: string }[] =
   locale === 'es'
     ? ES_RESOURCE_LINKS
-    : FOOTER_RESOURCE_LINKS.map((item) => ({ href: item.href, label: item.label }));
+    : EN_RESOURCE_LINKS.map((item) => ({ href: item.href, label: item.label }));
 ---
 
 <footer class="site-footer">

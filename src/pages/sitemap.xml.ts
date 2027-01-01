@@ -8,7 +8,7 @@ import { ES_GUIDES } from '../data/es/guides';
 import { ES_TOOLS } from '../data/es/tools';
 import { ES_TRUST_PATHS } from '../lib/i18n';
 
-const TRUST_PATHS = ['/about/', '/contact/', '/privacy-policy/', '/terms/', '/disclaimer/'];
+const TRUST_PATHS = ['/about/', '/contact/', '/privacy-policy/', '/terms/', '/disclaimer/', '/updates/', '/editorial-policy/'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = (site ?? new URL(SITE.url)).href.replace(/\/$/, '');
@@ -22,6 +22,8 @@ export const GET: APIRoute = ({ site }) => {
     })),
     ...TOOLS.map((tool) => ({ path: tool.path, priority: '0.8', changefreq: 'monthly' })),
     { path: '/guides/', priority: '0.7', changefreq: 'monthly' },
+    { path: '/calculators/', priority: '0.8', changefreq: 'monthly' },
+    { path: '/search/', priority: '0.4', changefreq: 'yearly' },
     ...GUIDES.map((guide) => ({ path: guide.path, priority: '0.7', changefreq: 'monthly' })),
     ...TRUST_PATHS.map((path) => ({ path, priority: '0.3', changefreq: 'yearly' })),
     ...ES_CALCULATOR_PAGES.map((page) => ({
@@ -30,6 +32,8 @@ export const GET: APIRoute = ({ site }) => {
       changefreq: 'monthly',
     })),
     { path: '/es/guias/', priority: '0.7', changefreq: 'monthly' },
+    { path: '/es/calculadoras/', priority: '0.8', changefreq: 'monthly' },
+    { path: '/es/buscar/', priority: '0.4', changefreq: 'yearly' },
     ...ES_GUIDES.map((guide) => ({ path: guide.path, priority: '0.7', changefreq: 'monthly' })),
     { path: '/es/herramientas/', priority: '0.7', changefreq: 'monthly' },
     ...ES_TOOLS.map((tool) => ({ path: tool.path, priority: '0.7', changefreq: 'monthly' })),

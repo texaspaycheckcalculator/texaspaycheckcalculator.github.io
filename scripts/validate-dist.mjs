@@ -187,6 +187,14 @@ const EXPECTED_ROUTES = [
   'es/contacto/index.html',
   'es/terminos/index.html',
   'es/aviso-legal/index.html',
+  'calculators/index.html',
+  'es/calculadoras/index.html',
+  'search/index.html',
+  'es/buscar/index.html',
+  'updates/index.html',
+  'editorial-policy/index.html',
+  'es/actualizaciones/index.html',
+  'es/politica-editorial/index.html',
   'adp-salary-paycheck-calculator/index.html',
   'bonus-tax-calculator/index.html',
   'compare-paycheck-offers/index.html',
@@ -205,7 +213,7 @@ for (const route of EXPECTED_ROUTES) {
 }
 
 // Sitemap count sanity
-if (sitemapPaths.size < 80) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
+if (sitemapPaths.size < 88) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
 
 // hreflang pairs: English home and Spanish home must point at each other, and Spanish pages must declare es-US
 const hreflangChecks = [
@@ -227,6 +235,14 @@ const hreflangChecks = [
   ['es/terminos/index.html', 'en-US', '/terms/'],
   ['disclaimer/index.html', 'es-US', '/es/aviso-legal/'],
   ['es/aviso-legal/index.html', 'en-US', '/disclaimer/'],
+  ['calculators/index.html', 'es-US', '/es/calculadoras/'],
+  ['es/calculadoras/index.html', 'en-US', '/calculators/'],
+  ['search/index.html', 'es-US', '/es/buscar/'],
+  ['es/buscar/index.html', 'en-US', '/search/'],
+  ['updates/index.html', 'es-US', '/es/actualizaciones/'],
+  ['es/actualizaciones/index.html', 'en-US', '/updates/'],
+  ['editorial-policy/index.html', 'es-US', '/es/politica-editorial/'],
+  ['es/politica-editorial/index.html', 'en-US', '/editorial-policy/'],
 ];
 for (const [file, hreflang, expectedPath] of hreflangChecks) {
   const full = path.join(DIST, file);

@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SearchIsland from '../../components/search/SearchIsland.tsx';
+import { SITE } from '../../data/site';
+
+const path = '/search/';
+const title = 'Search paycheck calculators, tools and guides | Texas Paycheck Calculator';
+const description =
+  'Search all 2027 paycheck calculators, planning tools, guides and trust pages in English and Spanish by state, pay topic or tax term.';
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: `${siteBase}${path}`,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': `${siteBase}/#website` },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} ogImage="/og/default.png" schema={schema} locale="en">
+  <section class="search-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Search</span>
+      </nav>
+      <p class="eyebrow"><span aria-hidden="true"></span>Search <i>/</i> Tax year 2027</p>
+      <h1>Find a calculator, <em>tool or guide.</em></h1>
+      <p class="lead">Search across every state and city paycheck calculator, planning tool, guide and trust page. Results update as you type.</p>
+      <div class="search-wrap">
+        <SearchIsland client:load locale="en" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .search-hero {
+    padding: 24px 0 48px;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--ink);
+  }
+
+  .crumbs span[aria-hidden] {
+    color: var(--accent-dark);
+  }
+
+  .crumbs [aria-current='page'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 14px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow > span {
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+  }
+
+  .eyebrow i {
+    color: var(--muted-2);
+    font-style: normal;
+  }
+
+  h1 {
+    max-width: 860px;
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  h1 em {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .lead {
+    max-width: 700px;
+    margin: 15px 0 24px;
+    color: var(--ink-2);
+    font-size: clamp(1rem, 1.25vw, 1.08rem);
+    line-height: 1.65;
+  }
+
+  .search-wrap {
+    margin-top: 6px;
+  }
+</style>

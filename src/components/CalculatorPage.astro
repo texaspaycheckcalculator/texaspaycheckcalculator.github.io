@@ -56,6 +56,49 @@ const related = page.relatedLinks
       .map((slug) => getCalculator(slug) ?? CALCULATORS.find((item) => item.slug === slug))
       .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
+const guideLinks =
+  locale === 'es'
+    ? [
+        {
+          href: '/es/guias/que-es-fica-en-mi-cheque-de-pago/',
+          label: '¿Qué es FICA en mi cheque de pago?',
+          badge: 'GUÍA',
+          blurb: 'Seguro Social y Medicare explicados con tasas y ejemplos de 2027.',
+        },
+        {
+          href: '/es/guias/que-es-fit-en-mi-cheque-de-pago/',
+          label: '¿Qué es FIT en mi cheque de pago?',
+          badge: 'GUÍA',
+          blurb: 'El impuesto federal retenido, el W-4 y cómo cambiarlo.',
+        },
+        {
+          href: '/es/guias/cuanto-impuesto-se-quita-de-mi-cheque-de-pago/',
+          label: '¿Cuánto impuesto se quita de mi cheque?',
+          badge: 'GUÍA',
+          blurb: 'Tasas efectivas de 2027 y comparación entre estados.',
+        },
+      ]
+    : [
+        {
+          href: '/guides/what-is-fica-on-my-paycheck/',
+          label: 'What Is FICA on My Paycheck?',
+          badge: 'GUIDE',
+          blurb: 'Social Security and Medicare explained with 2027 rates and examples.',
+        },
+        {
+          href: '/guides/what-is-fit-on-my-paycheck/',
+          label: 'What Is FIT on My Paycheck?',
+          badge: 'GUIDE',
+          blurb: 'Federal income tax withheld, your W-4 and how to adjust it.',
+        },
+        {
+          href: '/guides/how-much-tax-is-taken-out-of-my-paycheck/',
+          label: 'How Much Tax Is Taken Out of My Paycheck?',
+          badge: 'GUIDE',
+          blurb: 'Effective 2027 tax rates and how state taxes change take-home pay.',
+        },
+      ];
+
 const stripHtml = (value: string) => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 let h1Lead = page.h1;
@@ -475,6 +518,29 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
             </section>
           )
         }
+
+        <section class="related-block" aria-labelledby="calc-guides-title">
+          <h2 id="calc-guides-title">{T.guidesTitle}</h2>
+          <div class="related-grid">
+            {guideLinks.map((item) => (
+              <a href={item.href} class="related-card">
+                <span class="related-badge">{item.badge}</span>
+                <span class="related-copy">
+                  <strong>{item.label}</strong>
+                  <span>{item.blurb}</span>
+                </span>
+                <span class="related-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" />
+                  </svg>
+                </span>
+              </a>
+            ))}
+          </div>
+          <p class="calc-guides-more">
+            <a href={locale === 'es' ? '/es/guias/' : '/guides/'}>{T.guidesAll}</a>
+          </p>
+        </section>
       </article>
 
       <aside class="guide-aside" aria-label={T.asideAria}>
@@ -1059,6 +1125,23 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
     border-top: 1.5px solid var(--ink);
     content-visibility: auto;
     contain-intrinsic-size: auto 320px;
+  }
+
+  .calc-guides-more {
+    margin: 14px 0 0;
+  }
+
+  .calc-guides-more a {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-transform: uppercase;
   }
 
   .related-grid {

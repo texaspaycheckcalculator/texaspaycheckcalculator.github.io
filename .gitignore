@@ -13,3 +13,5 @@ dev-server.log
 tax-source-report.md
 tax-source-report.json
 
+
+.lighthouseci/

@@ -320,6 +320,80 @@ try {
     await context.close();
   }
 
+  /* 7. New SEO/UX features: feedback widget, site search, directory hubs, policies */
+  {
+    const { context, page } = await newPage();
+    await page.goto(`${base}/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.feedback-widget');
+    await page.locator('[data-feedback="yes"]').click();
+    const feedbackEvents = await page.evaluate(() =>
+      (window.dataLayer || []).filter((entry) => entry && entry.event === 'page_feedback'),
+    );
+    check(
+      feedbackEvents.length === 1 && feedbackEvents[0].feedback === 'yes' && feedbackEvents[0].page_locale === 'en',
+      'Feedback widget did not push page_feedback event',
+    );
+    check(await page.locator('[data-feedback-done]').isVisible(), 'Feedback thank-you message not shown');
+
+    await page.goto(`${base}/search/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#site-search-input');
+    await page.waitForTimeout(300);
+    await page.locator('#site-search-input').fill('FICA');
+    await page.waitForTimeout(200);
+    check((await page.locator('.search-card').count()) >= 1, 'English site search returned no FICA results');
+    check(
+      (await page.locator('.search-card').first().getAttribute('href')) === '/guides/what-is-fica-on-my-paycheck/',
+      'English site search top FICA result mismatch',
+    );
+    await page.locator('#site-search-input').fill('California');
+    await page.waitForTimeout(200);
+    check(
+      (await page.locator('.search-card').first().getAttribute('href')) === '/california-paycheck-calculator/',
+      'English site search California result mismatch',
+    );
+
+    await page.goto(`${base}/es/buscar/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#site-search-input');
+    await page.waitForTimeout(300);
+    await page.locator('#site-search-input').fill('FICA');
+    await page.waitForTimeout(200);
+    check(
+      (await page.locator('.search-card').first().getAttribute('href')) === '/es/guias/que-es-fica-en-mi-cheque-de-pago/',
+      'Spanish site search FICA result mismatch',
+    );
+    await page.locator('#site-search-input').fill('California');
+    await page.waitForTimeout(200);
+    check(
+      (await page.locator('.search-card').first().getAttribute('href')) === '/es/calculadora-de-cheque-california/',
+      'Spanish site search California result mismatch',
+    );
+
+    await page.goto(`${base}/calculators/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('.idx-card').count()) >= 34, 'English calculator directory should list calculators, tools and guides');
+    await page.goto(`${base}/es/calculadoras/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('.idx-card').count()) >= 34, 'Spanish calculator directory should list calculators, tools and guides');
+
+    for (const [path, expected] of [
+      ['/updates/', 'Site updates'],
+      ['/editorial-policy/', 'Editorial'],
+      ['/es/actualizaciones/', 'Actualizaciones'],
+      ['/es/politica-editorial/', 'Política editorial'],
+    ]) {
+      await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
+      check((await page.locator('h1').innerText()).includes(expected), `${path} h1 mismatch`);
+    }
+
+    const indexResponse = await page.request.get(`${base}/search-index.json`);
+    check(indexResponse.ok(), 'search-index.json is not reachable');
+    const searchIndex = await indexResponse.json();
+    check(Array.isArray(searchIndex) && searchIndex.length >= 60, 'search-index.json has too few entries');
+    check(
+      searchIndex.some((item) => item.l === 'es' && item.p === '/es/calculadora-de-cheque-maryland/'),
+      'search-index.json missing Spanish Maryland calculator',
+    );
+    await context.close();
+  }
+
   /* 5. Embed page renders widget and noindex */
   {
     const { context, page } = await newPage({ width: 700, height: 600 });
@@ -338,7 +412,7 @@ try {
   /* 6. Mobile layout: no horizontal overflow, mobile nav works */
   {
     const { context, page } = await newPage({ width: 390, height: 844 });
-    for (const path of ['/', '/bonus-tax-calculator/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/privacy-policy/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/guias/texas-vs-florida-vs-nyc-comparacion/', '/es/herramientas/', '/es/calculadora-de-bonos/', '/es/calculadora-de-pago-neto-deseado/', '/es/calculadora-de-cheque-maryland/', '/es/privacidad/', '/es/embed/']) {
+    for (const path of ['/', '/bonus-tax-calculator/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/privacy-policy/', '/calculators/', '/search/', '/updates/', '/editorial-policy/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/guias/texas-vs-florida-vs-nyc-comparacion/', '/es/herramientas/', '/es/calculadora-de-bonos/', '/es/calculadora-de-pago-neto-deseado/', '/es/calculadora-de-cheque-maryland/', '/es/privacidad/', '/es/embed/', '/es/calculadoras/', '/es/buscar/', '/es/actualizaciones/', '/es/politica-editorial/']) {
       await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(150);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);

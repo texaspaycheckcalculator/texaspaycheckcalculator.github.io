@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SearchIsland from '../../../components/search/SearchIsland.tsx';
+import { SITE } from '../../../data/site';
+
+const path = '/es/buscar/';
+const title = 'Buscar calculadoras, herramientas y guías | Texas Paycheck Calculator';
+const description =
+  'Busca entre todas las calculadoras de cheque de pago, herramientas, guías y páginas de confianza de 2027 en inglés y español por estado, tema o término fiscal.';
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: `${siteBase}${path}`,
+    inLanguage: 'es-US',
+    isPartOf: { '@id': `${siteBase}/#website` },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} ogImage="/og/es-guias.png" schema={schema} locale="es">
+  <section class="search-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Miga de pan">
+        <a href="/es/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Buscar</span>
+      </nav>
+      <p class="eyebrow"><span aria-hidden="true"></span>Búsqueda <i>/</i> Año fiscal 2027</p>
+      <h1>Encuentra una calculadora, <em>herramienta o guía.</em></h1>
+      <p class="lead">Busca entre todas las calculadoras de cheque de pago por estado y ciudad, herramientas, guías y páginas de confianza. Los resultados se actualizan mientras escribes.</p>
+      <div class="search-wrap">
+        <SearchIsland client:load locale="es" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .search-hero {
+    padding: 24px 0 48px;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--ink);
+  }
+
+  .crumbs span[aria-hidden] {
+    color: var(--accent-dark);
+  }
+
+  .crumbs [aria-current='page'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 14px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow > span {
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+  }
+
+  .eyebrow i {
+    color: var(--muted-2);
+    font-style: normal;
+  }
+
+  h1 {
+    max-width: 900px;
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  h1 em {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .lead {
+    max-width: 700px;
+    margin: 15px 0 24px;
+    color: var(--ink-2);
+    font-size: clamp(1rem, 1.25vw, 1.08rem);
+    line-height: 1.65;
+  }
+
+  .search-wrap {
+    margin-top: 6px;
+  }
+</style>

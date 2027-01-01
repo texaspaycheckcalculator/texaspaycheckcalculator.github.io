@@ -14,6 +14,9 @@
     "check": "astro check",
     "validate": "node scripts/validate-dist.mjs",
     "test:e2e": "node scripts/e2e-smoke.mjs",
+    "test:a11y": "node scripts/a11y-audit.mjs",
+    "test:links": "node scripts/check-external-links.mjs",
+    "test:lighthouse": "lhci autorun",
     "check:sources": "node scripts/check-tax-sources.mjs"
   },
   "dependencies": {
@@ -23,6 +26,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
     "playwright-core": "^1.66.1",
     "sharp": "^0.35.6",
     "typescript": "^5.9.3",

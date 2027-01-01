@@ -84,7 +84,10 @@ const calcItems =
             {locale === 'en' && <a href="/bonus-tax-calculator/">{T.bonusTax}</a>}
             {locale === 'en' && <a href="/compare-paycheck-offers/">{T.compareOffers}</a>}
             {locale === 'en' && <a href="/401k-calculator/">{T.impact401k}</a>}
+            <a href={locale === 'es' ? '/es/calculadoras/' : '/calculators/'}>{locale === 'es' ? 'Todas las calculadoras →' : 'All calculators →'}</a>
             <a href={locale === 'es' ? '/es/guias/' : '/guides/'}>{T.allGuides}</a>
+            <a href={locale === 'es' ? '/es/buscar/' : '/search/'}>{locale === 'es' ? 'Buscar' : 'Search'}</a>
+            <a href={locale === 'es' ? '/es/herramientas/' : '/bonus-tax-calculator/'}>{locale === 'es' ? 'Herramientas →' : 'Tools →'}</a>
           </div>
         </div>
       </details>
@@ -98,7 +101,7 @@ const calcItems =
       <a href={locale === 'es' ? '/es/guias/' : '/guides/'} class:list={['nav-link', { active: currentPath.startsWith(locale === 'es' ? '/es/guias/' : '/guides/') }]} aria-current={currentPath.startsWith(locale === 'es' ? '/es/guias/' : '/guides/') ? 'page' : undefined}>{T.guides}</a>
       <a href={locale === 'es' ? '/es/metodologia/' : '/about/'} class:list={['nav-link', { active: isActive(locale === 'es' ? '/es/metodologia/' : '/about/') }]} aria-current={isActive(locale === 'es' ? '/es/metodologia/' : '/about/') ? 'page' : undefined}>{T.methodology}</a>
       <a href={locale === 'es' ? '/es/contacto/' : '/contact/'} class:list={['nav-link', { active: isActive(locale === 'es' ? '/es/contacto/' : '/contact/') }]} aria-current={isActive(locale === 'es' ? '/es/contacto/' : '/contact/') ? 'page' : undefined}>{T.corrections}</a>
-      <a class="nav-lang" href={alternateHref} hreflang={locale === 'es' ? 'en-US' : 'es-US'} lang={locale === 'es' ? 'en' : 'es'} aria-label={T.switchAria}>{T.switchLabel}</a>
+      <a class="nav-lang" href={alternateHref} hreflang={locale === 'es' ? 'en-US' : 'es-US'} lang={locale === 'es' ? 'en' : 'es'} aria-label={`${T.switchLabel} — ${T.switchAria}`}>{T.switchLabel}</a>
       <a class="header-cta" href={locale === 'es' ? '/es/#calculator' : '/#calculator'}>
         {T.cta}
         <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
