@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { CALCULATORS, FOOTER_RESOURCE_LINKS, SITE } from '../data/site';
+import { CALCULATORS, FOOTER_RESOURCE_LINKS, GUIDE_NAV, SITE, TOOL_NAV } from '../data/site';
 
 const year = SITE.taxYear;
 ---
@@ -37,19 +37,29 @@ const year = SITE.taxYear;
       </div>
 
       <div class="footer-col">
-        <h2 class="footer-heading">Resources</h2>
+        <h2 class="footer-heading">Tools</h2>
         <ul class="footer-links">
-          {FOOTER_RESOURCE_LINKS.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          {TOOL_NAV.map((item) => <li><a href={item.path}>{item.label}</a></li>)}
         </ul>
       </div>
 
       <div class="footer-col">
-        <h2 class="footer-heading">Official sources</h2>
+        <h2 class="footer-heading">Guides</h2>
         <ul class="footer-links">
+          <li><a href="/guides/">All guides</a></li>
+          {GUIDE_NAV.map((item) => <li><a href={item.path}>{item.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Resources</h2>
+        <ul class="footer-links">
+          {FOOTER_RESOURCE_LINKS.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+        <ul class="footer-source-links">
           <li><a href="https://www.irs.gov/publications/p15t" target="_blank" rel="noopener noreferrer">IRS Publication 15-T (2027)</a></li>
-          <li><a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener noreferrer">SSA contribution &amp; benefit base</a></li>
-          <li><a href="https://www.irs.gov/pub/irs-pdf/fw4.pdf" target="_blank" rel="noopener noreferrer">Form W-4 (2027)</a></li>
-          <li><a href="/about/#methodology">How we calculate estimates</a></li>
+          <li><a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener noreferrer">SSA wage base (2027)</a></li>
+          <li><a href="/llms.txt">llms.txt for AI</a></li>
         </ul>
       </div>
     </div>
@@ -81,14 +91,14 @@ const year = SITE.taxYear;
 
   .footer-inner {
     position: relative;
-    padding-top: 48px;
+    padding-top: 46px;
     padding-bottom: 24px;
   }
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.35fr 1.25fr 0.95fr 1.05fr;
-    gap: 40px;
+    grid-template-columns: 1.22fr 1.12fr 0.82fr 1.02fr 1.05fr;
+    gap: 30px;
   }
 
   .footer-brand :global(.brand) {
@@ -96,9 +106,9 @@ const year = SITE.taxYear;
   }
 
   .footer-tagline {
-    max-width: 330px;
+    max-width: 300px;
     color: rgba(243, 238, 227, 0.68);
-    font-size: 0.9rem;
+    font-size: 0.87rem;
     line-height: 1.65;
   }
 
@@ -115,19 +125,19 @@ const year = SITE.taxYear;
     gap: 6px;
     color: var(--accent-light);
     font-family: var(--font-mono);
-    font-size: 0.63rem;
+    font-size: 0.6rem;
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
   .footer-heading {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     padding-bottom: 8px;
     border-bottom: 1px solid rgba(243, 238, 227, 0.24);
     color: var(--paper);
     font-family: var(--font-mono);
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -135,7 +145,7 @@ const year = SITE.taxYear;
 
   .footer-links {
     display: grid;
-    gap: 8px;
+    gap: 7px;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -143,19 +153,19 @@ const year = SITE.taxYear;
 
   .footer-links--two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 16px;
+    column-gap: 14px;
   }
 
   .footer-links a {
     color: rgba(243, 238, 227, 0.78);
-    font-size: 0.86rem;
-    line-height: 1.45;
+    font-size: 0.84rem;
+    line-height: 1.42;
     text-decoration: none;
     transition: color 0.15s ease;
   }
 
   .footer-links a span {
-    color: rgba(243, 238, 227, 0.5);
+    color: rgba(243, 238, 227, 0.55);
   }
 
   .footer-links a:hover {
@@ -165,18 +175,39 @@ const year = SITE.taxYear;
     text-underline-offset: 3px;
   }
 
+  .footer-source-links {
+    display: grid;
+    gap: 5px;
+    margin: 14px 0 0;
+    padding: 10px 0 0;
+    border-top: 1px dashed rgba(243, 238, 227, 0.24);
+    list-style: none;
+  }
+
+  .footer-source-links a {
+    color: rgba(243, 238, 227, 0.55);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.025em;
+    text-decoration: none;
+  }
+
+  .footer-source-links a:hover {
+    color: var(--paper);
+  }
+
   .footer-bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px 24px;
     flex-wrap: wrap;
-    margin-top: 40px;
+    margin-top: 38px;
     padding-top: 18px;
     border-top: 1px solid rgba(243, 238, 227, 0.2);
     color: rgba(243, 238, 227, 0.56);
     font-family: var(--font-mono);
-    font-size: 0.61rem;
+    font-size: 0.6rem;
     letter-spacing: 0.035em;
     line-height: 1.6;
     text-transform: uppercase;
@@ -186,34 +217,38 @@ const year = SITE.taxYear;
     white-space: nowrap;
   }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1080px) {
     .footer-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 32px 28px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 30px 28px;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
     }
   }
 
-  @media (max-width: 620px) {
+  @media (max-width: 680px) {
     .site-footer {
       margin-top: 56px;
     }
 
     .footer-inner {
-      padding-top: 36px;
+      padding-top: 34px;
     }
 
     .footer-grid {
-      grid-template-columns: 1fr;
-      gap: 28px;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px 22px;
     }
 
-    .footer-links--two {
-      grid-template-columns: 1fr 1fr;
+    .footer-col--calculators {
+      grid-column: 1 / -1;
     }
 
     .footer-bottom {
-      margin-top: 28px;
-      font-size: 0.57rem;
+      margin-top: 26px;
+      font-size: 0.55rem;
     }
 
     .footer-bottom-meta {

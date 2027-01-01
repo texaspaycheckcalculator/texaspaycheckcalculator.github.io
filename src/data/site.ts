@@ -1,4 +1,42 @@
 import type { StateKey } from '../lib/tax';
+import { TOOLS } from './tools';
+import { GUIDES } from './guides';
+
+const TOOL_SHORT: Record<string, string> = {
+  'bonus-tax-calculator': 'Bonus Tax',
+  'compare-paycheck-offers': 'Compare Offers',
+  'target-take-home-pay-calculator': 'Target Take-Home',
+  'hourly-to-salary-calculator': 'Hourly to Salary',
+  'pay-raise-calculator': 'Pay Raise',
+  '1099-tax-calculator': '1099 Tax',
+  'employer-payroll-tax-calculator': 'Employer Cost',
+  '401k-calculator': '401(k) Impact',
+};
+
+const GUIDE_SHORT: Record<string, string> = {
+  'hourly-to-salary-chart': 'Hourly to Salary Chart',
+  'what-is-fica-on-my-paycheck': 'What Is FICA?',
+  'what-is-oasdi-on-my-paycheck': 'What Is OASDI?',
+  'what-is-fit-on-my-paycheck': 'What Is FIT?',
+  'how-many-paychecks-in-a-year': 'Paychecks per Year',
+  'how-much-tax-is-taken-out-of-my-paycheck': 'How Much Tax Is Taken Out?',
+  'what-does-ytd-mean-on-a-paycheck': 'What Does YTD Mean?',
+  'texas-vs-florida-vs-nyc-paycheck-comparison': 'Texas vs Florida vs NYC',
+};
+
+export const TOOL_NAV = TOOLS.map((tool) => ({
+  slug: tool.slug,
+  path: tool.path,
+  label: TOOL_SHORT[tool.slug] ?? tool.h1,
+  h1: tool.h1,
+}));
+
+export const GUIDE_NAV = GUIDES.map((guide) => ({
+  slug: guide.slug,
+  path: guide.path,
+  label: GUIDE_SHORT[guide.slug] ?? guide.h1,
+  h1: guide.h1,
+}));
 
 export const SITE = {
   name: 'Texas Paycheck Calculator',

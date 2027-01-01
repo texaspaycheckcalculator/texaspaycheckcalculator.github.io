@@ -1,0 +1,487 @@
+import { createDefaultInput } from './defaults';
+import {
+  calculatePaycheck,
+  FEDERAL,
+  FEDERAL_TAX_BRACKETS_2027,
+  PERIODS_PER_YEAR,
+  taxFromBrackets,
+  type CalculatorInput,
+  type FilingStatus,
+  type NyResidency,
+  type PayFrequency,
+  type PaycheckResult,
+  type StateKey,
+} from './tax';
+
+const round2 = (n: number): number => {
+  if (!Number.isFinite(n)) return 0;
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+};
+
+const safe = (n: number): number => (Number.isFinite(n) && n > 0 ? n : 0);
+
+function stateBase(state: StateKey, filingStatus: FilingStatus, nyResidency: NyResidency): CalculatorInput {
+  return {
+    ...createDefaultInput(state),
+    filingStatus,
+    nyResidency,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Bonus tax calculator                                                */
+/* ------------------------------------------------------------------ */
+
+export interface BonusInput {
+  bonus: number;
+  ytdWages: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  nyResidency?: NyResidency;
+}
+
+export interface BonusResult {
+  bonus: number;
+  federal: number;
+  socialSecurity: number;
+  medicare: number;
+  additionalMedicare: number;
+  fica: number;
+  stateLocal: number;
+  totalTaxes: number;
+  net: number;
+  keepRate: number;
+}
+
+/**
+ * Estimate the take-home value of a bonus using the 22% flat federal
+ * supplemental rate (37% over $1 million), incremental FICA against
+ * year-to-date wages, and incremental state/local payroll taxes.
+ */
+export function calculateBonus(input: BonusInput): BonusResult {
+  const bonus = safe(input.bonus);
+  const ytd = safe(input.ytdWages);
+  const residency = input.nyResidency ?? 'nyc';
+
+  const federal = 0.22 * Math.min(bonus, 1_000_000) + 0.37 * Math.max(0, bonus - 1_000_000);
+
+  const ssBaseBefore = Math.min(ytd, FEDERAL.socialSecurityWageBase);
+  const ssBaseAfter = Math.min(ytd + bonus, FEDERAL.socialSecurityWageBase);
+  const socialSecurity = Math.max(0, ssBaseAfter - ssBaseBefore) * FEDERAL.socialSecurityRate;
+  const medicare = bonus * FEDERAL.medicareRate;
+  const additionalMedicare =
+    (Math.max(0, ytd + bonus - FEDERAL.additionalMedicareThreshold) -
+      Math.max(0, ytd - FEDERAL.additionalMedicareThreshold)) *
+    FEDERAL.additionalMedicareRate;
+
+  // Incremental state and local payroll taxes (including NY PFL/DI, CO FAMLI, OR Paid Leave, etc.)
+  const base = calculatePaycheck({
+    ...stateBase(input.state, input.filingStatus, residency),
+    annualSalary: ytd,
+  });
+  const total = calculatePaycheck({
+    ...stateBase(input.state, input.filingStatus, residency),
+    annualSalary: ytd + bonus,
+  });
+  const stateLocal = Math.max(
+    0,
+    total.stateIncomeTax + total.localTax + total.stateLeave -
+      (base.stateIncomeTax + base.localTax + base.stateLeave),
+  );
+
+  const fica = socialSecurity + medicare + additionalMedicare;
+  const totalTaxes = federal + fica + stateLocal;
+  const net = Math.max(0, bonus - totalTaxes);
+
+  return {
+    bonus: round2(bonus),
+    federal: round2(federal),
+    socialSecurity: round2(socialSecurity),
+    medicare: round2(medicare),
+    additionalMedicare: round2(additionalMedicare),
+    fica: round2(fica),
+    stateLocal: round2(stateLocal),
+    totalTaxes: round2(totalTaxes),
+    net: round2(net),
+    keepRate: bonus > 0 ? net / bonus : 0,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Compare two offers / states                                         */
+/* ------------------------------------------------------------------ */
+
+export interface CompareOffersInput {
+  salaryA: number;
+  stateA: StateKey;
+  salaryB: number;
+  stateB: StateKey;
+  filingStatus: FilingStatus;
+  payFrequency: PayFrequency;
+  nyResidencyA?: NyResidency;
+  nyResidencyB?: NyResidency;
+}
+
+export interface CompareOffersResult {
+  a: PaycheckResult;
+  b: PaycheckResult;
+  annualDiff: number;
+  perPeriodDiff: number;
+  winner: 'A' | 'B' | 'tie';
+}
+
+export function compareOffers(input: CompareOffersInput): CompareOffersResult {
+  const a = calculatePaycheck({
+    ...stateBase(input.stateA, input.filingStatus, input.nyResidencyA ?? 'nyc'),
+    annualSalary: safe(input.salaryA),
+    payFrequency: input.payFrequency,
+  });
+  const b = calculatePaycheck({
+    ...stateBase(input.stateB, input.filingStatus, input.nyResidencyB ?? 'nyc'),
+    annualSalary: safe(input.salaryB),
+    payFrequency: input.payFrequency,
+  });
+  const annualDiff = round2(b.netAnnual - a.netAnnual);
+  const perPeriodDiff = round2(b.netPerPeriod - a.netPerPeriod);
+  return {
+    a,
+    b,
+    annualDiff,
+    perPeriodDiff,
+    winner: annualDiff === 0 ? 'tie' : annualDiff > 0 ? 'B' : 'A',
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Target take-home (solve for gross salary)                           */
+/* ------------------------------------------------------------------ */
+
+export interface TargetNetInput {
+  targetNetPerPaycheck: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  payFrequency: PayFrequency;
+  nyResidency?: NyResidency;
+}
+
+export interface TargetNetResult {
+  targetAnnualNet: number;
+  grossAnnual: number;
+  grossPerPaycheck: number;
+  result: PaycheckResult;
+}
+
+export function targetGrossForNet(input: TargetNetInput): TargetNetResult | null {
+  const periods = PERIODS_PER_YEAR[input.payFrequency];
+  const targetAnnual = safe(input.targetNetPerPaycheck) * periods;
+  if (targetAnnual <= 0) return null;
+
+  const build = (gross: number) =>
+    calculatePaycheck({
+      ...stateBase(input.state, input.filingStatus, input.nyResidency ?? 'nyc'),
+      annualSalary: gross,
+      payFrequency: input.payFrequency,
+    });
+
+  let low = 0;
+  let high = Math.max(targetAnnual * 1.25, 50000);
+  let guard = 0;
+  while (build(high).netAnnual < targetAnnual && guard < 24) {
+    high *= 2;
+    guard += 1;
+  }
+  if (build(high).netAnnual < targetAnnual) return null;
+
+  for (let i = 0; i < 48; i += 1) {
+    const mid = (low + high) / 2;
+    if (build(mid).netAnnual >= targetAnnual) high = mid;
+    else low = mid;
+  }
+
+  // Round up to the next $100 of gross salary.
+  const grossAnnual = Math.ceil(high / 100) * 100;
+  const result = build(grossAnnual);
+  return {
+    targetAnnualNet: round2(targetAnnual),
+    grossAnnual: round2(grossAnnual),
+    grossPerPaycheck: round2(grossAnnual / periods),
+    result,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Hourly to salary                                                    */
+/* ------------------------------------------------------------------ */
+
+export interface HourlyInput {
+  hourlyRate: number;
+  hoursPerWeek: number;
+  overtimeHours: number;
+  state?: StateKey;
+  filingStatus?: FilingStatus;
+  nyResidency?: NyResidency;
+}
+
+export interface HourlyResult {
+  hourlyRate: number;
+  hoursPerWeek: number;
+  overtimeHours: number;
+  weeklyPay: number;
+  monthlyPay: number;
+  biweeklyPay: number;
+  annualPay: number;
+  takeHome: PaycheckResult | null;
+}
+
+export function hourlyToSalary(input: HourlyInput): HourlyResult {
+  const rate = safe(input.hourlyRate);
+  const hours = Math.min(168, safe(input.hoursPerWeek));
+  const ot = Math.min(168, safe(input.overtimeHours));
+  const weeklyPay = (hours + ot * 1.5) * rate;
+  const annualPay = weeklyPay * 52;
+  let takeHome: PaycheckResult | null = null;
+  if (input.state) {
+    takeHome = calculatePaycheck({
+      ...stateBase(input.state, input.filingStatus ?? 'single', input.nyResidency ?? 'nyc'),
+      payMode: 'hourly',
+      hourlyRate: rate,
+      hoursPerWeek: hours,
+      overtimeHours: ot,
+      doubleTimeHours: 0,
+    });
+  }
+  return {
+    hourlyRate: round2(rate),
+    hoursPerWeek: hours,
+    overtimeHours: ot,
+    weeklyPay: round2(weeklyPay),
+    monthlyPay: round2(annualPay / 12),
+    biweeklyPay: round2(annualPay / 26),
+    annualPay: round2(annualPay),
+    takeHome,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Pay raise calculator                                                */
+/* ------------------------------------------------------------------ */
+
+export interface RaiseInput {
+  currentSalary: number;
+  raiseType: 'percent' | 'amount';
+  raiseValue: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  payFrequency: PayFrequency;
+  nyResidency?: NyResidency;
+}
+
+export interface RaiseResult {
+  currentSalary: number;
+  newSalary: number;
+  raiseAmount: number;
+  raisePercent: number;
+  before: PaycheckResult;
+  after: PaycheckResult;
+  annualNetIncrease: number;
+  perPaycheckIncrease: number;
+  netRaiseKeepRate: number;
+}
+
+export function calculateRaise(input: RaiseInput): RaiseResult {
+  const currentSalary = safe(input.currentSalary);
+  const value = safe(input.raiseValue);
+  const raiseAmount = input.raiseType === 'percent' ? currentSalary * (value / 100) : value;
+  const newSalary = currentSalary + raiseAmount;
+  const baseInput = stateBase(input.state, input.filingStatus, input.nyResidency ?? 'nyc');
+  const before = calculatePaycheck({ ...baseInput, annualSalary: currentSalary, payFrequency: input.payFrequency });
+  const after = calculatePaycheck({ ...baseInput, annualSalary: newSalary, payFrequency: input.payFrequency });
+  const annualNetIncrease = after.netAnnual - before.netAnnual;
+  return {
+    currentSalary: round2(currentSalary),
+    newSalary: round2(newSalary),
+    raiseAmount: round2(raiseAmount),
+    raisePercent: currentSalary > 0 ? (raiseAmount / currentSalary) * 100 : 0,
+    before,
+    after,
+    annualNetIncrease: round2(annualNetIncrease),
+    perPaycheckIncrease: round2(after.netPerPeriod - before.netPerPeriod),
+    netRaiseKeepRate: raiseAmount > 0 ? annualNetIncrease / raiseAmount : 0,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* 1099 / self-employment tax                                          */
+/* ------------------------------------------------------------------ */
+
+export interface SelfEmploymentInput {
+  netProfit: number;
+  otherWages: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  nyResidency?: NyResidency;
+}
+
+export interface SelfEmploymentResult {
+  netProfit: number;
+  netEarnings: number;
+  socialSecurity: number;
+  medicare: number;
+  additionalMedicare: number;
+  seTax: number;
+  deductibleHalf: number;
+  federalTaxableIncome: number;
+  federalIncomeTax: number;
+  stateAndLocalTax: number;
+  totalTax: number;
+  afterTaxProfit: number;
+  quarterlyPayment: number;
+  effectiveTaxRate: number;
+}
+
+export function calculateSelfEmployment(input: SelfEmploymentInput): SelfEmploymentResult {
+  const netProfit = safe(input.netProfit);
+  const otherWages = safe(input.otherWages);
+  const netEarnings = netProfit * 0.9235;
+
+  const ssRoom = Math.max(0, FEDERAL.socialSecurityWageBase - otherWages);
+  const socialSecurity = 0.124 * Math.min(netEarnings, ssRoom);
+  const medicare = 0.029 * netEarnings;
+  const threshold =
+    input.filingStatus === 'mfj' ? 250000 : input.filingStatus === 'mfs' ? 125000 : 200000;
+  const additionalMedicare = 0.009 * Math.max(0, otherWages + netEarnings - threshold);
+  const seTax = socialSecurity + medicare + additionalMedicare;
+  const deductibleHalf = seTax / 2;
+
+  const federalTaxableIncome = Math.max(
+    0,
+    netProfit - deductibleHalf - FEDERAL.standardDeduction[input.filingStatus],
+  );
+  const federalIncomeTax = taxFromBrackets(
+    federalTaxableIncome,
+    FEDERAL_TAX_BRACKETS_2027[input.filingStatus],
+  );
+
+  const stateCalc = calculatePaycheck({
+    ...stateBase(input.state, input.filingStatus, input.nyResidency ?? 'nyc'),
+    annualSalary: netProfit,
+  });
+  const stateAndLocalTax = Math.max(0, stateCalc.stateIncomeTax + stateCalc.localTax);
+
+  const seTaxOut = round2(seTax);
+  const federalOut = round2(federalIncomeTax);
+  const stateOut = round2(stateAndLocalTax);
+  const totalTaxOut = round2(seTaxOut + federalOut + stateOut);
+
+  return {
+    netProfit: round2(netProfit),
+    netEarnings: round2(netEarnings),
+    socialSecurity: round2(socialSecurity),
+    medicare: round2(medicare),
+    additionalMedicare: round2(additionalMedicare),
+    seTax: seTaxOut,
+    deductibleHalf: round2(deductibleHalf),
+    federalTaxableIncome: round2(federalTaxableIncome),
+    federalIncomeTax: federalOut,
+    stateAndLocalTax: stateOut,
+    totalTax: totalTaxOut,
+    afterTaxProfit: round2(Math.max(0, netProfit - totalTaxOut)),
+    quarterlyPayment: Math.ceil((totalTaxOut / 4) * 100 - 1e-9) / 100,
+    effectiveTaxRate: netProfit > 0 ? totalTaxOut / netProfit : 0,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Employer payroll cost                                               */
+/* ------------------------------------------------------------------ */
+
+export interface EmployerCostInput {
+  salary: number;
+  suiRatePercent: number;
+  suiWageBase: number;
+  includeFuta: boolean;
+}
+
+export interface EmployerCostResult {
+  salary: number;
+  socialSecurity: number;
+  medicare: number;
+  futa: number;
+  sui: number;
+  totalTaxes: number;
+  totalCost: number;
+  monthlyCost: number;
+  quarterlyCost: number;
+  overheadRate: number;
+}
+
+export function calculateEmployerCost(input: EmployerCostInput): EmployerCostResult {
+  const salary = safe(input.salary);
+  const socialSecurity = Math.min(salary, FEDERAL.socialSecurityWageBase) * FEDERAL.socialSecurityRate;
+  const medicare = salary * FEDERAL.medicareRate;
+  const futa = input.includeFuta ? Math.min(salary, 7000) * 0.006 : 0;
+  const sui = Math.min(salary, safe(input.suiWageBase)) * (Math.max(0, input.suiRatePercent) / 100);
+  const totalTaxes = socialSecurity + medicare + futa + sui;
+  const totalCost = salary + totalTaxes;
+  return {
+    salary: round2(salary),
+    socialSecurity: round2(socialSecurity),
+    medicare: round2(medicare),
+    futa: round2(futa),
+    sui: round2(sui),
+    totalTaxes: round2(totalTaxes),
+    totalCost: round2(totalCost),
+    monthlyCost: round2(totalCost / 12),
+    quarterlyCost: round2(totalCost / 4),
+    overheadRate: salary > 0 ? totalTaxes / salary : 0,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* 401(k) impact                                                       */
+/* ------------------------------------------------------------------ */
+
+export interface K401Input {
+  salary: number;
+  percent: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  payFrequency: PayFrequency;
+  nyResidency?: NyResidency;
+}
+
+export interface K401Result {
+  contribution: number;
+  before: PaycheckResult;
+  after: PaycheckResult;
+  annualTakeHomeChange: number;
+  perPaycheckChange: number;
+  taxSavings: number;
+  takeHomeWith: number;
+  monthlyContribution: number;
+  perPaycheckContribution: number;
+  capApplied: boolean;
+}
+
+export function calculate401kImpact(input: K401Input): K401Result {
+  const baseInput = stateBase(input.state, input.filingStatus, input.nyResidency ?? 'nyc');
+  const salary = safe(input.salary);
+  const percent = Math.min(100, safe(input.percent));
+  const before = calculatePaycheck({ ...baseInput, annualSalary: salary, payFrequency: input.payFrequency, k401Percent: 0 });
+  const after = calculatePaycheck({ ...baseInput, annualSalary: salary, payFrequency: input.payFrequency, k401Percent: percent });
+  const contribution = after.pretax401k;
+  const annualTakeHomeChange = round2(before.netAnnual - after.netAnnual);
+  const taxSavings = round2(Math.max(0, contribution - annualTakeHomeChange));
+  return {
+    contribution,
+    before,
+    after,
+    annualTakeHomeChange,
+    perPaycheckChange: round2(before.netPerPeriod - after.netPerPeriod),
+    taxSavings,
+    takeHomeWith: after.netAnnual,
+    monthlyContribution: round2(contribution / 12),
+    perPaycheckContribution: round2(contribution / after.periodsPerYear),
+    capApplied: salary * (percent / 100) > FEDERAL.roth401kLimit + 0.005,
+  };
+}

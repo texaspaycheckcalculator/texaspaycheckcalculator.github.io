@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { CALCULATORS } from '../data/site';
+import { CALCULATORS, GUIDE_NAV, TOOL_NAV } from '../data/site';
 
 const currentPath = Astro.url.pathname.endsWith('/')
   ? Astro.url.pathname
@@ -52,9 +52,18 @@ function isActive(path: string): boolean {
               ))
             }
           </div>
+          <div class="nav-dd-foot">
+            <span>More from the desk</span>
+            <a href="/bonus-tax-calculator/">Bonus tax</a>
+            <a href="/compare-paycheck-offers/">Compare offers</a>
+            <a href="/401k-calculator/">401(k) impact</a>
+            <a href="/guides/">All guides →</a>
+          </div>
         </div>
       </details>
 
+      <a href="/bonus-tax-calculator/" class:list={['nav-link', { active: currentPath.startsWith('/bonus') || currentPath.startsWith('/compare') || currentPath.startsWith('/target') || currentPath.startsWith('/hourly') || currentPath.startsWith('/pay-raise') || currentPath.startsWith('/1099') || currentPath.startsWith('/employer') || currentPath.startsWith('/401k') }]}>Tools</a>
+      <a href="/guides/" class:list={['nav-link', { active: currentPath.startsWith('/guides/') }]} aria-current={currentPath.startsWith('/guides/') ? 'page' : undefined}>Guides</a>
       <a href="/about/" class:list={['nav-link', { active: isActive('/about/') }]} aria-current={isActive('/about/') ? 'page' : undefined}>Methodology</a>
       <a href="/contact/" class:list={['nav-link', { active: isActive('/contact/') }]} aria-current={isActive('/contact/') ? 'page' : undefined}>Corrections</a>
       <a class="header-cta" href="/#calculator">
@@ -87,9 +96,25 @@ function isActive(path: string): boolean {
         </div>
         <div class="mobile-nav-links">
           <a href="/about/">Methodology</a>
+          <a href="/guides/">All guides</a>
           <a href="/contact/">Corrections</a>
           <a href="/disclaimer/">Disclaimer</a>
         </div>
+
+        <div class="mobile-nav-group">
+          <span class="mobile-nav-label">Tools</span>
+          <div class="mobile-nav-sublist">
+            {TOOL_NAV.map((tool) => <a href={tool.path}>{tool.label}</a>)}
+          </div>
+        </div>
+
+        <div class="mobile-nav-group">
+          <span class="mobile-nav-label">Guides</span>
+          <div class="mobile-nav-sublist">
+            {GUIDE_NAV.map((guide) => <a href={guide.path}>{guide.label}</a>)}
+          </div>
+        </div>
+
         <a class="btn btn--primary mobile-nav-cta" href="/#calculator">Open the paycheck calculator</a>
       </div>
     </details>
@@ -193,8 +218,8 @@ function isActive(path: string): boolean {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 9px;
-    margin-left: 4px;
+    padding: 7px 6px;
+    margin-left: 1px;
     border-bottom: 2px solid transparent;
     color: var(--ink-2);
     font-family: var(--font-mono);
@@ -295,6 +320,36 @@ function isActive(path: string): boolean {
   .nav-dd-item:hover,
   .nav-dd-item.active {
     background: var(--paper-2);
+  }
+
+  .nav-dd-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-top: 10px;
+    padding-top: 11px;
+    border-top: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .nav-dd-foot span {
+    color: var(--muted);
+  }
+
+  .nav-dd-foot a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  .nav-dd-foot a:hover {
+    color: var(--accent-dark);
   }
 
   .nav-badge {
@@ -463,6 +518,40 @@ function isActive(path: string): boolean {
     margin: 16px 2px 18px;
   }
 
+  .mobile-nav-list {
+    margin-bottom: 16px;
+  }
+
+  .mobile-nav-group {
+    margin-bottom: 14px;
+  }
+
+  .mobile-nav-group .mobile-nav-label {
+    padding: 0 2px 7px;
+    margin-bottom: 0;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .mobile-nav-sublist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+  }
+
+  .mobile-nav-sublist a {
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    font-weight: 550;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .mobile-nav-sublist a:hover {
+    color: var(--accent-dark);
+  }
+
   .mobile-nav-links a {
     color: var(--ink-2);
     font-family: var(--font-mono);
@@ -484,7 +573,7 @@ function isActive(path: string): boolean {
     }
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1040px) {
     .desktop-nav {
       display: none;
     }
@@ -492,10 +581,8 @@ function isActive(path: string): boolean {
     .mobile-nav {
       display: block;
     }
-  }
 
-  @media (max-width: 760px) {
-    .topline-facts span:first-child {
+    .topline-facts span:nth-child(2) {
       display: none;
     }
   }

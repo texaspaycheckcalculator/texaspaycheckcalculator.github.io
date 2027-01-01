@@ -1,0 +1,41 @@
+---
+import EditorialPage from '../../components/EditorialPage.astro';
+import { GUIDES, type GuidePageData } from '../../data/guides';
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: GuidePageData;
+}
+
+const { guide } = Astro.props;
+---
+
+<EditorialPage
+  title={guide.title}
+  description={guide.description}
+  path={guide.path}
+  ogImage={`/og/${guide.slug}.png`}
+  h1={guide.h1}
+  kicker={guide.kicker}
+  heroLead={guide.heroLead}
+  quickAnswer={guide.quickAnswer}
+  sections={guide.sections}
+  faqs={guide.faqs}
+  faqTitle={`${guide.h1.replace(/\?$/, '')} — frequently asked questions`}
+  faqLead={`Direct answers about ${guide.topic} for 2027.`}
+  sources={guide.sources}
+  related={guide.related}
+  kind="guide"
+  datePublished={guide.published ?? '2026-12-31'}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides/' },
+    { name: guide.h1, path: guide.path },
+  ]}
+/>

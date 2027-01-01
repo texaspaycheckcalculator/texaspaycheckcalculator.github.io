@@ -1,5 +1,7 @@
 import { CALCULATOR_PAGES } from '../data/calculator-pages';
 import { CALCULATORS, SITE } from '../data/site';
+import { TOOLS } from '../data/tools';
+import { GUIDES } from '../data/guides';
 import { buildExamplesTable, buildStateComparisonTable } from './examples';
 
 function decodeEntities(value: string): string {
@@ -117,6 +119,9 @@ export function buildLlmsTxt(): string {
     return `- [${item.title}](${base}${item.path}): ${item.blurb}`;
   }).join('\n');
 
+  const tools = TOOLS.map((tool) => `- [${tool.h1}](${base}${tool.path}): ${tool.description}`).join('\n');
+  const guides = GUIDES.map((guide) => `- [${guide.h1}](${base}${guide.path}): ${guide.description}`).join('\n');
+
   return `# ${SITE.name}
 
 > ${SITE.description}
@@ -136,6 +141,14 @@ Key facts:
 
 ${calculators}
 
+## Tools
+
+${tools}
+
+## Guides
+
+${guides}
+
 ## Methodology and trust pages
 
 - [About & methodology](${base}/about/): calculation formulas, 2027 tax rules, assumptions, limitations and editorial standards.
@@ -150,6 +163,80 @@ ${calculators}
 - [Sitemap](${base}/sitemap.xml): canonical list of all indexable pages.
 - [Robots policy](${base}/robots.txt): all crawlers and AI agents are allowed to read the site.
 `;
+}
+
+function genericMarkdown(input: {
+  h1: string;
+  url: string;
+  topic: string;
+  lead: string;
+  quickAnswer?: string;
+  sections: { title: string; html: string }[];
+  faqs: { question: string; answer: string }[];
+  faqTitle: string;
+  sources: { label: string; url: string }[];
+}): string {
+  const sections = input.sections
+    .map((section) => `## ${section.title}\n\n${htmlToText(section.html)}`)
+    .join('\n\n');
+  const faqs = input.faqs
+    .map((faq) => `### ${inline(faq.question)}\n\n${htmlToText(faq.answer)}`)
+    .join('\n\n');
+  const sources = input.sources.map((source) => `- [${source.label}](${source.url})`).join('\n');
+  return [
+    `# ${input.h1}`,
+    '',
+    `URL: ${input.url}`,
+    `Primary topic: ${input.topic}`,
+    '',
+    input.lead,
+    '',
+    input.quickAnswer ? `**Quick answer:** ${htmlToText(input.quickAnswer)}\n` : '',
+    sections,
+    '',
+    `## ${input.faqTitle}`,
+    '',
+    faqs,
+    '',
+    '## Sources and methodology',
+    '',
+    `Reviewed ${SITE.updatedLabel}. Estimates and general information only; not tax, payroll or legal advice.`,
+    '',
+    sources,
+    '',
+  ].join('\n');
+}
+
+function toolMarkdown(slug: string): string {
+  const tool = TOOLS.find((item) => item.slug === slug);
+  if (!tool) return '';
+  return genericMarkdown({
+    h1: tool.h1,
+    url: `${SITE.url}${tool.path}`,
+    topic: tool.kicker,
+    lead: tool.heroLead,
+    quickAnswer: tool.quickAnswer,
+    sections: tool.sections,
+    faqs: tool.faqs,
+    faqTitle: 'Frequently asked questions',
+    sources: tool.sources,
+  });
+}
+
+function guideMarkdown(slug: string): string {
+  const guide = GUIDES.find((item) => item.slug === slug);
+  if (!guide) return '';
+  return genericMarkdown({
+    h1: guide.h1,
+    url: `${SITE.url}${guide.path}`,
+    topic: guide.topic,
+    lead: guide.heroLead,
+    quickAnswer: guide.quickAnswer,
+    sections: guide.sections,
+    faqs: guide.faqs,
+    faqTitle: 'Frequently asked questions',
+    sources: guide.sources,
+  });
 }
 
 export function buildLlmsFullTxt(): string {
@@ -168,6 +255,8 @@ Index file: ${base}/llms.txt
 `;
 
   const pages = CALCULATOR_PAGES.map((page) => pageMarkdown(page.slug)).join('\n\n---\n\n');
+  const tools = TOOLS.map((tool) => toolMarkdown(tool.slug)).join('\n\n---\n\n');
+  const guides = GUIDES.map((guide) => guideMarkdown(guide.slug)).join('\n\n---\n\n');
   const trust = `
 
 ---
@@ -187,5 +276,5 @@ ${base}/terms/ and ${base}/disclaimer/ — Educational estimates only; not tax, 
 ${base}/contact/ — Corrections and bug reports through GitHub Issues: ${SITE.repoIssuesUrl}
 `;
 
-  return `${header}${pages}${trust}`;
+  return `${header}${pages}\n\n---\n\n${tools}\n\n---\n\n${guides}${trust}`;
 }

@@ -1,0 +1,1370 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import type { FaqItem, PageSection, SourceLink } from '../data/types';
+
+interface RelatedCard {
+  href: string;
+  label: string;
+  badge: string;
+  blurb: string;
+}
+
+interface Crumb {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string;
+  h1: string;
+  h1Em?: string;
+  kicker: string;
+  heroLead: string;
+  heroFact?: { value: string; label: string; note: string };
+  quickAnswer?: string;
+  sections: PageSection[];
+  faqs?: FaqItem[];
+  faqTitle?: string;
+  faqLead?: string;
+  sources: SourceLink[];
+  related: RelatedCard[];
+  kind: 'tool' | 'guide';
+  breadcrumbs: Crumb[];
+  datePublished?: string;
+  dateModified?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  ogImage = '/og/default.png',
+  h1,
+  h1Em,
+  kicker,
+  heroLead,
+  heroFact,
+  quickAnswer,
+  sections,
+  faqs = [],
+  faqTitle = 'Frequently asked questions',
+  faqLead,
+  sources,
+  related,
+  kind,
+  breadcrumbs,
+  datePublished = '2026-12-31',
+  dateModified = SITE.updatedIso,
+} = Astro.props;
+
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const pageUrl = `${siteBase}${path}`;
+const ogImageUrl = `${siteBase}${ogImage}`;
+const hasIsland = Astro.slots.has('island');
+
+let h1Main = h1;
+let h1Italic = '';
+if (h1Em && h1.endsWith(h1Em)) {
+  h1Main = h1.slice(0, -h1Em.length).trimEnd();
+  h1Italic = h1Em;
+}
+
+const tocItems = [
+  ...sections.map((section) => ({ id: section.id, label: section.tocLabel ?? section.title })),
+  ...(faqs.length ? [{ id: 'faq', label: 'FAQs' }] : []),
+];
+
+const stripHtml = (value: string) => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
+const orgId = `${siteBase}/#organization`;
+const websiteId = `${siteBase}/#website`;
+const webPageId = `${pageUrl}#webpage`;
+const contentId = `${pageUrl}#${kind === 'tool' ? 'calculator' : 'article'}`;
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: SITE.name,
+    alternateName: ['The Paycheck Desk', 'Texas Paycheck Calculator 2027'],
+    url: `${siteBase}/`,
+    sameAs: [SITE.repoUrl],
+    logo: { '@type': 'ImageObject', url: `${siteBase}/icon-512.png`, width: 512, height: 512 },
+    description: SITE.description,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: `${siteBase}/`,
+    name: SITE.name,
+    alternateName: ['The Paycheck Desk', 'Texas Paycheck Calculator 2027'],
+    description: SITE.description,
+    publisher: { '@id': orgId },
+    inLanguage: 'en-US',
+  },
+  kind === 'tool'
+    ? {
+        '@type': 'WebApplication',
+        '@id': contentId,
+        name: h1,
+        url: pageUrl,
+        description,
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'Any',
+        browserRequirements: 'Requires JavaScript',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': orgId },
+      }
+    : {
+        '@type': 'Article',
+        '@id': contentId,
+        headline: h1,
+        description,
+        url: pageUrl,
+        mainEntityOfPage: { '@id': webPageId },
+        datePublished,
+        dateModified,
+        inLanguage: 'en-US',
+        author: { '@type': 'Organization', name: `${SITE.name} Editorial Team`, url: `${siteBase}/about/` },
+        publisher: { '@id': orgId },
+        image: ogImageUrl,
+      },
+  {
+    '@type': 'WebPage',
+    '@id': webPageId,
+    url: pageUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': contentId },
+    inLanguage: 'en-US',
+    datePublished,
+    dateModified,
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl, width: 1200, height: 630 },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+  },
+];
+
+if (faqs.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: stripHtml(faq.question),
+      acceptedAnswer: { '@type': 'Answer', text: stripHtml(faq.answer) },
+    })),
+  });
+}
+
+graph.push({
+  '@type': 'BreadcrumbList',
+  '@id': `${pageUrl}#breadcrumb`,
+  itemListElement: breadcrumbs.map((crumb, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: crumb.name,
+    item: `${siteBase}${crumb.path}`,
+  })),
+});
+
+const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
+---
+
+<BaseLayout title={title} description={description} path={path} ogImage={ogImage} schema={schema}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {
+          breadcrumbs.map((crumb, index) => (
+            <>
+              {index > 0 && <span class="crumb-sep" aria-hidden="true">/</span>}
+              {index === breadcrumbs.length - 1 ? (
+                <span aria-current="page">{crumb.name}</span>
+              ) : (
+                <a href={crumb.path}>{crumb.name}</a>
+              )}
+            </>
+          ))
+        }
+      </nav>
+
+      <div class="hero-head">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-mark" aria-hidden="true"></span>
+            {kicker}
+            <span class="eyebrow-sep" aria-hidden="true">/</span> Tax year 2027
+          </p>
+          <h1>
+            {h1Main}{h1Italic && <em> {h1Italic}</em>}
+          </h1>
+          <p class="hero-lead">{heroLead}</p>
+        </div>
+        {
+          heroFact && (
+            <aside class="hero-figure" aria-label="Key 2027 fact">
+              <span class="hero-figure-kicker">The number to know</span>
+              <strong class="hero-figure-value">{heroFact.value}</strong>
+              <span class="hero-figure-label">{heroFact.label}</span>
+              <p class="hero-figure-note">{heroFact.note}</p>
+            </aside>
+          )
+        }
+      </div>
+
+      {
+        hasIsland && (
+          <div id="calculator" class="hero-calc">
+            <slot name="island" />
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    quickAnswer && (
+      <section class="quick-wrap" aria-label="Quick answer">
+        <div class="container">
+          <div class="quick-answer">
+            <span class="quick-label">
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 1.5l1.45 3.5 3.75.3-2.85 2.45.85 3.65L7 9.45l-3.2 1.95.85-3.65L1.8 5.3l3.75-.3L7 1.5z" fill="currentColor" />
+              </svg>
+              The short answer
+            </span>
+            <div class="quick-body" set:html={quickAnswer} />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="guide-section">
+    <div class="container guide-grid">
+      <article class="guide-article">
+        <details class="mobile-toc">
+          <summary>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2.5 4h11M2.5 8h11M2.5 12h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" />
+              </svg>
+              On this page
+            </span>
+            <span class="mobile-toc-count">{tocItems.length} sections</span>
+          </summary>
+          <ol>
+            {tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+          </ol>
+        </details>
+
+        {
+          sections.map((section) => (
+            <section id={section.id} class="guide-block">
+              <h2>{section.title}</h2>
+              <div class="prose" set:html={section.html} />
+            </section>
+          ))
+        }
+
+        {
+          faqs.length > 0 && (
+            <section id="faq" class="guide-block faq-block">
+              <h2>{faqTitle}</h2>
+              {faqLead && <p class="section-lead">{faqLead}</p>}
+              <div class="faq-list">
+                {faqs.map((faq, index) => (
+                  <details class="faq-item" open={index === 0}>
+                    <summary>
+                      <span>{faq.question}</span>
+                      <span class="faq-icon" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                          <path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+                        </svg>
+                      </span>
+                    </summary>
+                    <div class="faq-answer" set:html={faq.answer} />
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <section id="sources" class="sources-block">
+          <h2>Sources and methodology</h2>
+          <p class="sources-intro">
+            This {kind === 'tool' ? 'calculator' : 'guide'} uses 2027 federal withholding rules from IRS Publication
+            15-T, Social Security Administration limits and the state rules published by the relevant revenue
+            agencies. Sources were reviewed on {SITE.updatedLabel}. Read our
+            <a href="/about/#methodology">methodology</a> for assumptions and limits.
+          </p>
+          <ul class="source-list">
+            {
+              sources.map((source) => (
+                <li>
+                  <a href={source.url} target="_blank" rel="noopener noreferrer">
+                    <span>{source.label}</span>
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M3.5 8.5l5-5M5 3.5h3.5V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+                    </svg>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="author-box">
+            <span class="author-avatar" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="2" fill="#f3eee3" />
+                <path d="M7 8.5h10M7 12h6.5M7 15.5h4.5" stroke="#14181c" stroke-width="1.8" stroke-linecap="square" />
+                <circle cx="16" cy="15.5" r="3.4" fill="#d84a24" />
+                <path d="M14.6 15.6l1.1 1.1 1.9-2.1" stroke="#f3eee3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <strong>Texas Paycheck Calculator Editorial Team</strong>
+              <p>
+                We build independent personal-finance tools and check every rate against IRS and state revenue
+                department publications. No payroll provider or government agency sponsors this page.
+                <a href="/about/">Learn more about us</a>.
+              </p>
+            </div>
+          </div>
+
+          <p class="small-disclaimer">
+            This {kind === 'tool' ? 'calculator provides educational estimates' : 'guide is general educational information'} only
+            and is not tax, legal, financial or payroll advice. Your actual result depends on your full financial
+            situation and your employer's payroll system. Last reviewed {SITE.updatedLabel}.
+          </p>
+        </section>
+
+        {
+          related.length > 0 && (
+            <section class="related-block" aria-labelledby="related-title">
+              <h2 id="related-title">More from the Paycheck Desk</h2>
+              <div class="related-grid">
+                {related.map((item, index) => (
+                  <a href={item.href} class="related-card">
+                    <span class="related-badge">{item.badge}</span>
+                    <span class="related-copy">
+                      <strong>{item.label}</strong>
+                      <span>{item.blurb}</span>
+                    </span>
+                    <span class="related-arrow" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                        <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" />
+                      </svg>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </article>
+
+      <aside class="guide-aside" aria-label="On this page">
+        <div class="aside-card toc-card">
+          <h2>Index</h2>
+          <ol>
+            {tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+          </ol>
+        </div>
+
+        <div class="aside-card facts-card">
+          <h2>2027 quick facts</h2>
+          <dl>
+            <div><dt>Social Security wage base</dt><dd>$192,300</dd></div>
+            <div><dt>401(k) employee limit</dt><dd>$25,500</dd></div>
+            <div><dt>Standard deduction (single)</dt><dd>$16,600</dd></div>
+            <div><dt>Top federal rate</dt><dd>37%</dd></div>
+          </dl>
+          <p class="facts-note">Federal figures from IRS Publication 15-T (2027), IRS Notice 2026-66 and SSA.</p>
+        </div>
+
+        <div class="aside-card help-card">
+          <h2>Found an error?</h2>
+          <p>We review rates every tax year. If something looks off, tell us and we will check it against the official source.</p>
+          <a href="/contact/">Contact the editors <span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Shared editorial layout for tool and guide pages */
+  .hero {
+    position: relative;
+    padding: 24px 0 12px;
+    overflow-x: clip;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(20, 24, 28, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 24, 28, 0.045) 1px, transparent 1px);
+    background-size: 100% 32px, 48px 100%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .crumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  .crumb-sep {
+    color: var(--accent-dark);
+  }
+
+  .crumbs [aria-current='page'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hero-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 252px;
+    gap: 56px;
+    align-items: end;
+    margin-bottom: 22px;
+  }
+
+  .hero-head:not(:has(.hero-figure)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .eyebrow-mark {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    margin-right: 2px;
+    background: var(--accent);
+  }
+
+  .eyebrow-sep {
+    color: var(--muted-2);
+    margin: 0 1px;
+  }
+
+  .hero h1 {
+    max-width: 920px;
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 5vw, 4.15rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.043em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    max-width: 780px;
+    margin: 15px 0 0;
+    color: var(--ink-2);
+    font-size: clamp(1rem, 1.25vw, 1.08rem);
+    line-height: 1.66;
+    text-wrap: pretty;
+  }
+
+  .hero-figure {
+    padding: 12px 0 4px;
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--line-strong);
+    align-self: end;
+  }
+
+  .hero-figure-kicker {
+    display: block;
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-figure-value {
+    display: block;
+    margin-top: 3px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .hero-figure-label {
+    display: block;
+    margin-top: 6px;
+    color: var(--ink-2);
+    font-size: 0.81rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .hero-figure-note {
+    margin: 8px 0 0;
+    padding-bottom: 7px;
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.55;
+  }
+
+  .hero-calc {
+    scroll-margin-top: calc(var(--header-h) + 18px);
+  }
+
+  .quick-wrap {
+    margin-top: 8px;
+    padding-top: 16px;
+  }
+
+  .quick-answer {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding: 18px 0 22px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--line-strong);
+    background: transparent;
+  }
+
+  .quick-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 5px;
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    line-height: 1.45;
+    text-transform: uppercase;
+  }
+
+  .quick-body {
+    color: var(--ink-2);
+    font-family: var(--font-display);
+    font-size: clamp(1.08rem, 1.5vw, 1.22rem);
+    line-height: 1.55;
+    letter-spacing: -0.012em;
+  }
+
+  .quick-body :global(p) {
+    margin: 0;
+  }
+
+  .quick-body :global(strong) {
+    color: var(--ink);
+    font-weight: 700;
+    background: linear-gradient(transparent 68%, rgba(216, 74, 36, 0.22) 68%);
+  }
+
+  .quick-body :global(a) {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+
+  .guide-section {
+    padding: 26px 0 20px;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 52px;
+    align-items: start;
+  }
+
+  .guide-article {
+    min-width: 0;
+    max-width: 840px;
+    counter-reset: guide;
+  }
+
+  .guide-block {
+    counter-increment: guide;
+    scroll-margin-top: calc(var(--header-h) + 22px);
+    padding-top: 17px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .guide-block + .guide-block {
+    margin-top: 40px;
+  }
+
+  .guide-block > h2 {
+    margin-bottom: 16px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .guide-block > h2::before {
+    content: 'No. ' counter(guide, decimal-leading-zero);
+    display: block;
+    margin-bottom: 8px;
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .section-lead {
+    margin: -4px 0 18px;
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-style: italic;
+    line-height: 1.55;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .faq-item {
+    border: 0;
+    border-bottom: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .faq-item[open] {
+    background: rgba(251, 248, 240, 0.72);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 4px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.07rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:hover,
+  .faq-item[open] summary {
+    color: var(--accent-dark);
+  }
+
+  .faq-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .faq-answer {
+    padding: 0 4px 18px;
+    color: var(--ink-2);
+    font-size: 0.96rem;
+    line-height: 1.68;
+  }
+
+  .faq-answer :global(p) {
+    margin: 0;
+    max-width: 760px;
+  }
+
+  .faq-answer :global(strong) {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .faq-answer :global(a) {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  .sources-block {
+    margin-top: 46px;
+    padding-top: 22px;
+    border-top: 1.5px solid var(--ink);
+    scroll-margin-top: calc(var(--header-h) + 22px);
+  }
+
+  .sources-block > h2,
+  .related-block > h2 {
+    margin-bottom: 14px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.38rem, 2.2vw, 1.68rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+  }
+
+  .sources-intro {
+    margin: 0 0 16px;
+    color: var(--ink-2);
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+
+  .sources-intro a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+
+  .source-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 26px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .source-list li {
+    min-width: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .source-list a {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 0;
+    color: var(--ink-2);
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .source-list a:hover {
+    color: var(--accent-dark);
+  }
+
+  .source-list svg {
+    flex-shrink: 0;
+    margin-top: 4px;
+    color: var(--accent-dark);
+  }
+
+  .author-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 15px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: var(--card);
+  }
+
+  .author-avatar {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: var(--ink);
+  }
+
+  .author-box strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .author-box p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+
+  .author-box p a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration-color: var(--accent);
+  }
+
+  .small-disclaimer {
+    margin: 13px 0 0;
+    color: var(--muted);
+    font-size: 0.77rem;
+    line-height: 1.65;
+  }
+
+  .related-block {
+    margin-top: 44px;
+    padding-top: 22px;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 13px 11px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    background: var(--card);
+    box-shadow: 3px 3px 0 rgba(20, 24, 28, 0.14);
+    text-decoration: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  }
+
+  .related-card:hover {
+    background: var(--white);
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: translate(-2px, -2px);
+  }
+
+  .related-badge {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    min-width: 40px;
+    height: 27px;
+    padding: 0 6px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: var(--paper-2);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .related-card:nth-child(2) .related-badge {
+    background: var(--accent-soft);
+  }
+
+  .related-card:nth-child(3) .related-badge {
+    background: var(--money-soft);
+  }
+
+  .related-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .related-copy strong {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+  }
+
+  .related-copy span {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .related-arrow {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-top: auto;
+    align-self: flex-end;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  }
+
+  .related-card:hover .related-arrow {
+    background: var(--ink);
+    color: var(--paper);
+    transform: translateX(2px);
+  }
+
+  .guide-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 22px);
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .aside-card {
+    padding: 15px 15px 14px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    background: var(--card);
+    box-shadow: 3px 3px 0 rgba(20, 24, 28, 0.12);
+  }
+
+  .aside-card h2 {
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ink);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .toc-card ol {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: toc;
+  }
+
+  .toc-card li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .toc-card li:last-child {
+    border-bottom: 0;
+  }
+
+  .toc-card a {
+    display: flex;
+    gap: 9px;
+    padding: 7px 1px;
+    border-radius: 0;
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.38;
+    text-decoration: none;
+  }
+
+  .toc-card a::before {
+    counter-increment: toc;
+    content: counter(toc, decimal-leading-zero);
+    flex-shrink: 0;
+    padding-top: 2px;
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .toc-card a:hover {
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  .facts-card {
+    border-color: var(--ink);
+    background: var(--ink);
+    box-shadow: 3px 3px 0 var(--accent);
+    color: var(--paper);
+  }
+
+  .facts-card h2 {
+    border-bottom-color: rgba(243, 238, 227, 0.28);
+    color: var(--paper);
+  }
+
+  .facts-card dl {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+
+  .facts-card dl div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(243, 238, 227, 0.2);
+  }
+
+  .facts-card dt {
+    color: rgba(243, 238, 227, 0.68);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .facts-card dd {
+    margin: 0;
+    color: var(--paper);
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .facts-note {
+    margin: 11px 0 0;
+    color: rgba(243, 238, 227, 0.5);
+    font-size: 0.68rem;
+    line-height: 1.55;
+  }
+
+  .help-card {
+    background: var(--paper-2);
+    box-shadow: none;
+  }
+
+  .help-card p {
+    margin: 0 0 9px;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .help-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .help-card a:hover {
+    color: var(--accent-dark);
+  }
+
+  .mobile-toc {
+    display: none;
+    margin-bottom: 24px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    background: var(--card);
+  }
+
+  .mobile-toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 13px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .mobile-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-toc summary > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobile-toc-count {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-toc ol {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0 13px 8px;
+    border-top: 1px solid var(--line-strong);
+    list-style: none;
+  }
+
+  .mobile-toc li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-toc li:last-child {
+    border-bottom: 0;
+  }
+
+  .mobile-toc a {
+    display: block;
+    padding: 8px 2px;
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  @media (max-width: 1080px) {
+    .hero-head {
+      grid-template-columns: minmax(0, 1fr) 228px;
+      gap: 36px;
+    }
+
+    .guide-grid {
+      grid-template-columns: minmax(0, 1fr) 250px;
+      gap: 36px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .hero-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-figure {
+      display: none;
+    }
+
+    .guide-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .guide-aside {
+      display: none;
+    }
+
+    .mobile-toc {
+      display: block;
+    }
+
+    .guide-article {
+      max-width: 100%;
+    }
+
+    .prose {
+      max-width: 860px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 16px;
+    }
+
+    .crumbs {
+      margin-bottom: 13px;
+      font-size: 0.57rem;
+    }
+
+    .eyebrow {
+      margin-bottom: 11px;
+      font-size: 0.58rem;
+      letter-spacing: 0.07em;
+      gap: 5px;
+    }
+
+    .hero-lead {
+      margin-top: 12px;
+      font-size: 0.97rem;
+    }
+
+    .hero-head {
+      margin-bottom: 17px;
+    }
+
+    .quick-wrap {
+      margin-top: 4px;
+      padding-top: 4px;
+    }
+
+    .quick-answer {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 15px 0 17px;
+    }
+
+    .quick-label {
+      margin-top: 0;
+      font-size: 0.58rem;
+    }
+
+    .quick-body {
+      font-size: 1.06rem;
+    }
+
+    .guide-section {
+      padding-top: 18px;
+    }
+
+    .guide-block {
+      padding-top: 14px;
+    }
+
+    .guide-block + .guide-block {
+      margin-top: 32px;
+    }
+
+    .guide-block > h2 {
+      margin-bottom: 13px;
+    }
+
+    .guide-block > h2::before {
+      margin-bottom: 6px;
+      font-size: 0.58rem;
+    }
+
+    .faq-item summary {
+      padding: 13px 2px;
+      font-size: 1rem;
+    }
+
+    .faq-answer {
+      padding: 0 2px 15px;
+      font-size: 0.92rem;
+    }
+
+    .source-list {
+      grid-template-columns: 1fr;
+    }
+
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .related-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 11px;
+      padding: 12px;
+      box-shadow: 2px 2px 0 rgba(20, 24, 28, 0.14);
+    }
+
+    .related-arrow {
+      margin-top: 0;
+      align-self: center;
+    }
+
+    .related-copy span {
+      display: none;
+    }
+  }
+</style>

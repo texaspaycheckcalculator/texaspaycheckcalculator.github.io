@@ -1,0 +1,471 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GUIDES } from '../../data/guides';
+import { SITE } from '../../data/site';
+
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const path = '/guides/';
+const pageUrl = `${siteBase}${path}`;
+
+const excerpt = (html: string): string => {
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return text.length > 150 ? `${text.slice(0, 147).trimEnd()}…` : text;
+};
+
+const groups = [
+  { label: 'Paycheck basics', slugs: ['what-is-fica-on-my-paycheck', 'what-is-oasdi-on-my-paycheck', 'what-is-fit-on-my-paycheck', 'what-does-ytd-mean-on-a-paycheck'] },
+  { label: 'Pay & planning', slugs: ['hourly-to-salary-chart', 'how-many-paychecks-in-a-year', 'how-much-tax-is-taken-out-of-my-paycheck'] },
+  { label: 'Compare & decide', slugs: ['texas-vs-florida-vs-nyc-paycheck-comparison'] },
+];
+let n = 0;
+const groupsWithNumbers = groups.map((group) => ({
+  ...group,
+  guides: group.slugs
+    .map((slug) => GUIDES.find((guide) => guide.slug === slug))
+    .filter((g): g is (typeof GUIDES)[number] => Boolean(g))
+    .map((guide) => ({ ...guide, number: String(++n).padStart(2, '0') })),
+}));
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${siteBase}/#organization`,
+        name: SITE.name,
+        url: `${siteBase}/`,
+        logo: { '@type': 'ImageObject', url: `${siteBase}/icon-512.png`, width: 512, height: 512 },
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Paycheck Guides & Research Desk',
+        description:
+          'Plain-English 2027 guides to FICA, OASDI, FIT, YTD, pay schedules, hourly pay and state paycheck comparisons.',
+        isPartOf: { '@id': `${siteBase}/#website` },
+        inLanguage: 'en-US',
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        hasPart: GUIDES.map((guide) => ({
+          '@type': 'Article',
+          headline: guide.h1,
+          url: `${siteBase}${guide.path}`,
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+          { '@type': 'ListItem', position: 2, name: 'Guides', item: pageUrl },
+        ],
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Paycheck Guides & Research Desk | Texas Paycheck Calculator"
+  description="Plain-English 2027 guides to FICA, OASDI, FIT, YTD, hourly pay, paychecks per year and Texas vs Florida vs NYC take-home pay."
+  path={path}
+  ogImage="/og/guides.png"
+  schema={schema}
+>
+  <section class="guides-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Guides</span>
+      </nav>
+      <p class="eyebrow"><span aria-hidden="true"></span>Research desk <i>/</i> Tax year 2027</p>
+      <h1>Paycheck guides, <em>plainly written.</em></h1>
+      <p class="lead">
+        What is FICA? Why does your pay stub say OASDI? How many paychecks do you get in 2027? These
+        plain-English guides explain the numbers on your paycheck and link to the calculator that does the math.
+      </p>
+      <div class="hero-meta">
+        <span>8 guides</span>
+        <span>2027 rules</span>
+        <span>Sources reviewed Dec 31, 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="guides-section">
+    <div class="container">
+      {
+        groupsWithNumbers.map((group) => (
+          <div class="guide-group">
+            <div class="group-head">
+              <h2>{group.label}</h2>
+              <span>{String(group.guides.length).padStart(2, '0')} guides</span>
+            </div>
+            <div class="guide-grid">
+              {group.guides.map((guide) => (
+                <a href={guide.path} class="guide-card">
+                  <div class="card-top">
+                    <span class="card-no">No. {guide.number}</span>
+                    <span class="card-kicker">{guide.kicker}</span>
+                  </div>
+                  <h3>{guide.h1}</h3>
+                  <p>{excerpt(guide.quickAnswer)}</p>
+                  <span class="card-link">Read the guide <span aria-hidden="true">→</span></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+
+      <div class="guides-cta">
+        <div>
+          <span class="cta-kicker">Put the guide to work</span>
+          <h2>Run your own 2027 numbers.</h2>
+          <p>Free paycheck calculators for Texas, Florida, NYC and five more states — no signup, all math in your browser.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn--primary" href="/#calculator">Open the Texas calculator</a>
+          <a class="btn" href="/compare-paycheck-offers/">Compare two offers</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guides-hero {
+    position: relative;
+    padding: 24px 0 14px;
+    overflow-x: clip;
+  }
+
+  .guides-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(20, 24, 28, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 24, 28, 0.045) 1px, transparent 1px);
+    background-size: 100% 32px, 48px 100%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 65%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 65%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  .crumbs span[aria-hidden] {
+    color: var(--accent-dark);
+  }
+
+  .crumbs [aria-current='page'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow > span {
+    width: 9px;
+    height: 9px;
+    margin-right: 2px;
+    background: var(--accent);
+  }
+
+  .eyebrow i {
+    color: var(--muted-2);
+    font-style: normal;
+  }
+
+  .guides-hero h1 {
+    max-width: 920px;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5.3vw, 4.45rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .guides-hero h1 em {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .lead {
+    max-width: 740px;
+    margin: 16px 0 20px;
+    color: var(--ink-2);
+    font-size: clamp(1rem, 1.25vw, 1.08rem);
+    line-height: 1.66;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    padding: 11px 0 0;
+    border-top: 1.5px solid var(--ink);
+    max-width: 740px;
+  }
+
+  .hero-meta span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .hero-meta span::before {
+    content: '■';
+    margin-right: 7px;
+    color: var(--accent);
+    font-size: 0.5rem;
+    vertical-align: 1px;
+  }
+
+  .guides-section {
+    padding: 22px 0 20px;
+  }
+
+  .guide-group + .guide-group {
+    margin-top: 38px;
+  }
+
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 10px;
+    margin-bottom: 0;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .group-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .group-head span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 34px;
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 18px 2px 20px;
+    border-bottom: 1px solid var(--line-strong);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .guide-card:hover {
+    background: rgba(235, 228, 213, 0.5);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .card-no {
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .card-kicker {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.57rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  .guide-card h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .guide-card:hover h3 {
+    color: var(--accent-dark);
+  }
+
+  .guide-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .card-link {
+    margin-top: 4px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.065em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .card-link span {
+    display: inline-block;
+    margin-left: 3px;
+    transition: transform 0.15s ease;
+  }
+
+  .guide-card:hover .card-link span {
+    transform: translateX(3px);
+  }
+
+  .guides-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 36px;
+    flex-wrap: wrap;
+    margin-top: 44px;
+    padding: 24px 26px;
+    border: 1.5px solid var(--ink);
+    background: var(--card);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .cta-kicker {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .guides-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+  }
+
+  .guides-cta p {
+    max-width: 520px;
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 760px) {
+    .guide-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .guides-cta {
+      padding: 18px 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .guides-hero {
+      padding-top: 16px;
+    }
+
+    .crumbs {
+      margin-bottom: 13px;
+      font-size: 0.57rem;
+    }
+
+    .eyebrow {
+      margin-bottom: 11px;
+      font-size: 0.58rem;
+    }
+
+    .hero-meta {
+      gap: 7px 16px;
+    }
+
+    .hero-meta span {
+      font-size: 0.56rem;
+    }
+  }
+</style>
