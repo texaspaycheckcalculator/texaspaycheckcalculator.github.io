@@ -223,6 +223,14 @@ try {
     check((await page.locator('h1').innerText()) === 'Sobre y metodología', 'Spanish methodology h1 mismatch');
     await page.goto(`${base}/es/contacto/`, { waitUntil: 'domcontentloaded' });
     check((await page.locator('h1').innerText()).includes('Contacto'), 'Spanish contact h1 mismatch');
+    await page.goto(`${base}/es/terminos/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('h1').innerText()) === 'Términos de uso', 'Spanish terms h1 mismatch');
+    await page.goto(`${base}/es/aviso-legal/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('h1').innerText()) === 'Aviso legal', 'Spanish disclaimer h1 mismatch');
+    await page.goto(`${base}/es/`, { waitUntil: 'domcontentloaded' });
+    const esFooter = await page.locator('.site-footer').innerHTML();
+    check(esFooter.includes('href="/es/terminos/"') && esFooter.includes('href="/es/aviso-legal/"'), 'Spanish footer missing localized legal links');
+    check(!esFooter.includes('(inglés)'), 'Spanish footer should not show English-only labels');
 
     // Language switch from English home back to Spanish
     await page.goto(`${base}/`, { waitUntil: 'domcontentloaded' });

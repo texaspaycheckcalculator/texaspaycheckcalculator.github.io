@@ -60,10 +60,10 @@ Free, independent **2027 paycheck calculators** for 18 state and city tax system
 - 17 more Spanish state/city calculators at `/es/calculadora-de-cheque-{estado}/` (e.g. `/es/calculadora-de-cheque-california/`, `/es/calculadora-de-cheque-nueva-jersey/`, `/es/calculadora-de-cheque-maryland/`), built from `src/data/es/` with all dollar figures computed by the same 2027 tax engine.
 - Spanish tools hub `/es/herramientas/` and all 8 tools fully localized in UI + page content: bonos, comparar ofertas, pago neto deseado, salario por hora, aumento de sueldo, impuestos 1099, costo de empleador y 401(k) (`src/components/tools/ToolIslandEs.tsx`, `src/data/es/tools.ts`).
 - Spanish guides hub `/es/guias/` and all 8 guides translated/adapted: tabla de salario por hora, qué es FICA, qué es OASDI, qué es FIT, qué significa YTD, cuánto impuesto se quita, cuántos cheques de pago hay en un año y Texas vs. Florida vs. NYC.
-- Spanish trust pages: `/es/metodologia/`, `/es/privacidad/` and `/es/contacto/`.
+- Spanish trust pages: `/es/metodologia/`, `/es/privacidad/`, `/es/contacto/`, `/es/terminos/` and `/es/aviso-legal/`.
 - Spanish embeddable widget at `/es/embed/` (`EmbedWidgetEs.tsx`, noindex, no analytics, iframe-friendly).
 - Language switcher (`ES` / `EN`) in the header and mobile menu, `lang="es-US"`, `es_US` Open Graph locale and `hreflang` pairs (`en-US`, `es-US`, `x-default`) generated in `BaseLayout.astro` from the route map in `src/lib/i18n.ts` — including all 8 tools and all 8 guides.
-- Spanish nav, footer, consent banner, privacy policy and cookie-settings button are localized. Spanish pages are listed in `sitemap.xml` (80 indexable URLs total) and in a dedicated section of `llms.txt`.
+- Spanish nav, footer, consent banner, privacy policy and cookie-settings button are localized. Spanish pages are listed in `sitemap.xml` (82 indexable URLs total) and in a dedicated section of `llms.txt`.
 
 ### Calculator features
 

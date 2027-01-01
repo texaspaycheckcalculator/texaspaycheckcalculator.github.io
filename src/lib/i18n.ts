@@ -45,6 +45,8 @@ export const ES_ROUTES: Record<string, string> = {
   '/about/': '/es/metodologia/',
   '/privacy-policy/': '/es/privacidad/',
   '/contact/': '/es/contacto/',
+  '/terms/': '/es/terminos/',
+  '/disclaimer/': '/es/aviso-legal/',
 };
 
 export const EN_ROUTES: Record<string, string> = Object.fromEntries(
@@ -62,7 +64,13 @@ export function getAlternatePath(pathname: string): string | null {
   return ES_ROUTES[normalized] ?? EN_ROUTES[normalized] ?? null;
 }
 
-export const ES_TRUST_PATHS = ['/es/metodologia/', '/es/privacidad/', '/es/contacto/'];
+export const ES_TRUST_PATHS = [
+  '/es/metodologia/',
+  '/es/privacidad/',
+  '/es/contacto/',
+  '/es/terminos/',
+  '/es/aviso-legal/',
+];
 
 /* ------------------------------------------------------------------ */
 /* Spanish calculator registry                                         */

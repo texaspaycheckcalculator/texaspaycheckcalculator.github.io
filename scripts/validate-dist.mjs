@@ -185,6 +185,8 @@ const EXPECTED_ROUTES = [
   'es/privacidad/index.html',
   'es/metodologia/index.html',
   'es/contacto/index.html',
+  'es/terminos/index.html',
+  'es/aviso-legal/index.html',
   'adp-salary-paycheck-calculator/index.html',
   'bonus-tax-calculator/index.html',
   'compare-paycheck-offers/index.html',
@@ -203,7 +205,7 @@ for (const route of EXPECTED_ROUTES) {
 }
 
 // Sitemap count sanity
-if (sitemapPaths.size < 78) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
+if (sitemapPaths.size < 80) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
 
 // hreflang pairs: English home and Spanish home must point at each other, and Spanish pages must declare es-US
 const hreflangChecks = [
@@ -221,6 +223,10 @@ const hreflangChecks = [
   ['es/calculadora-de-bonos/index.html', 'en-US', '/bonus-tax-calculator/'],
   ['guides/how-much-tax-is-taken-out-of-my-paycheck/index.html', 'es-US', '/es/guias/cuanto-impuesto-se-quita-de-mi-cheque-de-pago/'],
   ['es/guias/texas-vs-florida-vs-nyc-comparacion/index.html', 'en-US', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/'],
+  ['terms/index.html', 'es-US', '/es/terminos/'],
+  ['es/terminos/index.html', 'en-US', '/terms/'],
+  ['disclaimer/index.html', 'es-US', '/es/aviso-legal/'],
+  ['es/aviso-legal/index.html', 'en-US', '/disclaimer/'],
 ];
 for (const [file, hreflang, expectedPath] of hreflangChecks) {
   const full = path.join(DIST, file);
