@@ -166,7 +166,7 @@ try {
     }
 
     await page.goto(`${base}/es/guias/`, { waitUntil: 'domcontentloaded' });
-    check((await page.locator('.hub-card').count()) === 8, 'Spanish guides hub should list 8 guides');
+    check((await page.locator('.hub-card').count()) === 15, 'Spanish guides hub should list 15 guides');
     await page.goto(`${base}/es/guias/que-es-fica-en-mi-cheque-de-pago/`, { waitUntil: 'domcontentloaded' });
     check((await page.locator('h1').innerText()).includes('FICA'), 'Spanish FICA guide h1 mismatch');
     check((await page.locator('.faq-item').count()) >= 4, 'Spanish FICA guide missing FAQs');
@@ -291,12 +291,19 @@ try {
     const { context, page } = await newPage();
     await page.goto(`${base}/guides/`, { waitUntil: 'domcontentloaded' });
     const cards = await page.locator('.guide-card').count();
-    check(cards === 8, `Guides hub expected 8 cards, got ${cards}`);
+    check(cards === 15, `Guides hub expected 15 cards, got ${cards}`);
     const hrefs = await page.locator('.guide-card').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
     for (const href of hrefs) {
       const response = await page.request.get(`${base}${href}`);
       check(response.ok(), `Guide link failed: ${href} (${response.status()})`);
     }
+
+    await page.goto(`${base}/guides/w2-vs-1099-taxes/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('h1').innerText()).includes('W-2 vs 1099'), 'W-2 vs 1099 guide h1 mismatch');
+    check((await page.locator('.faq-item').count()) === 4, 'W-2 vs 1099 guide missing FAQs');
+
+    await page.goto(`${base}/es/guias/w2-vs-1099-impuestos/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('h1').innerText()).includes('W-2 vs 1099'), 'Spanish W-2 vs 1099 guide h1 mismatch');
 
     await page.goto(`${base}/guides/what-is-fica-on-my-paycheck/`, { waitUntil: 'domcontentloaded' });
     check((await page.locator('h1').innerText()).includes('FICA'), 'FICA guide h1 mismatch');
@@ -428,7 +435,7 @@ try {
   /* 6. Mobile layout: no horizontal overflow, mobile nav works */
   {
     const { context, page } = await newPage({ width: 390, height: 844 });
-    for (const path of ['/', '/bonus-tax-calculator/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/privacy-policy/', '/calculators/', '/search/', '/updates/', '/editorial-policy/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/guias/texas-vs-florida-vs-nyc-comparacion/', '/es/herramientas/', '/es/calculadora-de-bonos/', '/es/calculadora-de-pago-neto-deseado/', '/es/calculadora-de-cheque-maryland/', '/es/privacidad/', '/es/embed/', '/es/calculadoras/', '/es/buscar/', '/es/actualizaciones/', '/es/politica-editorial/']) {
+    for (const path of ['/', '/bonus-tax-calculator/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/guides/w2-vs-1099-taxes/', '/privacy-policy/', '/calculators/', '/search/', '/updates/', '/editorial-policy/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/guias/texas-vs-florida-vs-nyc-comparacion/', '/es/guias/hsa-vs-fsa-2027/', '/es/herramientas/', '/es/calculadora-de-bonos/', '/es/calculadora-de-pago-neto-deseado/', '/es/calculadora-de-cheque-maryland/', '/es/privacidad/', '/es/embed/', '/es/calculadoras/', '/es/buscar/', '/es/actualizaciones/', '/es/politica-editorial/']) {
       await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(150);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);

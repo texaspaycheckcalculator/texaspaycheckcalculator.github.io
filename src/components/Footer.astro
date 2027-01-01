@@ -15,14 +15,14 @@ const reviewedLabel = locale === 'es' ? '1 de enero de 2027' : SITE.updatedLabel
 
 const ES_GUIDE_LINKS = [
   { path: '/es/guias/', label: T.allGuides },
-  { path: '/es/guias/tabla-de-salario-por-hora/', label: 'Tabla de salario por hora' },
   { path: '/es/guias/que-es-fica-en-mi-cheque-de-pago/', label: '¿Qué es FICA?' },
-  { path: '/es/guias/que-es-oasdi-en-mi-cheque-de-pago/', label: '¿Qué es OASDI?' },
   { path: '/es/guias/que-es-fit-en-mi-cheque-de-pago/', label: '¿Qué es FIT?' },
+  { path: '/es/guias/tabla-de-salario-por-hora/', label: 'Tabla de salario por hora' },
   { path: '/es/guias/cuantos-cheques-de-pago-en-un-ano/', label: 'Cheques por año' },
+  { path: '/es/guias/w2-vs-1099-impuestos/', label: 'W-2 vs 1099' },
   { path: '/es/guias/cuanto-impuesto-se-quita-de-mi-cheque-de-pago/', label: '¿Cuánto impuesto se quita?' },
-  { path: '/es/guias/que-significa-ytd-en-mi-cheque-de-pago/', label: '¿Qué significa YTD?' },
-  { path: '/es/guias/texas-vs-florida-vs-nyc-comparacion/', label: 'Texas vs. Florida vs. NYC' },
+  { path: '/es/guias/hsa-vs-fsa-2027/', label: 'HSA vs FSA 2027' },
+  { path: '/es/guias/reembolso-o-deuda-de-impuestos/', label: 'Reembolso o deuda de impuestos' },
 ];
 
 const ES_RESOURCE_LINKS = [
@@ -108,7 +108,7 @@ const resourceLinks: { href: string; label: string }[] =
           ) : (
             <>
               <li><a href="/guides/">{T.allGuides}</a></li>
-              {GUIDE_NAV.map((item) => <li><a href={item.path}>{item.label}</a></li>)}
+              {GUIDE_NAV.slice(0, 8).map((item) => <li><a href={item.path}>{item.label}</a></li>)}
             </>
           )}
         </ul>

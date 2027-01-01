@@ -786,6 +786,606 @@ export const ES_GUIDES: EsGuideData[] = [
       { href: '/es/calculadora-de-cheque-nyc/', label: 'Calculadora de NYC', badge: 'NYC', blurb: 'Estado, ciudad, licencia y discapacidad juntos.' },
     ],
   },
+  {
+    slug: 'w2-vs-1099-impuestos',
+    path: '/es/guias/w2-vs-1099-impuestos/',
+    title: 'W-2 vs 1099: diferencias de impuestos y pago neto (2027)',
+    description:
+      '¿Empleado W-2 o contratista independiente 1099? Compara retención, impuesto de trabajo independiente, beneficios, deducciones y cuánto bruto necesitas en 2027.',
+    h1: 'W-2 vs 1099: ¿cuál es la diferencia?',
+    kicker: 'Guía / Tipo de trabajador',
+    heroLead:
+      'Un empleo W-2 y un contrato 1099 pueden parecer similares, pero la retención, los impuestos y los beneficios son muy distintos. Así funciona cada uno en 2027.',
+    quickAnswer:
+      '<p><strong>Con un W-2, tu empleador retiene el impuesto sobre la renta y la mitad de FICA, y puede ofrecer beneficios, horas extra y seguro de desempleo.</strong> Con un 1099 eres trabajador independiente: nadie retiene, pagas el impuesto de trabajo independiente del 15.3% sobre el 92.35% de la ganancia neta y sueles hacer pagos trimestrales. Como regla general, una tarifa 1099 necesita ser entre 15% y 25% más alta que un salario W-2 equivalente para cubrir el impuesto adicional, beneficios y días sin pago.</p>',
+    sections: [
+      {
+        id: 'tabla-w2-vs-1099',
+        title: 'W-2 vs 1099 de un vistazo',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Característica</th><th>Empleado W-2</th><th>Contratista 1099</th></tr></thead>
+            <tbody>
+              <tr><td>Quién retiene impuestos</td><td>El empleador retiene impuesto federal y estatal</td><td>Nadie retiene; tú haces pagos trimestrales estimados</td></tr>
+              <tr><td>Seguro Social y Medicare</td><td>El empleado paga 7.65%; el empleador paga otro 7.65%</td><td>Pagas ambas mitades: 15.3% sobre el 92.35% de la ganancia neta</td></tr>
+              <tr><td>Gastos del negocio</td><td>Generalmente no deducibles en tu declaración personal</td><td>Los gastos ordinarios y necesarios reducen la ganancia neta</td></tr>
+              <tr><td>Beneficios</td><td>El empleador puede ofrecer seguro médico, aportación al 401(k), licencia pagada</td><td>Tú organizas y pagas tus propios beneficios</td></tr>
+              <tr><td>Horas extra y desempleo</td><td>Generalmente aplican FLSA y el seguro de desempleo</td><td>Generalmente no; eres un negocio independiente</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">La clasificación depende de la relación de trabajo real, no solo del formulario que elija el empleador. Una clasificación incorrecta puede generar responsabilidades fiscales y salariales para el empleador.</p>
+        `,
+      },
+      {
+        id: 'ejemplo-costo-w2-1099',
+        title: 'Qué paga un salario de $60,000 vs. $60,000 en 1099',
+        html: `
+          <p>Toma el mismo bruto de $60,000 para un trabajador soltero en Texas. Un empleado W-2 paga $4,590 de FICA (7.65%) y el empleador paga otros $4,590. Un trabajador 1099 con $60,000 de ganancia neta paga $8,477.73 de impuesto de trabajo independiente (15.3% × 92.35% × $60,000), aunque la mitad ($4,238.87) es deducible para el impuesto federal sobre la renta.</p>
+          <p>El trabajador 1099 tampoco recibe aportación del empleador al 401(k), prima médica pagada ni vacaciones pagadas. En cambio, puede deducir oficina en casa, equipo, kilometraje y otros gastos ordinarios del negocio, y puede calificar para la deducción del 20% por ingreso calificado de negocio (QBI) si cumple otras reglas.</p>
+          <div class="callout"><div><p><strong>Convertir un salario a tarifa de contratista:</strong> empieza con el pago neto anual que necesitas, suma impuestos (incluida la mitad adicional del empleador), seguro médico y retiro, agrega tiempo libre sin pago y divide entre horas facturables realistas —a menudo 1,400–1,600 en lugar de 2,080— para obtener la tarifa por hora.</p></div></div>
+          <p>Estima tus impuestos 1099 con nuestra <a href="/es/calculadora-de-impuestos-1099/">calculadora de impuestos 1099</a> o compara un cheque W-2 en la <a href="/es/">calculadora de Texas</a>.</p>
+        `,
+      },
+      {
+        id: 'consejos-w2-1099',
+        title: 'Reglas prácticas para trabajadores W-2 y 1099',
+        html: `
+          <ul class="check-list">
+            <li><strong>Los 1099 deben apartar impuestos:</strong> una meta común es guardar 25%–35% de cada pago, según estado e ingreso. Si esperas deber $1,000 o más, el IRS generalmente exige pagos estimados trimestrales (15 de abril, 15 de junio, 15 de septiembre y 15 de enero).</li>
+            <li><strong>Revisa tu clasificación:</strong> si un empleador controla tus horas, horario, herramientas y forma de trabajar, podrías ser empleado legalmente. El IRS y las agencias laborales estatales tienen pruebas; puedes presentar el Formulario SS-8 para una determinación.</li>
+            <li><strong>Mantén registros del negocio:</strong> una cuenta bancaria separada y un libro simple facilitan gastos, pagos trimestrales y la declaración.</li>
+            <li><strong>Trabajadores W-2 deben revisar la retención:</strong> un segundo empleo o el ingreso de tu pareja puede causar retención insuficiente. Ajusta con el Paso 2 o 4(c) del W-4.</li>
+          </ul>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Es mejor 1099 que W-2 para impuestos?',
+        answer:
+          'No automáticamente. Un 1099 permite deducir gastos del negocio y aportar a un SEP o Solo 401(k), pero pagas el 15.3% completo del impuesto de trabajo independiente, pierdes beneficios del empleador y debes manejar impuestos trimestrales. Compara la compensación total, no solo el bruto.',
+      },
+      {
+        question: '¿Cuánto más debe ser una tarifa 1099 que un salario W-2?',
+        answer:
+          'Un punto de partida común es 15%–25% más para cubrir la mitad adicional de FICA, beneficios, días sin pago y administración. El número exacto depende del seguro médico, la aportación al retiro, la licencia pagada y las deducciones que puedas reclamar.',
+      },
+      {
+        question: '¿Un trabajador 1099 paga Seguro Social y Medicare?',
+        answer:
+          'Sí. Los trabajadores independientes pagan un impuesto de trabajo independiente del 15.3% sobre el 92.35% de la ganancia neta: 12.4% de Seguro Social hasta la base de $192,300 en 2027 y 2.9% de Medicare sin límite. La mitad del impuesto es deducible para el impuesto federal sobre la renta.',
+      },
+      {
+        question: '¿Puedo tener un empleo W-2 e ingresos 1099 al mismo tiempo?',
+        answer:
+          'Sí. Muchas personas tienen un empleo W-2 e ingresos independientes o adicionales reportados en 1099-NEC o 1099-K. Escribe tus salarios W-2 en la calculadora 1099 para que la base del Seguro Social, Medicare y los tramos federales se apliquen al ingreso combinado.',
+      },
+    ],
+    sources: FEDERAL_ES,
+    related: [
+      { href: '/es/calculadora-de-impuestos-1099/', label: 'Calculadora de impuestos 1099', badge: '1099', blurb: 'Impuesto de trabajo independiente y pagos trimestrales.' },
+      { href: '/es/comparar-ofertas-de-trabajo/', label: 'Comparar ofertas', badge: 'OFERTAS', blurb: 'Compara dos salarios y estados.' },
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Estima un cheque W-2 después de impuestos.' },
+    ],
+  },
+  {
+    slug: 'impuestos-sobre-finiquito',
+    path: '/es/guias/impuestos-sobre-finiquito/',
+    title: 'Impuestos sobre finiquito: cómo se grava en 2027',
+    description:
+      'Cómo se grava el finiquito en 2027: retención federal suplementaria del 22%, FICA, impuesto estatal, gross-up y cómo estimar cuánto conservas.',
+    h1: '¿Cómo se grava un finiquito?',
+    kicker: 'Guía / Finiquitos e impuestos',
+    heroLead:
+      'El finiquito suele gravarse como un bono, no como salario regular. Así aplican la regla federal del 22%, FICA e impuesto estatal en 2027 y cómo estimar tu pago neto.',
+    quickAnswer:
+      '<p><strong>El pago de finiquito generalmente se trata como salario suplementario.</strong> Si tu empleador lo paga por separado del salario regular, suele retener una tasa federal fija del <strong>22%</strong> hasta $1 millón (37% por encima de $1 millón), más 6.2% de Seguro Social hasta la base salarial, 1.45% de Medicare e impuesto estatal o local. El 22% es solo retención: tu impuesto real se liquida en la declaración anual.</p>',
+    sections: [
+      {
+        id: 'retencion-finiquito-2027',
+        title: 'Cómo funciona la retención del finiquito en 2027',
+        html: `
+          <div class="check-grid">
+            <div class="check-card"><strong>Impuesto federal sobre la renta</strong>22% fijo sobre un finiquito pagado por separado hasta $1 millón; 37% sobre la parte que exceda $1 millón. Si el empleador lo combina con el salario regular, pueden aplicar las tablas normales.</div>
+            <div class="check-card"><strong>Seguro Social</strong>6.2% hasta que los salarios acumulados lleguen a $192,300. Si ya superaste la base salarial, no se retiene más Seguro Social del finiquito.</div>
+            <div class="check-card"><strong>Medicare</strong>1.45% sobre todo el finiquito, más 0.9% de Medicare adicional sobre salarios de más de $200,000 de un empleador.</div>
+            <div class="check-card"><strong>Estatal y local</strong>La mayoría de los estados grava el finiquito como ingreso ordinario, con tasas suplementarias o tablas normales. Las páginas estatales describen las reglas modeladas.</div>
+          </div>
+        `,
+      },
+      {
+        id: 'ejemplo-finiquito-10000',
+        title: 'Ejemplo: finiquito de $10,000 en Texas',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Concepto</th><th>Monto</th></tr></thead>
+            <tbody>
+              <tr><td>Pago de finiquito</td><td class="num">$10,000.00</td></tr>
+              <tr><td>Impuesto federal retenido (22%)</td><td class="num">−$2,200.00</td></tr>
+              <tr><td>Seguro Social (6.2%)</td><td class="num">−$620.00</td></tr>
+              <tr><td>Medicare (1.45%)</td><td class="num">−$145.00</td></tr>
+              <tr><td>Impuesto estatal de Texas</td><td class="num">$0.00</td></tr>
+              <tr class="total"><td>Finiquito neto estimado</td><td class="num">$7,035.00</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Asume un trabajador soltero con $60,000 de salarios acumulados (por debajo de la base del Seguro Social) y sin deducciones antes de impuestos. En un estado con impuesto sobre la renta, también se retienen montos estatales y locales.</p>
+          <p>Usa la <a href="/es/calculadora-de-finiquito/">calculadora de finiquito</a> para cambiar el monto, los salarios acumulados y el estado.</p>
+        `,
+      },
+      {
+        id: 'impuesto-final-finiquito',
+        title: 'Por qué tu impuesto final puede diferir del 22%',
+        html: `
+          <p>La tasa fija del 22% busca aproximar a un contribuyente de tramo medio, pero tu tasa marginal federal real puede ser 12%, 22%, 24%, 32% o más según tu ingreso total del año.</p>
+          <ul class="check-list">
+            <li><strong>Si estás en el tramo del 12%:</strong> pueden retener demasiado y recibirás parte como reembolso al declarar.</li>
+            <li><strong>Si estás en el 24% o más:</strong> el 22% puede ser poco y podrías deber impuestos en abril.</li>
+            <li><strong>Si no tienes nuevo empleo este año:</strong> un ingreso total menor puede llevarte a un tramo más bajo y aumentar el reembolso.</li>
+            <li><strong>Impuesto pagado por el empleador (gross-up):</strong> si cubre tu retención, el pago adicional también es salario gravable y aumenta la retención.</li>
+          </ul>
+          <p>El finiquito también puede afectar umbrales como elegibilidad de Roth IRA, créditos de prima de ACA o pago de préstamos estudiantiles. Para paquetes grandes, consulta a un profesional fiscal.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿El finiquito se grava al 22%?',
+        answer:
+          'Normalmente sí para retención federal si el finiquito se paga por separado del salario regular: 22% fijo hasta $1 millón y 37% por encima de $1 millón. Es retención de salario suplementario, no un tramo final de impuesto; tu declaración anual determina el impuesto real.',
+      },
+      {
+        question: '¿Al finiquito le quitan Seguro Social y Medicare?',
+        answer:
+          'Sí, el finiquito son salarios para FICA. El Seguro Social del 6.2% aplica hasta que los salarios acumulados lleguen a $192,300 en 2027, y Medicare del 1.45% aplica a todo, más 0.9% de Medicare adicional sobre salarios de más de $200,000 de un empleador.',
+      },
+      {
+        question: '¿El finiquito paga impuestos en Texas?',
+        answer:
+          'Texas no tiene impuesto estatal sobre la renta, así que no se retiene impuesto estatal de Texas sobre el finiquito. El impuesto federal sobre la renta y FICA siguen aplicando. En estados con impuesto sobre la renta, el finiquito suele ser gravable como ingreso ordinario.',
+      },
+      {
+        question: '¿Puedo evitar impuestos sobre el finiquito?',
+        answer:
+          'Generalmente no hay forma de hacer el finiquito libre de impuestos en el año en que se recibe, aunque aportar a cuentas de retiro o usar deducciones antes de impuestos de otros salarios puede reducir el ingreso gravable. Algunos acuerdos diferidos tienen reglas especiales; consulta a un profesional.',
+      },
+    ],
+    sources: FEDERAL_ES,
+    related: [
+      { href: '/es/calculadora-de-finiquito/', label: 'Calculadora de finiquito', badge: 'FINIQUITO', blurb: 'Estima retención federal, FICA y pago neto.' },
+      { href: '/es/calculadora-de-bonos/', label: 'Calculadora de bonos', badge: 'BONO', blurb: 'Las mismas reglas suplementarias del 22%.' },
+      { href: '/es/guias/que-es-fit-en-mi-cheque-de-pago/', label: '¿Qué es FIT?', badge: 'GUÍA', blurb: 'Cómo se fija la retención federal.' },
+    ],
+  },
+  {
+    slug: 'como-leer-un-recibo-de-pago',
+    path: '/es/guias/como-leer-un-recibo-de-pago/',
+    title: 'Cómo leer un recibo de pago: glosario 2027 de cada línea',
+    description:
+      'Aprende a leer un recibo de pago en 2027: sueldo bruto, neto, FIT, FICA, OASDI, SIT, YTD, deducciones antes y después de impuestos, período vs fecha de pago.',
+    h1: 'Cómo leer un recibo de pago (glosario 2027)',
+    kicker: 'Guía / Recibos de pago',
+    heroLead:
+      'Los recibos están llenos de siglas y totales año hasta la fecha. Este glosario explica cada línea común —de sueldo bruto y FIT a OASDI, SIT y YTD— para que revises tu cheque con confianza.',
+    quickAnswer:
+      '<p><strong>Tu recibo muestra el sueldo bruto, las retenciones, las deducciones y el pago neto del período actual y del año hasta la fecha (YTD).</strong> Siglas comunes: <strong>FIT</strong> = impuesto federal sobre la renta retenido, <strong>FICA</strong> = Seguro Social y Medicare, <strong>OASDI</strong> = Seguro Social, <strong>SIT</strong> = impuesto estatal sobre la renta y <strong>YTD</strong> = año hasta la fecha. Sueldo bruto menos impuestos y deducciones es igual al pago neto.</p>',
+    sections: [
+      {
+        id: 'glosario-recibo-pago',
+        title: 'Términos del recibo explicados',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Etiqueta en tu recibo</th><th>Qué significa</th></tr></thead>
+            <tbody>
+              <tr><td>Sueldo bruto</td><td>Pago antes de impuestos o deducciones. Por hora: horas regulares × tarifa más horas extra/tiempo doble.</td></tr>
+              <tr><td>Pago neto</td><td>Pago que recibes después de todos los impuestos y deducciones; lo que se deposita.</td></tr>
+              <tr><td>FIT / FITW</td><td>Impuesto federal sobre la renta retenido, según tu Formulario W-4.</td></tr>
+              <tr><td>FICA</td><td>Impuesto combinado de Seguro Social y Medicare; los empleados pagan 7.65% sobre la mayoría de salarios.</td></tr>
+              <tr><td>OASDI / SOC SEC</td><td>Parte del Seguro Social de FICA: 6.2% hasta la base anual ($192,300 en 2027).</td></tr>
+              <tr><td>MED / Medicare</td><td>Parte de Medicare de FICA: 1.45% de todos los salarios, más 0.9% sobre $200,000.</td></tr>
+              <tr><td>SIT / SITW</td><td>Impuesto estatal sobre la renta retenido; no existe en estados sin impuesto sobre la renta como Texas y Florida (Washington tiene PFML/WA Cares).</td></tr>
+              <tr><td>Local / ciudad</td><td>Impuesto de ciudad, condado o distrito escolar, como el de residente de NYC o el municipal de Ohio.</td></tr>
+              <tr><td>YTD</td><td>Año hasta la fecha: totales acumulados desde el 1 de enero.</td></tr>
+              <tr><td>Período vs. fecha de pago</td><td>Fechas trabajadas frente a la fecha en que te pagaron. Un pago en el año nuevo reinicia YTD aunque el período haya empezado en diciembre.</td></tr>
+              <tr><td>Deducciones antes de impuestos</td><td>Se restan antes del impuesto sobre la renta: 401(k) tradicional, primas de salud y HSA/FSA (salud y HSA/FSA también reducen FICA).</td></tr>
+              <tr><td>Deducciones después de impuestos</td><td>Se restan después de impuestos: Roth 401(k), embargos o cuotas sindicales.</td></tr>
+            </tbody>
+          </table></div>
+        `,
+      },
+      {
+        id: 'revisar-errores-recibo',
+        title: 'Cómo revisar tu recibo en busca de errores',
+        html: `
+          <ol class="steps">
+            <li><strong>Revisa horas y tarifa:</strong> compara horas regulares y extra con tus registros. Las horas extra deben pagarse a 1.5× después de 40 horas semanales para trabajadores cubiertos.</li>
+            <li><strong>Revisa el sueldo bruto:</strong> por hora = horas regulares × tarifa + horas extra × 1.5 × tarifa. Asalariado = salario anual ÷ períodos de pago; quincenal 26 cheques, semi-mensual 24, mensual 12.</li>
+            <li><strong>Revisa retención federal y estatal:</strong> compara FIT con nuestra <a href="/es/calculadora-de-retencion-w4/">calculadora de retención W-4</a> y el impuesto estatal con la calculadora de tu estado.</li>
+            <li><strong>Revisa FICA:</strong> normalmente 6.2% de Seguro Social hasta $192,300 acumulados y 1.45% de Medicare sobre todos los salarios. Salud y HSA/FSA antes de impuestos reducen la base de FICA.</li>
+            <li><strong>Revisa YTD:</strong> el pago actual debe sumarse al YTD anterior. Compara el 401(k) YTD con el límite de $25,500 para 2027.</li>
+            <li><strong>Revisa el pago neto:</strong> bruto menos impuestos, deducciones y reembolsos debe ser igual al neto.</li>
+          </ol>
+          <p>Si algo no coincide, pregunta a nómina por escrito e incluye la fecha de pago y el concepto. Guarda los recibos hasta verificar tu W-2.</p>
+        `,
+      },
+      {
+        id: 'recibo-y-w2',
+        title: 'Cómo se conectan el recibo y tu W-2',
+        html: `
+          <p>Tu último recibo del año y tu Formulario W-2 deben coincidir en general: Casilla 1 salarios gravables federales (bruto menos 401(k) tradicional, salud y HSA/FSA), Casilla 3 salarios del Seguro Social, Casilla 5 salarios de Medicare y Casilla 2 impuesto federal retenido. Las casillas estatales reflejan salarios e impuestos estatales.</p>
+          <p>Las diferencias pueden venir de ingreso imputado, pago por enfermedad de terceros, gastos de mudanza o beneficios adicionales. Si la Casilla 1 no coincide con tu YTD gravable final, pregunta a nómina antes de declarar.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuáles son las líneas principales de un recibo de pago?',
+        answer:
+          'Sueldo bruto, impuestos retenidos (FIT federal, FICA/OASDI/Medicare, SIT estatal e impuesto local), deducciones antes y después de impuestos, pago neto y totales año hasta la fecha. Los empleadores deben mostrar suficiente detalle para verificar pago y horas según las leyes estatales.',
+      },
+      {
+        question: '¿Qué significa FICA en mi recibo de pago?',
+        answer:
+          'FICA es la Ley Federal de Contribuciones al Seguro: Seguro Social (6.2% hasta la base salarial) y Medicare (1.45%) retenidos de tus salarios. Tu empleador paga una cantidad igual que no aparece como deducción de tu pago.',
+      },
+      {
+        question: '¿Por qué mi retención federal no coincide con mi tramo de impuestos?',
+        answer:
+          'La retención se calcula por cheque con tablas anualizadas y tus datos del W-4, mientras que tu tramo de impuestos aplica solo a la parte superior del ingreso gravable. Bonos, horas extra y horas irregulares pueden hacer que la retención de un cheque parezca más alta o más baja de lo normal.',
+      },
+      {
+        question: '¿Qué significa YTD en un recibo de pago?',
+        answer:
+          'YTD significa año hasta la fecha: montos acumulados desde el 1 de enero hasta la fecha de pago actual. Se reinicia cada enero y sirve para revisar la base del Seguro Social, los límites del 401(k) y el impuesto anual esperado.',
+      },
+    ],
+    sources: FEDERAL_ES,
+    related: [
+      { href: '/es/guias/que-significa-ytd-en-mi-cheque-de-pago/', label: '¿Qué significa YTD?', badge: 'GUÍA', blurb: 'Totales año hasta la fecha y límites anuales.' },
+      { href: '/es/guias/que-es-fica-en-mi-cheque-de-pago/', label: '¿Qué es FICA?', badge: 'GUÍA', blurb: 'Seguro Social y Medicare explicados.' },
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Compara la retención esperada con tu recibo.' },
+    ],
+  },
+  {
+    slug: 'limites-401k-2027',
+    path: '/es/guias/limites-401k-2027/',
+    title: 'Límites de aportación al 401(k) 2027 y aportación del empleador',
+    description:
+      'Límite de aportación del empleado al 401(k) de $25,500 en 2027, reglas de la aportación del empleador, 401(k) tradicional vs Roth, vesting y efecto en el pago neto.',
+    h1: 'Límites de aportación al 401(k) 2027',
+    kicker: 'Guía / Retiro',
+    heroLead:
+      'El límite del empleado para 401(k) en 2027 es de $25,500. Así funciona el límite, cómo encaja la aportación del empleador y cómo elegir un porcentaje sin dañar tu pago neto.',
+    quickAnswer:
+      '<p><strong>Para 2027, el límite de aportaciones electivas del empleado al 401(k) es de $25,500.</strong> Las aportaciones adicionales para mayores de 50 años son aparte y aparecen en el Aviso 2026-66 del IRS. La aportación del empleador no cuenta para el límite de $25,500. Una aportación tradicional del 5% sobre un salario de $60,000 es de $3,000 y ahorra unos $360 de impuesto federal en Texas, pero baja el pago neto a unos $47,818.</p>',
+    sections: [
+      {
+        id: 'tabla-limites-401k-2027',
+        title: 'Límites del 401(k) en 2027',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Límite</th><th>Monto 2027</th></tr></thead>
+            <tbody>
+              <tr><td>Aportaciones electivas del empleado (tradicional + Roth combinadas)</td><td class="num">$25,500</td></tr>
+              <tr><td>Aportaciones adicionales para 50+</td><td>Límite aparte — consulta el Aviso 2026-66 del IRS</td></tr>
+              <tr><td>Aportación del empleador</td><td>No cuenta para el límite de $25,500; el límite total del plan es mayor</td></tr>
+              <tr><td>HSA solo titular / familiar (cuenta aparte)</td><td class="num">$4,500 / $9,000</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">El límite del empleado es por persona, sumando todos los planes 401(k), 403(b) y la mayoría de 457(b). La aportación del empleador suele tener su propio calendario de vesting. Consulta el Aviso 2026-66 del IRS y la Publicación 15.</p>
+        `,
+      },
+      {
+        id: 'aportacion-empleador',
+        title: 'Cómo funciona la aportación del empleador',
+        html: `
+          <p>La aportación del empleador es compensación adicional que entra a tu cuenta cuando aportas. Fórmulas comunes incluyen 100% de los primeros 3% y 50% del siguiente 2%, o una aportación del 50% hasta el 6% del salario. La aportación suele tener un calendario de vesting, por ejemplo 20% por año durante cinco años.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Salario</th><th>Tu aportación del 5%</th><th>Ejemplo de aportación: 100% primeros 3% + 50% siguiente 2%</th></tr></thead>
+            <tbody>
+              <tr><td>$60,000</td><td class="num">$3,000</td><td class="num">$2,400</td></tr>
+              <tr><td>$100,000</td><td class="num">$5,000</td><td class="num">$4,000</td></tr>
+            </tbody>
+          </table></div>
+          <p>Si tu presupuesto lo permite, aporta al menos lo necesario para capturar toda la aportación del empleador: rechazarla es dejar parte de tu compensación sobre la mesa.</p>
+        `,
+      },
+      {
+        id: 'tradicional-vs-roth-401k',
+        title: '401(k) tradicional vs Roth y pago neto',
+        html: `
+          <p><strong>401(k) tradicional:</strong> las aportaciones reducen el impuesto federal y de la mayoría de los estados ahora; los retiros en la jubilación se gravan como ingreso ordinario. La aportación no reduce el Seguro Social ni Medicare. <strong>Roth 401(k):</strong> las aportaciones son después de impuestos, crecen libres de impuestos y los retiros calificados son libres de impuestos; no hay beneficio fiscal actual.</p>
+          <p>Con un salario de $60,000 en Texas, una aportación tradicional del 5% ($3,000) ahorra unos $360 de impuesto federal en un tramo marginal del 12% y reduce el pago neto de $50,458 a $47,818. Una aportación del 10% ($6,000) ahorra unos $720 y deja $45,178. Usa nuestra <a href="/es/calculadora-de-401k/">calculadora de 401(k)</a> para probar tu porcentaje y estado.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuál es el límite de aportación al 401(k) para 2027?',
+        answer:
+          'El límite de aportaciones electivas del empleado para 2027 es de $25,500 para aportaciones tradicionales y Roth combinadas. Las aportaciones adicionales para mayores de 50 años son aparte y aparecen en el Aviso 2026-66 del IRS. La aportación del empleador no cuenta para ese límite.',
+      },
+      {
+        question: '¿La aportación del empleador cuenta para el límite?',
+        answer:
+          'No. La aportación del empleador o de reparto de utilidades es separada del límite de $25,500 del empleado y está sujeta a un límite total del plan más alto. La aportación puede estar sujeta a un calendario de vesting.',
+      },
+      {
+        question: '¿Un 401(k) reduce el pago neto dólar por dólar?',
+        answer:
+          'No exactamente. La aportación reduce el pago neto por el monto aportado menos el impuesto sobre la renta que ahorras. En Texas, una aportación de $3,000 en un tramo federal del 12% reduce el pago neto unos $2,640 porque ahorras $360 de impuesto federal.',
+      },
+      {
+        question: '¿Puedo aportar a un 401(k) y a una IRA el mismo año?',
+        answer:
+          'Sí, si cumples las reglas de elegibilidad de la IRA. El límite del 401(k) y el de la IRA son separados. Sin embargo, las fases de elegibilidad de Roth IRA dependen de tu ingreso bruto ajustado modificado, que incluye tu salario antes de la aportación al 401(k).',
+      },
+    ],
+    sources: FEDERAL_ES,
+    related: [
+      { href: '/es/calculadora-de-401k/', label: 'Calculadora de 401(k)', badge: '401(K)', blurb: 'Prueba un porcentaje y mira el impacto en tu pago neto.' },
+      { href: '/es/guias/hsa-vs-fsa-2027/', label: 'HSA vs FSA 2027', badge: 'GUÍA', blurb: 'Compara límites y ahorros fiscales de salud.' },
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Agrega un porcentaje de 401(k) a tu cheque.' },
+    ],
+  },
+  {
+    slug: 'reglas-horas-extra-2027',
+    path: '/es/guias/reglas-horas-extra-2027/',
+    title: 'Reglas de horas extra 2027: FLSA, tiempo y medio y estados',
+    description:
+      'Quién califica para horas extra en 2027, cómo se calcula el tiempo y medio, qué bonos cuentan en la tarifa regular y reglas estatales de horas extra diarias.',
+    h1: 'Reglas de horas extra en 2027',
+    kicker: 'Guía / Horas extra',
+    heroLead:
+      'Las reglas de horas extra parecen simples —1.5 veces el pago después de 40 horas— pero los detalles deciden tu cheque. Así funcionan las reglas federales y estatales en 2027 y cómo calcular lo que deberías ganar.',
+    quickAnswer:
+      '<p><strong>Según la FLSA federal, la mayoría de los empleados por hora gana 1.5 veces su tarifa regular por las horas trabajadas más de 40 en una semana de trabajo.</strong> La tarifa regular incluye bonos no discrecionales y diferenciales de turno, no solo la tarifa por hora. Los asalariados pueden estar exentos según el nivel salarial y las funciones del puesto. Algunos estados exigen horas extra diarias o tiempo doble en ciertos turnos.</p>',
+    sections: [
+      {
+        id: 'bases-horas-extra-flsa',
+        title: 'Fundamentos federales de las horas extra',
+        html: `
+          <ul class="check-list">
+            <li><strong>Semana de trabajo:</strong> las horas extra se cuentan por semana fija de 168 horas, normalmente de lunes a domingo. No se promedian dos semanas. Un día largo no cuenta como hora extra federal salvo que la semana supere 40 horas.</li>
+            <li><strong>Empleados cubiertos:</strong> la mayoría de los trabajadores por hora están cubiertos por la FLSA. Los empleados ejecutivos, administrativos, profesionales y de ventas externas pueden estar exentos si cumplen las pruebas de salario y funciones.</li>
+            <li><strong>Tarifa regular:</strong> divide la compensación total que no es de horas extra en la semana entre las horas trabajadas, incluidos bonos no discrecionales, comisiones y diferenciales.</li>
+            <li><strong>Tiempo y medio:</strong> pago de horas extra = tarifa regular × 1.5 × horas extra. La prima es el 0.5× adicional sobre el pago regular de esas horas.</li>
+          </ul>
+        `,
+      },
+      {
+        id: 'ejemplo-calculo-horas-extra',
+        title: 'Ejemplo de cálculo de horas extra',
+        html: `
+          <p>Un empleado gana $25 por hora y trabaja 45 horas en una semana: 40 regulares más 5 extra. El pago bruto es (40 × $25) + (5 × $37.50) = $1,000 + $187.50 = $1,187.50 por la semana.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Supuesto anual (52 semanas)</th><th>Sin horas extra</th><th>Con 5 horas extra semanales</th></tr></thead>
+            <tbody>
+              <tr><td>Pago regular</td><td class="num">$52,000</td><td class="num">$52,000</td></tr>
+              <tr><td>Pago de horas extra</td><td class="num">$0</td><td class="num">$9,750</td></tr>
+              <tr><td>Bruto total</td><td class="num">$52,000</td><td class="num">$61,750</td></tr>
+              <tr><td>Pago neto estimado (TX, soltero)</td><td class="num">$44,030</td><td class="num">$51,864.12</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Soltero, sin deducciones antes de impuestos, Texas (sin impuesto estatal sobre salarios), reglas federales de 2027. Usa la <a href="/es/calculadora-de-horas-extra/">calculadora de horas extra</a> para tu estado, tarifa, horas dobles y semanas trabajadas.</p>
+        `,
+      },
+      {
+        id: 'reglas-estatales-horas-extra',
+        title: 'Reglas estatales y especiales',
+        html: `
+          <p>La ley federal es un piso, no un techo. Los estados y empleadores pueden exigir más:</p>
+          <ul class="check-list">
+            <li><strong>Horas extra diarias:</strong> algunos estados, incluido California, exigen 1.5× después de 8 horas en un día y 2× después de 12; otros tienen reglas diarias para industrias específicas.</li>
+            <li><strong>Reglas del séptimo día:</strong> algunos estados exigen pago adicional por trabajar siete días seguidos.</li>
+            <li><strong>Enfermería y salud:</strong> algunos estados limitan las horas extra obligatorias o exigen reglas de turnos alternativos.</li>
+            <li><strong>Asalariados no exentos:</strong> los trabajadores asalariados que no están exentos deben recibir horas extra según su tarifa regular.</li>
+          </ul>
+          <p>Las horas extra se gravan como salario ordinario; pueden elevar la retención de un cheque, pero la declaración anual reconcilia el impuesto. Esta guía es información general, no asesoría legal; consulta tu agencia laboral estatal o a un profesional calificado.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cómo se calcula el tiempo y medio?',
+        answer:
+          'Multiplica tu tarifa regular por hora por 1.5 y luego por las horas extra. A $25 por hora: $25 × 1.5 = $37.50 por hora extra. Si tu tarifa regular incluye un diferencial de turno, súmalo primero.',
+      },
+      {
+        question: '¿Los empleados asalariados reciben horas extra?',
+        answer:
+          'Solo si no están exentos. La exención generalmente requiere cumplir un umbral salarial y las pruebas de funciones ejecutivas, administrativas o profesionales. Los asalariados que no califican deben recibir horas extra después de 40 horas semanales.',
+      },
+      {
+        question: '¿Un bono aumenta el pago de horas extra?',
+        answer:
+          'Los bonos no discrecionales (como bonos de producción o asistencia prometidos de antemano) suelen incluirse en la tarifa regular, lo que puede aumentar las horas extra de esa semana. Los bonos discrecionales generalmente pueden excluirse.',
+      },
+      {
+        question: '¿Las horas extra se gravan diferente?',
+        answer:
+          'No. Las horas extra se gravan como salario ordinario para el impuesto federal, estatal y FICA. Un cheque más grande puede tener mayor retención en ese período, pero tu declaración anual reconcilia el ingreso y el impuesto total.',
+      },
+    ],
+    sources: [
+      ...FEDERAL_ES,
+      { label: 'Departamento de Trabajo de EE. UU.: horas extra bajo la FLSA', url: 'https://www.dol.gov/agencies/whd/overtime' },
+    ],
+    related: [
+      { href: '/es/calculadora-de-horas-extra/', label: 'Calculadora de horas extra', badge: 'EXTRA', blurb: 'Calcula 1.5× y 2× con pago neto.' },
+      { href: '/es/calculadora-de-salario-por-hora/', label: 'Calculadora de salario por hora', badge: 'HORA', blurb: 'Convierte una tarifa por hora en pago anual.' },
+      { href: '/es/guias/tabla-de-salario-por-hora/', label: 'Tabla de salario por hora', badge: 'GUÍA', blurb: 'Tarifas por hora comunes por semana, mes y año.' },
+    ],
+  },
+  {
+    slug: 'hsa-vs-fsa-2027',
+    path: '/es/guias/hsa-vs-fsa-2027/',
+    title: 'HSA vs FSA 2027: límites, ahorro fiscal y cómo elegir',
+    description:
+      'Compara HSA y FSA en 2027: límites ($4,500/$9,000 HSA y $3,500 FSA), ahorro en impuesto sobre la renta y FICA, acumulación, elegibilidad y conformidad estatal.',
+    h1: 'HSA vs. FSA en 2027',
+    kicker: 'Guía / Cuentas de salud',
+    heroLead:
+      'HSA y FSA reducen tus impuestos, pero funcionan distinto. Compara límites de 2027, ahorro fiscal, reglas de acumulación y elegibilidad para elegir la cuenta adecuada para tu plan de salud.',
+    quickAnswer:
+      '<p><strong>Para 2027, los límites de HSA son $4,500 solo titular y $9,000 familiar; el límite de FSA de salud es $3,500.</strong> Ambos reducen el impuesto federal sobre la renta y FICA cuando se financian por nómina, más impuesto estatal en la mayoría de los estados. El HSA requiere un plan de salud de deducible alto, se acumula y puede invertirse; el FSA lo ofrece el empleador, suele ser “úsalo o piérdelo” y no requiere HDHP. Un HSA de $4,500 ahorra unos $884 en impuestos a un trabajador soltero en Texas que gana $60,000.</p>',
+    sections: [
+      {
+        id: 'tabla-hsa-vs-fsa-2027',
+        title: 'HSA vs. FSA en 2027',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Característica</th><th>HSA (2027)</th><th>FSA de salud (2027)</th></tr></thead>
+            <tbody>
+              <tr><td>Límite de aportación</td><td class="num">$4,500 solo titular / $9,000 familiar</td><td class="num">$3,500 por empleado</td></tr>
+              <tr><td>Requiere plan de deducible alto</td><td>Sí</td><td>No</td></tr>
+              <tr><td>Dueño de la cuenta</td><td>Tú — te acompaña si cambias de empleo</td><td>Plan del empleador — suele terminar al salir</td></tr>
+              <tr><td>Fondos no usados</td><td>Se acumulan indefinidamente y pueden invertirse</td><td>Úsalo o piérdelo con acumulación o gracia limitada si se ofrece</td></tr>
+              <tr><td>Ahorro en renta y FICA</td><td>Sí por nómina</td><td>Sí por nómina</td></tr>
+              <tr><td>Conformidad estatal</td><td>Mayoría de estados; California y Nueva Jersey no siguen la deducción</td><td>Mayoría sigue el trato federal; confirma tu estado</td></tr>
+              <tr><td>Aportación adicional (55+)</td><td>Permitida — consulta guía del IRS</td><td>No aplica</td></tr>
+            </tbody>
+          </table></div>
+        `,
+      },
+      {
+        id: 'ejemplo-ahorro-hsa-fsa',
+        title: 'Cuánto ahorra un HSA o FSA en impuestos',
+        html: `
+          <p>Las aportaciones por nómina mediante un plan de la Sección 125 reducen el impuesto sobre la renta y FICA. Aquí un trabajador soltero en Texas que gana $60,000 en 2027:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Aportación</th><th>Federal ahorrado</th><th>FICA ahorrado</th><th>Ahorro total</th><th>Costo neto</th></tr></thead>
+            <tbody>
+              <tr><td>$2,000 HSA</td><td class="num">$240</td><td class="num">$153</td><td class="num">$393</td><td class="num">$1,607</td></tr>
+              <tr><td>$4,500 HSA (límite)</td><td class="num">$540</td><td class="num">$344.25</td><td class="num">$884.25</td><td class="num">$3,615.75</td></tr>
+              <tr><td>$3,500 FSA (límite)</td><td class="num">$420</td><td class="num">$267.75</td><td class="num">$687.75</td><td class="num">$2,812.25</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Asume que no hay otras deducciones antes de impuestos, un tramo marginal federal del 12% y Texas (sin impuesto estatal sobre salarios). Tramos más altos ahorran más impuesto federal; estados con impuesto sobre la renta agregan ahorro estatal.</p>
+          <p>Usa la <a href="/es/calculadora-de-ahorro-hsa-fsa/">calculadora de ahorro HSA/FSA</a> con tu salario, aportación y estado.</p>
+        `,
+      },
+      {
+        id: 'elegir-hsa-fsa-2027',
+        title: 'Cómo elegir',
+        html: `
+          <ul class="check-list">
+            <li><strong>Elige HSA si</strong> tienes un plan de salud de deducible alto que califica, quieres invertir para gastos médicos futuros o valoras que la cuenta te acompañe al cambiar de empleo.</li>
+            <li><strong>Elige FSA si</strong> no tienes HDHP, tienes gastos médicos predecibles o quieres deducciones por nómina disponibles de inmediato para gastos elegibles.</li>
+            <li><strong>Usa ambos con cuidado:</strong> un FSA de salud de propósito general descalifica las aportaciones a HSA. Un FSA de propósito limitado (dental, visión, preventivo) puede combinarse con un HSA, y el FSA de cuidado de dependientes es aparte.</li>
+            <li><strong>Hazlo por nómina siempre que puedas:</strong> las aportaciones por nómina también evitan el impuesto del Seguro Social y Medicare, mientras que una deducción en la declaración solo ahorra impuesto sobre la renta.</li>
+          </ul>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuáles son los límites de HSA y FSA para 2027?',
+        answer:
+          'Para 2027, el límite de HSA es de $4,500 para cobertura solo titular y $9,000 para cobertura familiar, más aportaciones adicionales para mayores de 55 años. El límite de reducción salarial del FSA de salud es de $3,500 por empleado.',
+      },
+      {
+        question: '¿HSA y FSA reducen el impuesto del Seguro Social?',
+        answer:
+          'Sí, cuando las aportaciones se hacen mediante una deducción de nómina de la Sección 125. Reducen el impuesto federal sobre la renta y FICA. Eso baja tus salarios del Seguro Social del año, lo que puede afectar ligeramente beneficios futuros, pero aumenta el pago neto actual.',
+      },
+      {
+        question: '¿Puedo tener HSA y FSA al mismo tiempo?',
+        answer:
+          'No puedes aportar a un HSA mientras estés cubierto por un FSA de salud de propósito general. Puedes combinar un HSA con un FSA de propósito limitado para dental y visión o con un FSA de cuidado de dependientes, que tiene reglas y límites separados.',
+      },
+      {
+        question: '¿California permite deducir el HSA?',
+        answer:
+          'No. California no sigue las reglas federales del HSA, así que las aportaciones a HSA no reducen el salario gravable de California aunque sí reducen el impuesto federal y FICA. Nueva Jersey tampoco suele seguir la deducción. El ahorro estatal en otros estados depende de su conformidad.',
+      },
+    ],
+    sources: FEDERAL_ES,
+    related: [
+      { href: '/es/calculadora-de-ahorro-hsa-fsa/', label: 'Calculadora de ahorro HSA/FSA', badge: 'HSA/FSA', blurb: 'Estima ahorro en renta y FICA.' },
+      { href: '/es/guias/limites-401k-2027/', label: 'Límites de 401(k) 2027', badge: 'GUÍA', blurb: 'Límites de retiro y aportación del empleador.' },
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Mira tu pago neto con beneficios antes de impuestos.' },
+    ],
+  },
+  {
+    slug: 'reembolso-o-deuda-de-impuestos',
+    path: '/es/guias/reembolso-o-deuda-de-impuestos/',
+    title: '¿Reembolso o deuda de impuestos en 2027? Cómo ajustar tu W-4',
+    description:
+      'Por qué recibes reembolso o debes impuestos, cómo funciona la retención durante el año, reglas de safe harbor y cómo ajustar los pasos 2, 3 y 4 del W-4 para 2027.',
+    h1: '¿Reembolso o deuda de impuestos? Cómo ajustar tu W-4',
+    kicker: 'Guía / Planificación fiscal',
+    heroLead:
+      'Un reembolso grande significa que prestaste dinero al gobierno sin intereses; un saldo a pagar inesperado puede traer multas. Así funciona la retención, por qué ocurre el desajuste y cómo ajustar tu W-4 de 2027.',
+    quickAnswer:
+      '<p><strong>Un reembolso significa que retuvieron demasiado impuesto durante el año; un saldo a pagar significa que retuvieron muy poco.</strong> El IRS generalmente espera que hayas pagado al menos el 90% de tu impuesto de 2027 o el 100% de tu impuesto de 2026 (110% si tu ingreso bruto ajustado de 2026 superó $150,000) mediante retención y pagos estimados para evitar multa por pago insuficiente. Corrige la diferencia con el Formulario W-4: marca el Paso 2 si tienes dos empleos, reclama créditos en el Paso 3, agrega retención extra en el Paso 4(c) o ajusta otros ingresos/deducciones en los pasos 4(a)–(b).</p>',
+    sections: [
+      {
+        id: 'por-que-reembolso-o-deuda',
+        title: 'Por qué recibes reembolso o debes',
+        html: `
+          <p>La retención es una estimación de pago sobre la marcha. Tu empleador calcula la retención federal con tu W-4 y el salario de cada cheque; tu impuesto real depende del ingreso anual total, estado civil fiscal, deducciones y créditos. Desajustes comunes en 2027:</p>
+          <ul class="check-list">
+            <li><strong>Dos empleos o pareja que trabaja:</strong> cada empleo retiene como si fuera tu único ingreso, así que la retención combinada queda baja salvo que marques el Paso 2.</li>
+            <li><strong>Ingresos adicionales o 1099:</strong> no hay retención sobre trabajo independiente, gigs o inversiones; pueden requerirse pagos estimados.</li>
+            <li><strong>Cambios de vida:</strong> matrimonio, divorcio, un hijo o un cambio de empleo de tu pareja modifican créditos y tramos a mitad de año.</li>
+            <li><strong>Bonos u horas extra:</strong> la retención suplementaria del 22% puede retener de más o de menos según tu tramo.</li>
+            <li><strong>Créditos y deducciones:</strong> el crédito tributario por hijos, créditos educativos o deducciones detalladas reducen el impuesto pero no la retención salvo que los pongas en el W-4.</li>
+          </ul>
+        `,
+      },
+      {
+        id: 'safe-harbor-y-multas',
+        title: 'Reglas de safe harbor y multas por pago insuficiente',
+        html: `
+          <p>Puedes deber impuestos en abril sin multa si cumples un safe harbor mediante retención y pagos estimados oportunos. Para la mayoría de contribuyentes eso significa pagar al menos el <strong>90% del impuesto del año actual</strong> o el <strong>100% del impuesto del año anterior</strong>. Si tu ingreso bruto ajustado del año anterior superó $150,000 (o $75,000 para casado por separado), el safe harbor del año anterior sube al <strong>110%</strong>.</p>
+          <p>La multa se calcula sobre el monto pagado de menos durante el período en que estuvo impago, así que ponerte al día antes cuesta menos. La retención se considera pagada de forma uniforme durante el año, mientras que los pagos estimados se acreditan cuando se hacen. Aplican reglas especiales para agricultores, pescadores y algunos contribuyentes de ingresos altos.</p>
+          <p class="note">Estas son reglas generales de planificación para 2027, no asesoría fiscal. Usa el Formulario 2210 del IRS o consulta a un profesional si podrías deber una multa.</p>
+        `,
+      },
+      {
+        id: 'ajustar-w4-pasos',
+        title: 'Cómo ajustar tu retención paso a paso',
+        html: `
+          <ol class="steps">
+            <li><strong>Estima tu impuesto de 2027:</strong> proyecta el ingreso total de todos los empleos, resta la deducción estándar o detallada, aplica créditos y compara con la retención esperada. Nuestra <a href="/es/calculadora-de-retencion-w4/">calculadora de retención W-4</a> puede ayudarte con la retención federal.</li>
+            <li><strong>¿Dos ingresos? Marca el Paso 2:</strong> si tienes dos empleos o una pareja que trabaja, usa el Estimador de Retención del IRS y marca el Paso 2 (o usa la hoja de varios empleos del W-4) para que cada empleo retenga lo suficiente.</li>
+            <li><strong>Créditos en el Paso 3:</strong> escribe el monto total en dólares de los créditos que esperas —por ejemplo, crédito por hijos o créditos educativos—, no un número de asignaciones. Los créditos reducen la retención dólar por dólar.</li>
+            <li><strong>Ajusta otros ingresos o deducciones en 4(a)/(b):</strong> escribe ingresos que no vienen del empleo, como intereses, dividendos o ganancias 1099, en 4(a), y deducciones que esperas reclamar más allá de la estándar en 4(b).</li>
+            <li><strong>Usa el Paso 4(c) para afinar:</strong> pide a tu empleador un monto fijo extra por cheque. Divide el faltante proyectado entre los cheques que quedan en el año.</li>
+            <li><strong>Revisa después de unos cheques:</strong> compara el YTD retenido con tu estimación y ajusta si hace falta. Entrega un W-4 nuevo a tu empleador; nunca lo envíes al IRS.</li>
+          </ol>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Por qué debo impuestos en lugar de recibir reembolso?',
+        answer:
+          'Normalmente porque retuvieron muy poco durante el año: dos empleos o una pareja que trabaja sin marcar el Paso 2, ingresos adicionales sin pagos estimados, un cambio de vida a mitad de año o créditos/deducciones que no pusiste en tu W-4. Un saldo grande también puede generar multa por pago insuficiente.',
+      },
+      {
+        question: '¿Cuál es la regla de safe harbor para multas por pago insuficiente?',
+        answer:
+          'Para la mayoría de contribuyentes, no hay multa si la retención y los pagos estimados oportunos cubren al menos el 90% del impuesto del año actual o el 100% del impuesto del año anterior. Si el AGI del año anterior superó $150,000 ($75,000 casado por separado), el safe harbor del año anterior es 110%.',
+      },
+      {
+        question: '¿Cómo dejo de recibir un reembolso grande?',
+        answer:
+          'Aumenta tu pago neto durante el año reduciendo la retención excesiva: reclama los créditos a los que tienes derecho en el Paso 3 del W-4, reduce la retención extra del Paso 4(c) y usa el Estimador de Retención del IRS o nuestra calculadora W-4 para revisar el resultado. Recuerda que el reembolso es solo la devolución de tu propio dinero retenido de más.',
+      },
+      {
+        question: '¿Necesito presentar un W-4 nuevo cada año?',
+        answer:
+          'No. Un W-4 sigue vigente hasta que entregas uno nuevo a tu empleador. Deberías revisarlo después de matrimonio, divorcio, un hijo, un nuevo empleo, un aumento, un cambio de empleo de tu pareja o un cambio grande en otros ingresos o deducciones.',
+      },
+    ],
+    sources: FEDERAL_ES,
+    related: [
+      { href: '/es/calculadora-de-retencion-w4/', label: 'Calculadora de retención W-4', badge: 'W-4', blurb: 'Mira la retención federal por cheque.' },
+      { href: '/es/guias/que-es-fit-en-mi-cheque-de-pago/', label: '¿Qué es FIT?', badge: 'GUÍA', blurb: 'El impuesto federal retenido explicado.' },
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Estima tu pago neto de 2027.' },
+    ],
+  },
 ];
 
 export function getEsGuide(slug: string): EsGuideData | undefined {

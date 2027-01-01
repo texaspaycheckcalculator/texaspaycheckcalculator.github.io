@@ -205,6 +205,20 @@ const EXPECTED_ROUTES = [
   'editorial-policy/index.html',
   'es/actualizaciones/index.html',
   'es/politica-editorial/index.html',
+  'guides/w2-vs-1099-taxes/index.html',
+  'guides/severance-pay-tax/index.html',
+  'guides/how-to-read-pay-stub/index.html',
+  'guides/401k-contribution-limits-2027/index.html',
+  'guides/overtime-pay-rules-2027/index.html',
+  'guides/hsa-vs-fsa-2027/index.html',
+  'guides/tax-refund-under-withholding/index.html',
+  'es/guias/w2-vs-1099-impuestos/index.html',
+  'es/guias/impuestos-sobre-finiquito/index.html',
+  'es/guias/como-leer-un-recibo-de-pago/index.html',
+  'es/guias/limites-401k-2027/index.html',
+  'es/guias/reglas-horas-extra-2027/index.html',
+  'es/guias/hsa-vs-fsa-2027/index.html',
+  'es/guias/reembolso-o-deuda-de-impuestos/index.html',
   'adp-salary-paycheck-calculator/index.html',
   'bonus-tax-calculator/index.html',
   'compare-paycheck-offers/index.html',
@@ -223,7 +237,7 @@ for (const route of EXPECTED_ROUTES) {
 }
 
 // Sitemap count sanity
-if (sitemapPaths.size < 98) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
+if (sitemapPaths.size < 112) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
 
 // hreflang pairs: English home and Spanish home must point at each other, and Spanish pages must declare es-US
 const hreflangChecks = [
@@ -253,6 +267,10 @@ const hreflangChecks = [
   ['es/actualizaciones/index.html', 'en-US', '/updates/'],
   ['editorial-policy/index.html', 'es-US', '/es/politica-editorial/'],
   ['es/politica-editorial/index.html', 'en-US', '/editorial-policy/'],
+  ['guides/w2-vs-1099-taxes/index.html', 'es-US', '/es/guias/w2-vs-1099-impuestos/'],
+  ['es/guias/w2-vs-1099-impuestos/index.html', 'en-US', '/guides/w2-vs-1099-taxes/'],
+  ['guides/hsa-vs-fsa-2027/index.html', 'es-US', '/es/guias/hsa-vs-fsa-2027/'],
+  ['guides/tax-refund-under-withholding/index.html', 'es-US', '/es/guias/reembolso-o-deuda-de-impuestos/'],
 ];
 for (const [file, hreflang, expectedPath] of hreflangChecks) {
   const full = path.join(DIST, file);

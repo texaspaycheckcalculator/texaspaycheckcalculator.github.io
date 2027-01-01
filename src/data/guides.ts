@@ -878,6 +878,610 @@ export const GUIDES: GuidePageData[] = [
       { href: '/nyc-paycheck-calculator/', label: 'NYC Paycheck Calculator', badge: 'NYC', blurb: 'State, city, PFL and disability together.' },
     ],
   },
+  {
+    slug: 'w2-vs-1099-taxes',
+    path: '/guides/w2-vs-1099-taxes/',
+    title: 'W-2 vs 1099: Tax Differences, Costs and Take-Home Pay (2027)',
+    description:
+      'W-2 employee or 1099 independent contractor? Compare 2027 withholding, self-employment tax, benefits, deductions and how much gross pay you need.',
+    h1: 'W-2 vs 1099: What’s the Difference?',
+    kicker: 'Guide / Worker status',
+    heroLead:
+      'A W-2 job and a 1099 contract can look similar on the surface, but the tax math, withholding and benefits are very different. Here is how each works in 2027.',
+    quickAnswer:
+      '<p><strong>With a W-2, your employer withholds income tax and half of FICA and may offer benefits, overtime protections and unemployment coverage.</strong> With a 1099, you are self-employed: nobody withholds, you pay self-employment tax of 15.3% on 92.35% of net profit, and you usually pay estimated taxes quarterly. As a rough rule, a 1099 rate needs to be about 15–25% higher than an equivalent W-2 salary to cover the extra payroll tax, lost benefits and unpaid time off.</p>',
+    topic: 'W-2 vs 1099',
+    sections: [
+      {
+        id: 'w2-vs-1099-tax-table',
+        title: 'W-2 vs 1099 at a glance',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Feature</th><th>W-2 employee</th><th>1099 independent contractor</th></tr></thead>
+            <tbody>
+              <tr><td>Who withholds tax</td><td>Employer withholds federal and state tax</td><td>Nobody withholds; you pay quarterly estimates</td></tr>
+              <tr><td>Social Security and Medicare</td><td>Employee pays 7.65%; employer pays another 7.65%</td><td>You pay both halves: 15.3% on 92.35% of net profit</td></tr>
+              <tr><td>Business expenses</td><td>Generally not deductible on your personal return</td><td>Ordinary and necessary business expenses reduce net profit</td></tr>
+              <tr><td>Benefits</td><td>Employer may offer health insurance, 401(k) match, paid leave</td><td>You arrange and pay for your own benefits</td></tr>
+              <tr><td>Overtime and unemployment</td><td>FLSA overtime and unemployment insurance generally apply</td><td>Generally not covered; you are running a business</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Worker classification is based on the actual working relationship, not just the form the employer chooses. Misclassification can create tax and wage liabilities for the employer.</p>
+        `,
+      },
+      {
+        id: 'w2-vs-1099-cost-example',
+        title: 'What a $60,000 salary vs. $60,000 1099 pays',
+        html: `
+          <p>Take the same $60,000 gross for a single worker in Texas. A W-2 employee pays $4,590 of FICA (7.65%) and the employer pays another $4,590. A 1099 worker with $60,000 of net profit pays $8,477.73 of self-employment tax (15.3% × 92.35% × $60,000), though half ($4,238.87) is deductible against federal income tax.</p>
+          <p>The 1099 worker also gets no employer 401(k) match, no paid health premium contribution and no paid vacation. On the other hand, a 1099 contract can deduct home office, equipment, mileage and other ordinary business costs, and may qualify for the 20% qualified business income deduction if other rules are met.</p>
+          <div class="callout"><div><p><strong>Converting salary to a contractor rate:</strong> start with your required annual take-home, add taxes (including the extra 7.65% employer half), add health insurance and retirement contributions, add unpaid time off, then divide by realistic billable hours — often 1,400–1,600 rather than 2,080 — to get an hourly rate.</p></div></div>
+          <p>Estimate your 1099 taxes with our <a href="/1099-tax-calculator/">1099 tax calculator</a> or compare a W-2 paycheck with the <a href="/">Texas paycheck calculator</a>.</p>
+        `,
+      },
+      {
+        id: 'w2-vs-1099-tips',
+        title: 'Practical rules for W-2 and 1099 workers',
+        html: `
+          <ul class="check-list">
+            <li><strong>1099 workers must set aside taxes:</strong> a common target is 25–35% of every payment, depending on state and income. If you expect to owe $1,000 or more, the IRS generally requires quarterly estimated payments (April 15, June 15, September 15 and January 15).</li>
+            <li><strong>Check your classification:</strong> if an employer controls your hours, schedule, tools and how you work, you may legally be an employee. The IRS and state labor agencies have tests; you can file Form SS-8 for a determination.</li>
+            <li><strong>Keep business records:</strong> a separate bank account and a simple ledger make expenses, quarterly estimates and tax filing much easier.</li>
+            <li><strong>W-2 workers should review withholding:</strong> a second job or a spouse’s income can cause under-withholding. Use Form W-4 Step 2 or Step 4(c) to adjust.</li>
+          </ul>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is 1099 better than W-2 for taxes?',
+        answer:
+          'Not automatically. A 1099 lets you deduct business expenses and contributes to retirement through a SEP or Solo 401(k), but you pay the full 15.3% self-employment tax, lose employer benefits and must handle quarterly taxes yourself. Compare total compensation, not just the gross rate.',
+      },
+      {
+        question: 'How much more should a 1099 rate be than a W-2 salary?',
+        answer:
+          'A common starting point is 15–25% higher to cover the extra employer half of FICA, benefits, unpaid time off and administration. The exact number depends on health insurance, retirement match, paid leave and deductions you can claim.',
+      },
+      {
+        question: 'Does a 1099 worker pay Social Security and Medicare?',
+        answer:
+          'Yes. Self-employed workers pay 15.3% self-employment tax on 92.35% of net profit: 12.4% Social Security up to the $192,300 wage base in 2027 and 2.9% Medicare with no limit. Half of the tax is deductible for federal income tax purposes.',
+      },
+      {
+        question: 'Can I have a W-2 job and 1099 income at the same time?',
+        answer:
+          'Yes. Many people have a W-2 job and freelance or side income reported on 1099-NEC or 1099-K. Enter your W-2 wages in the 1099 tax calculator so the Social Security wage base, Medicare and federal brackets are applied to combined income.',
+      },
+    ],
+    sources: COMMON_FEDERAL_SOURCES,
+    related: [
+      { href: '/1099-tax-calculator/', label: '1099 Tax Calculator', badge: '1099', blurb: 'Self-employment tax and quarterly payments.' },
+      { href: '/compare-paycheck-offers/', label: 'Compare Paycheck Offers', badge: 'OFFERS', blurb: 'Compare two salary and state offers.' },
+      { href: '/', label: 'Texas Paycheck Calculator', badge: 'TX', blurb: 'Estimate a W-2 paycheck after taxes.' },
+    ],
+  },
+  {
+    slug: 'severance-pay-tax',
+    path: '/guides/severance-pay-tax/',
+    title: 'Severance Pay Tax: How Severance Is Taxed in 2027',
+    description:
+      'How severance pay is taxed in 2027: the 22% federal supplemental withholding rate, FICA, state tax, gross-ups and how to estimate what you keep.',
+    h1: 'How Is Severance Pay Taxed?',
+    kicker: 'Guide / Severance & taxes',
+    heroLead:
+      'Severance is usually taxed like a bonus, not like regular salary withholding. Here is how the 22% federal rule, FICA and state tax apply in 2027 and how to estimate your take-home.',
+    quickAnswer:
+      '<p><strong>Severance pay is generally treated as supplemental wages.</strong> If your employer pays it separately from regular wages, it typically withholds a flat <strong>22% federal rate</strong> up to $1 million (37% above $1 million), plus 6.2% Social Security up to the wage base, 1.45% Medicare and state or local tax. The 22% is only withholding — your actual tax on the payment is settled on your annual return.</p>',
+    topic: 'severance pay tax',
+    sections: [
+      {
+        id: 'severance-withholding-2027',
+        title: 'How severance withholding works in 2027',
+        html: `
+          <div class="check-grid">
+            <div class="check-card"><strong>Federal income tax</strong>22% flat on a separately paid severance up to $1 million; 37% on the portion above $1 million. If the employer combines it with regular pay, regular tables may apply instead.</div>
+            <div class="check-card"><strong>Social Security</strong>6.2% until your year-to-date wages reach $192,300. If you already crossed the wage base, no more Social Security is withheld from the severance.</div>
+            <div class="check-card"><strong>Medicare</strong>1.45% on all severance pay, plus 0.9% Additional Medicare on wages above $200,000 from one employer.</div>
+            <div class="check-card"><strong>State and local</strong>Most states tax severance as ordinary income, with either supplemental rates or regular tables. Your state page lists the rules modeled here.</div>
+          </div>
+        `,
+      },
+      {
+        id: 'severance-example-calculation',
+        title: 'Example: $10,000 severance in Texas',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Severance pay</td><td class="num">$10,000.00</td></tr>
+              <tr><td>Federal income tax withheld (22%)</td><td class="num">−$2,200.00</td></tr>
+              <tr><td>Social Security (6.2%)</td><td class="num">−$620.00</td></tr>
+              <tr><td>Medicare (1.45%)</td><td class="num">−$145.00</td></tr>
+              <tr><td>Texas state income tax</td><td class="num">$0.00</td></tr>
+              <tr class="total"><td>Estimated net severance</td><td class="num">$7,035.00</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Assumes a single worker with $60,000 of year-to-date wages (below the Social Security wage base) and no pre-tax deductions. In a state with income tax, state and local amounts are also withheld.</p>
+          <p>Use the <a href="/severance-pay-calculator/">severance pay calculator</a> to change the amount, year-to-date wages and state.</p>
+        `,
+      },
+      {
+        id: 'severance-final-tax',
+        title: 'Why your final tax may differ from 22%',
+        html: `
+          <p>The 22% flat rate is designed to approximate a middle-bracket taxpayer, but your actual marginal federal rate could be 12%, 22%, 24%, 32% or higher depending on your total income for the year.</p>
+          <ul class="check-list">
+            <li><strong>If you are in the 12% bracket:</strong> too much may be withheld and you may get part back as a refund when you file.</li>
+            <li><strong>If you are in the 24% or higher bracket:</strong> 22% may be too little and you could owe additional tax in April.</li>
+            <li><strong>No new job this year:</strong> lower total income may move you into a lower bracket, making the refund larger.</li>
+            <li><strong>Employer-paid tax (gross-up):</strong> if the employer covers your withholding, the extra payment is also taxable wages and increases the withholding.</li>
+          </ul>
+          <p>Severance may affect other thresholds too, such as Roth IRA eligibility, ACA premium tax credits or student loan repayment. For a large package, ask a tax professional about your specific numbers.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is severance taxed at 22%?',
+        answer:
+          'Usually yes for federal withholding if the severance is paid separately from regular wages: a flat 22% up to $1 million and 37% above $1 million. It is supplemental wage withholding, not a separate final tax bracket; your annual return determines the actual tax.',
+      },
+      {
+        question: 'Does severance pay get Social Security and Medicare taken out?',
+        answer:
+          'Yes, severance is wages for FICA. Social Security at 6.2% applies until year-to-date wages reach $192,300 in 2027, and Medicare at 1.45% applies to all of it, plus 0.9% Additional Medicare on wages above $200,000 from one employer.',
+      },
+      {
+        question: 'Are severance payments taxable in Texas?',
+        answer:
+          'Texas has no state income tax, so no Texas state tax is withheld from severance. Federal income tax and FICA still apply. In states with income tax, severance is generally taxable as ordinary income.',
+      },
+      {
+        question: 'Can I avoid tax on severance?',
+        answer:
+          'There is generally no way to make severance tax-free in the year received, though contributing to retirement accounts or using pre-tax deductions from other wages can lower taxable income. Some structured settlements or deferred compensation have special rules; consult a tax professional before choosing.',
+      },
+    ],
+    sources: COMMON_FEDERAL_SOURCES,
+    related: [
+      { href: '/severance-pay-calculator/', label: 'Severance Pay Calculator', badge: 'SEVERANCE', blurb: 'Estimate federal withholding, FICA and net pay.' },
+      { href: '/bonus-tax-calculator/', label: 'Bonus Tax Calculator', badge: 'BONUS', blurb: 'The same 22% supplemental rules.' },
+      { href: '/guides/what-is-fit-on-my-paycheck/', label: 'What Is FIT on My Paycheck?', badge: 'GUIDE', blurb: 'How federal withholding is set.' },
+    ],
+  },
+  {
+    slug: 'how-to-read-pay-stub',
+    path: '/guides/how-to-read-pay-stub/',
+    title: 'How to Read a Pay Stub: 2027 Glossary of Every Line',
+    description:
+      'Learn how to read a pay stub in 2027: gross pay, net pay, FIT, FICA, OASDI, SIT, YTD, pre-tax and post-tax deductions, pay period vs pay date.',
+    h1: 'How to Read a Pay Stub (2027 Glossary)',
+    kicker: 'Guide / Pay stubs',
+    heroLead:
+      'Pay stubs are packed with acronyms and year-to-date totals. This glossary explains every common line — from gross pay and FIT to OASDI, SIT and YTD — so you can check your paycheck with confidence.',
+    quickAnswer:
+      '<p><strong>Your pay stub shows gross pay, withholdings, deductions and net pay for both the current period and year to date (YTD).</strong> Common abbreviations: <strong>FIT</strong> = federal income tax withheld, <strong>FICA</strong> = Social Security and Medicare, <strong>OASDI</strong> = Social Security, <strong>SIT</strong> = state income tax, and <strong>YTD</strong> = year to date. Gross pay minus taxes and deductions equals net pay.</p>',
+    topic: 'pay stub',
+    sections: [
+      {
+        id: 'pay-stub-glossary',
+        title: 'Pay stub terms explained',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Label on your stub</th><th>What it means</th></tr></thead>
+            <tbody>
+              <tr><td>Gross pay</td><td>Pay before any tax or deduction. For hourly workers it is regular hours × rate plus overtime/double time.</td></tr>
+              <tr><td>Net pay</td><td>Take-home pay after all taxes and deductions; what is deposited.</td></tr>
+              <tr><td>FIT / FITW</td><td>Federal income tax withheld, based on your Form W-4.</td></tr>
+              <tr><td>FICA</td><td>Combined Social Security and Medicare tax; employees pay 7.65% on most wages.</td></tr>
+              <tr><td>OASDI / SOC SEC</td><td>Social Security portion of FICA: 6.2% up to the annual wage base ($192,300 in 2027).</td></tr>
+              <tr><td>MED / Medicare</td><td>Medicare portion of FICA: 1.45% of all wages, plus 0.9% above $200,000.</td></tr>
+              <tr><td>SIT / SITW</td><td>State income tax withheld; absent in states with no income tax like Texas and Florida (Washington has PFML/WA Cares instead).</td></tr>
+              <tr><td>Local / city</td><td>City, county or school district tax, such as NYC resident tax or Ohio city tax.</td></tr>
+              <tr><td>YTD</td><td>Year to date: cumulative totals since January 1.</td></tr>
+              <tr><td>Pay period vs. pay date</td><td>The dates worked versus the date you were paid. A pay date in the new year resets YTD even if the period began in December.</td></tr>
+              <tr><td>Pre-tax deductions</td><td>Deductions taken before income tax, such as traditional 401(k), health premiums and HSA/FSA (health and HSA/FSA also reduce FICA).</td></tr>
+              <tr><td>Post-tax deductions</td><td>Deductions taken after tax, such as Roth 401(k), garnishments or union dues.</td></tr>
+            </tbody>
+          </table></div>
+        `,
+      },
+      {
+        id: 'checking-pay-stub-errors',
+        title: 'How to check your pay stub for errors',
+        html: `
+          <ol class="steps">
+            <li><strong>Check hours and rate:</strong> compare regular and overtime hours with your time records. Overtime should be paid at 1.5× after 40 hours in a workweek for covered workers.</li>
+            <li><strong>Check gross pay:</strong> hourly = regular hours × rate + overtime hours × 1.5 × rate. Salary = annual salary ÷ pay periods; biweekly has 26 checks, semimonthly 24, monthly 12.</li>
+            <li><strong>Check federal and state withholding:</strong> compare FIT with our <a href="/w4-withholding-calculator/">W-4 withholding calculator</a> and the state tax with that state’s paycheck calculator.</li>
+            <li><strong>Check FICA:</strong> normally 6.2% Social Security until YTD wages reach $192,300 and 1.45% Medicare on all wages. Pre-tax health and HSA/FSA lower the FICA base.</li>
+            <li><strong>Check YTD totals:</strong> current pay should add to the prior YTD. Compare 401(k) YTD with the $25,500 employee limit for 2027.</li>
+            <li><strong>Check net pay:</strong> gross minus all taxes, deductions and reimbursements should equal net.</li>
+          </ol>
+          <p>If something does not match, ask payroll in writing and include the pay date and line item. Keep pay stubs until you verify your W-2.</p>
+        `,
+      },
+      {
+        id: 'pay-stub-ytd-and-w2',
+        title: 'How pay stubs connect to your W-2',
+        html: `
+          <p>Your final pay stub of the year and your Form W-2 should generally match: Box 1 federal taxable wages (gross minus traditional 401(k), health and HSA/FSA), Box 3 Social Security wages, Box 5 Medicare wages and Box 2 federal income tax withheld. State boxes reflect state wages and state tax.</p>
+          <p>Differences can come from imputed income, third-party sick pay, moving expenses or fringe benefits. If Box 1 does not match your final YTD taxable wages, ask payroll before filing your return.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'What are the main lines on a pay stub?',
+        answer:
+          'Gross pay, taxes withheld (federal FIT, FICA/OASDI/Medicare, state SIT and local tax), pre-tax and post-tax deductions, net pay and year-to-date totals. Employers must show enough detail for you to verify pay and hours under state wage laws.',
+      },
+      {
+        question: 'What does FICA stand for on my pay stub?',
+        answer:
+          'FICA is the Federal Insurance Contributions Act: Social Security (6.2% up to the wage base) and Medicare (1.45%) withheld from your wages. Your employer pays a matching amount that does not appear as a deduction from your pay.',
+      },
+      {
+        question: 'Why is my federal withholding different from my tax bracket?',
+        answer:
+          'Withholding is calculated per paycheck using annualized wage tables and your W-4 entries, while your tax bracket applies only to the top slice of taxable income. Bonuses, overtime and inconsistent hours can make a single check’s withholding look higher or lower than usual.',
+      },
+      {
+        question: 'What does YTD mean on a pay stub?',
+        answer:
+          'YTD means year to date: cumulative amounts from January 1 through the current pay date. It resets each January and is useful for checking Social Security wage base, 401(k) limits and expected annual tax.',
+      },
+    ],
+    sources: COMMON_FEDERAL_SOURCES,
+    related: [
+      { href: '/guides/what-does-ytd-mean-on-a-paycheck/', label: 'What Does YTD Mean?', badge: 'GUIDE', blurb: 'Year-to-date totals and annual limits.' },
+      { href: '/guides/what-is-fica-on-my-paycheck/', label: 'What Is FICA?', badge: 'GUIDE', blurb: 'Social Security and Medicare explained.' },
+      { href: '/', label: 'Texas Paycheck Calculator', badge: 'TX', blurb: 'Compare expected withholding with your stub.' },
+    ],
+  },
+  {
+    slug: '401k-contribution-limits-2027',
+    path: '/guides/401k-contribution-limits-2027/',
+    title: '401(k) Contribution Limits 2027 & How Employer Match Works',
+    description:
+      '2027 401(k) employee contribution limit of $25,500, employer match rules, traditional vs Roth, vesting and how much a contribution lowers take-home pay.',
+    h1: '401(k) Contribution Limits 2027',
+    kicker: 'Guide / Retirement accounts',
+    heroLead:
+      'The 2027 employee 401(k) limit is $25,500. Here is how the limit works, how employer match fits in, and how to choose a deferral percentage without wrecking your take-home pay.',
+    quickAnswer:
+      '<p><strong>For 2027, the employee 401(k) elective deferral limit is $25,500.</strong> Catch-up contributions for age 50 and older are separate and listed in IRS Notice 2026-66. Employer matching contributions do not count toward the $25,500 employee limit. A 5% traditional deferral on a $60,000 salary is $3,000 and saves about $360 of federal income tax in Texas, but lowers take-home pay to about $47,818.</p>',
+    topic: '401(k) limits 2027',
+    sections: [
+      {
+        id: '401k-limits-2027-table',
+        title: '2027 401(k) limits at a glance',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Limit</th><th>2027 amount</th></tr></thead>
+            <tbody>
+              <tr><td>Employee elective deferrals (traditional + Roth combined)</td><td class="num">$25,500</td></tr>
+              <tr><td>Catch-up contributions for age 50+</td><td>Separate limit — see IRS Notice 2026-66</td></tr>
+              <tr><td>Employer match / contributions</td><td>Do not count toward the employee $25,500 limit; total plan limit is higher</td></tr>
+              <tr><td>HSA self-only / family (separate account)</td><td class="num">$4,500 / $9,000</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">The employee limit is per person, across all 401(k), 403(b) and most 457(b) plans combined. Employer match generally has its own vesting schedule. For official figures see IRS Notice 2026-66 and Publication 15.</p>
+        `,
+      },
+      {
+        id: 'employer-match-explained',
+        title: 'How employer match works',
+        html: `
+          <p>An employer match is extra compensation paid into your account when you contribute. Common formulas include 100% of the first 3% and 50% of the next 2%, or a flat 50% match up to 6% of pay. The match usually has a vesting schedule — for example, 20% per year over five years for cliff or graded vesting.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Salary</th><th>Your 5% deferral</th><th>Example match: 100% on first 3% + 50% on next 2%</th></tr></thead>
+            <tbody>
+              <tr><td>$60,000</td><td class="num">$3,000</td><td class="num">$2,400</td></tr>
+              <tr><td>$100,000</td><td class="num">$5,000</td><td class="num">$4,000</td></tr>
+            </tbody>
+          </table></div>
+          <p>Always contribute at least enough to capture the full match if your budget allows — declining it is leaving part of your compensation on the table.</p>
+        `,
+      },
+      {
+        id: 'traditional-vs-roth-401k',
+        title: 'Traditional vs. Roth 401(k) and take-home pay',
+        html: `
+          <p><strong>Traditional 401(k):</strong> contributions reduce federal and most state income tax now; withdrawals in retirement are taxed as ordinary income. The deferral does not reduce Social Security or Medicare tax. <strong>Roth 401(k):</strong> contributions are after-tax, grow tax-free and qualified withdrawals are tax-free; no current tax break.</p>
+          <p>On a $60,000 Texas salary, a 5% traditional deferral ($3,000) saves about $360 of federal income tax at a 12% marginal rate and reduces take-home pay from $50,458 to $47,818. A 10% deferral ($6,000) saves about $720 and leaves $45,178. Use our <a href="/401k-calculator/">401(k) calculator</a> to test your percentage and state.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the 401(k) contribution limit for 2027?',
+        answer:
+          'The employee elective deferral limit for 2027 is $25,500 for traditional and Roth 401(k) contributions combined. Catch-up contributions for age 50 and older are separate and listed in IRS Notice 2026-66. Employer contributions do not count toward the employee limit.',
+      },
+      {
+        question: 'Do employer match contributions count toward the limit?',
+        answer:
+          'No. Employer matching or profit-sharing contributions are separate from the $25,500 employee limit and are subject to a higher overall plan limit. Match may be subject to a vesting schedule.',
+      },
+      {
+        question: 'Does a 401(k) reduce take-home pay dollar for dollar?',
+        answer:
+          'Not exactly. Your contribution reduces take-home pay by the contribution amount minus the income tax you save. In Texas, a $3,000 deferral at a 12% federal bracket reduces take-home pay by about $2,640 because you save $360 in federal income tax.',
+      },
+      {
+        question: 'Can I contribute to a 401(k) and an IRA in the same year?',
+        answer:
+          'Yes, if you meet the IRA eligibility rules. The 401(k) employee limit and IRA limit are separate. However, Roth IRA income phase-outs depend on your modified adjusted gross income, which includes your wages before the 401(k) deferral.',
+      },
+    ],
+    sources: [...COMMON_FEDERAL_SOURCES, SOURCES.notice66],
+    related: [
+      { href: '/401k-calculator/', label: '401(k) Tax Savings Calculator', badge: '401(k)', blurb: 'Test a deferral percentage and see take-home impact.' },
+      { href: '/guides/hsa-vs-fsa-2027/', label: 'HSA vs FSA 2027', badge: 'GUIDE', blurb: 'Compare health account limits and tax savings.' },
+      { href: '/', label: 'Texas Paycheck Calculator', badge: 'TX', blurb: 'Add a 401(k) percentage to your paycheck.' },
+    ],
+  },
+  {
+    slug: 'overtime-pay-rules-2027',
+    path: '/guides/overtime-pay-rules-2027/',
+    title: 'Overtime Pay Rules 2027: FLSA, Time and a Half & State Rules',
+    description:
+      'Who qualifies for overtime in 2027, how time and a half is calculated, which bonuses count in the regular rate, and state daily overtime rules.',
+    h1: 'Overtime Pay Rules in 2027',
+    kicker: 'Guide / Overtime',
+    heroLead:
+      'Overtime rules sound simple — 1.5 times pay after 40 hours — but the details decide your check. Here is how federal and state overtime rules work in 2027 and how to calculate what you should earn.',
+    quickAnswer:
+      '<p><strong>Under the federal FLSA, most hourly employees earn 1.5 times their regular rate for hours worked over 40 in a workweek.</strong> The regular rate includes nondiscretionary bonuses and shift differentials, not just the hourly wage. Salaried workers may be exempt based on salary level and job duties. Some states require daily overtime or double time on certain shifts.</p>',
+    topic: 'overtime pay rules',
+    sections: [
+      {
+        id: 'flsa-overtime-basics',
+        title: 'Federal overtime basics',
+        html: `
+          <ul class="check-list">
+            <li><strong>Workweek:</strong> overtime is counted per fixed 168-hour workweek, usually Monday to Sunday. Two weeks are not averaged together. Long workdays do not count as overtime under federal law unless the week passes 40 hours.</li>
+            <li><strong>Covered employees:</strong> most hourly workers are covered by the FLSA. Executive, administrative, professional and outside sales employees may be exempt if they pass the salary and duties tests.</li>
+            <li><strong>Regular rate:</strong> divide total non-overtime compensation for the workweek by hours worked, including non-discretionary bonuses, commissions and shift differentials.</li>
+            <li><strong>Time and a half:</strong> overtime pay = regular rate × 1.5 × overtime hours. The premium portion is the extra 0.5× beyond regular pay for those hours.</li>
+          </ul>
+        `,
+      },
+      {
+        id: 'overtime-calculation-example',
+        title: 'Overtime calculation example',
+        html: `
+          <p>An employee earns $25 per hour and works 45 hours in a week: 40 regular hours plus 5 overtime hours. Gross pay is (40 × $25) + (5 × $37.50) = $1,000 + $187.50 = $1,187.50 for the week.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Annual assumption (52 weeks)</th><th>Without overtime</th><th>With 5 OT hours weekly</th></tr></thead>
+            <tbody>
+              <tr><td>Regular pay</td><td class="num">$52,000</td><td class="num">$52,000</td></tr>
+              <tr><td>Overtime pay</td><td class="num">$0</td><td class="num">$9,750</td></tr>
+              <tr><td>Total gross</td><td class="num">$52,000</td><td class="num">$61,750</td></tr>
+              <tr><td>Estimated take-home (TX, single)</td><td class="num">$44,030</td><td class="num">$51,864.12</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Single filer, no pre-tax deductions, Texas (no state wage tax), 2027 federal rules. Use the <a href="/overtime-pay-calculator/">overtime pay calculator</a> for your state, rate, double-time hours and weeks worked.</p>
+        `,
+      },
+      {
+        id: 'state-overtime-rules-2027',
+        title: 'State and special overtime rules',
+        html: `
+          <p>Federal law sets a floor, not a ceiling. States and employers can require more:</p>
+          <ul class="check-list">
+            <li><strong>Daily overtime:</strong> some states, including California, require 1.5× after 8 hours in a day and 2× after 12 hours; other states have daily rules for specific industries.</li>
+            <li><strong>Seventh-day rules:</strong> a few states require premium pay for working seven days in a row.</li>
+            <li><strong>Nurses and health care:</strong> some states limit mandatory overtime or require alternative shift rules.</li>
+            <li><strong>Salaried non-exempt:</strong> salaried workers who are not exempt must still be paid overtime based on their regular rate.</li>
+          </ul>
+          <p>Overtime is taxed as ordinary wages; it can push a particular paycheck into higher withholding, but the annual return reconciles your tax. This guide is general information, not legal advice — check your state labor agency or a qualified professional for your situation.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'How is time and a half calculated?',
+        answer:
+          'Multiply your regular hourly rate by 1.5, then multiply by overtime hours. At $25 per hour: $25 × 1.5 = $37.50 per overtime hour. If your regular rate includes a shift differential, add that first.',
+      },
+      {
+        question: 'Do salaried employees get overtime?',
+        answer:
+          'Only if they are non-exempt. Exempt status generally requires meeting a salary threshold and passing duties tests for executive, administrative or professional roles. Salaried employees who do not qualify must be paid overtime for hours over 40 in a workweek.',
+      },
+      {
+        question: 'Does a bonus increase overtime pay?',
+        answer:
+          'Nondiscretionary bonuses (such as production or attendance bonuses promised in advance) usually must be included in the regular rate, which can increase overtime owed for that workweek. Discretionary bonuses can generally be excluded.',
+      },
+      {
+        question: 'Is overtime taxed differently?',
+        answer:
+          'No. Overtime is taxed as ordinary wages for federal income tax, state tax and FICA. A bigger paycheck may have higher withholding for that period, but your annual tax return reconciles total income and tax.',
+      },
+    ],
+    sources: [...COMMON_FEDERAL_SOURCES, SOURCES.dolOvertime],
+    related: [
+      { href: '/overtime-pay-calculator/', label: 'Overtime Pay Calculator', badge: 'OVERTIME', blurb: 'Calculate 1.5× and 2× with take-home pay.' },
+      { href: '/hourly-to-salary-calculator/', label: 'Hourly to Salary Calculator', badge: 'HOURLY', blurb: 'Convert an hourly rate into annual pay.' },
+      { href: '/guides/hourly-to-salary-chart/', label: 'Hourly to Salary Chart', badge: 'GUIDE', blurb: 'Common hourly rates by year, month and week.' },
+    ],
+  },
+  {
+    slug: 'hsa-vs-fsa-2027',
+    path: '/guides/hsa-vs-fsa-2027/',
+    title: 'HSA vs FSA 2027: Limits, Tax Savings and How to Choose',
+    description:
+      'Compare HSA and FSA in 2027: contribution limits ($4,500/$9,000 HSA and $3,500 FSA), income tax and FICA savings, rollover rules, eligibility and state conformity.',
+    h1: 'HSA vs. FSA in 2027',
+    kicker: 'Guide / Health accounts',
+    heroLead:
+      'Both HSA and FSA lower your taxes, but they work differently. Compare 2027 limits, tax savings, rollover rules and eligibility to choose the right account for your health plan.',
+    quickAnswer:
+      '<p><strong>For 2027, HSA limits are $4,500 self-only and $9,000 family; health FSA limit is $3,500.</strong> Both reduce federal income tax and FICA when funded through payroll, plus state tax in most states. HSA requires a high-deductible health plan, rolls over and can be invested; FSA is employer-offered, usually use-it-or-lose-it and does not require an HDHP. A $4,500 HSA saves about $884 in taxes for a single Texas worker earning $60,000.</p>',
+    topic: 'HSA vs FSA',
+    sections: [
+      {
+        id: 'hsa-vs-fsa-2027-table',
+        title: 'HSA vs. FSA in 2027',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Feature</th><th>HSA (2027)</th><th>Health FSA (2027)</th></tr></thead>
+            <tbody>
+              <tr><td>Contribution limit</td><td class="num">$4,500 self-only / $9,000 family</td><td class="num">$3,500 per employee</td></tr>
+              <tr><td>Requires high-deductible health plan</td><td>Yes</td><td>No</td></tr>
+              <tr><td>Who owns the account</td><td>You — stays with you if you change jobs</td><td>Employer plan — usually ends when you leave</td></tr>
+              <tr><td>Unused funds</td><td>Roll over indefinitely and can be invested</td><td>Use-it-or-lose-it with limited carryover or grace period if offered</td></tr>
+              <tr><td>Income tax and FICA savings</td><td>Yes through payroll</td><td>Yes through payroll</td></tr>
+              <tr><td>State conformity</td><td>Most states; California and New Jersey do not conform</td><td>Most states follow federal treatment; confirm yours</td></tr>
+              <tr><td>Catch-up (55+)</td><td>Extra contribution allowed — see IRS guidance</td><td>Not applicable</td></tr>
+            </tbody>
+          </table></div>
+        `,
+      },
+      {
+        id: 'hsa-fsa-tax-savings-example',
+        title: 'How much HSA or FSA saves in taxes',
+        html: `
+          <p>Payroll contributions through a Section 125 plan reduce both income tax and FICA. Here is a single Texas worker earning $60,000 in 2027:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Contribution</th><th>Federal tax saved</th><th>FICA saved</th><th>Total savings</th><th>Net cost</th></tr></thead>
+            <tbody>
+              <tr><td>$2,000 HSA</td><td class="num">$240</td><td class="num">$153</td><td class="num">$393</td><td class="num">$1,607</td></tr>
+              <tr><td>$4,500 HSA (limit)</td><td class="num">$540</td><td class="num">$344.25</td><td class="num">$884.25</td><td class="num">$3,615.75</td></tr>
+              <tr><td>$3,500 FSA (limit)</td><td class="num">$420</td><td class="num">$267.75</td><td class="num">$687.75</td><td class="num">$2,812.25</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Assumes no other pre-tax deductions, a 12% federal marginal bracket and Texas (no state wage tax). Higher brackets save more federal income tax; states with income tax add state savings.</p>
+          <p>Use the <a href="/hsa-fsa-tax-savings-calculator/">HSA/FSA tax savings calculator</a> with your own salary, contribution and state.</p>
+        `,
+      },
+      {
+        id: 'choosing-hsa-or-fsa',
+        title: 'How to choose',
+        html: `
+          <ul class="check-list">
+            <li><strong>Choose an HSA if</strong> you have an HSA-qualified high-deductible health plan, want to invest for future medical costs, or value portability when changing jobs.</li>
+            <li><strong>Choose an FSA if</strong> you do not have an HDHP, have predictable medical spending, or want payroll deductions available immediately for eligible expenses.</li>
+            <li><strong>Use both carefully:</strong> a general-purpose health FSA disqualifies HSA contributions. A limited-purpose FSA (dental, vision, preventive) can work with an HSA, and a dependent care FSA is separate.</li>
+            <li><strong>Always run it through payroll</strong> if possible: payroll contributions also avoid Social Security and Medicare tax, while a tax-return deduction saves only income tax.</li>
+          </ul>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'What are the 2027 HSA and FSA limits?',
+        answer:
+          'For 2027, the HSA limit is $4,500 for self-only coverage and $9,000 for family coverage, plus catch-up contributions for age 55 and older. The health FSA salary reduction limit is $3,500 per employee.',
+      },
+      {
+        question: 'Do HSA and FSA reduce Social Security tax?',
+        answer:
+          'Yes, when contributions are made through a Section 125 payroll deduction. They reduce federal income tax and FICA. This lowers your Social Security wages for the year, which may slightly affect future benefits, but increases current take-home pay.',
+      },
+      {
+        question: 'Can I have both an HSA and an FSA?',
+        answer:
+          'You cannot contribute to an HSA while covered by a general-purpose health FSA. You may combine an HSA with a limited-purpose FSA for dental and vision or with a dependent care FSA, which has separate rules and limits.',
+      },
+      {
+        question: 'Does California allow HSA deductions?',
+        answer:
+          'No. California does not conform to federal HSA rules, so HSA contributions do not reduce California taxable wages even though they reduce federal tax and FICA. New Jersey also generally does not conform. State tax savings elsewhere depend on state conformity.',
+      },
+    ],
+    sources: [...COMMON_FEDERAL_SOURCES, SOURCES.notice66],
+    related: [
+      { href: '/hsa-fsa-tax-savings-calculator/', label: 'HSA/FSA Tax Savings Calculator', badge: 'HSA/FSA', blurb: 'Estimate income tax and FICA savings.' },
+      { href: '/guides/401k-contribution-limits-2027/', label: '401(k) Contribution Limits 2027', badge: 'GUIDE', blurb: 'Retirement deferral limits and match.' },
+      { href: '/', label: 'Texas Paycheck Calculator', badge: 'TX', blurb: 'See take-home pay with pre-tax benefits.' },
+    ],
+  },
+  {
+    slug: 'tax-refund-under-withholding',
+    path: '/guides/tax-refund-under-withholding/',
+    title: 'Tax Refund or Owe Taxes in 2027? How to Fix W-4 Withholding',
+    description:
+      'Why you get a tax refund or owe tax, how withholding works during the year, safe harbor rules and how to adjust W-4 Steps 2, 3 and 4 for 2027.',
+    h1: 'Tax Refund or Owe Taxes? How to Fix Your W-4',
+    kicker: 'Guide / Tax planning',
+    heroLead:
+      'A large refund means you loaned the government money interest-free; a surprise balance due can carry penalties. Here is how withholding works, why the mismatch happens and how to tune your 2027 W-4.',
+    quickAnswer:
+      '<p><strong>A tax refund means too much tax was withheld during the year; a balance due means too little.</strong> The IRS generally expects at least 90% of your 2027 tax or 100% of your 2026 tax (110% if 2026 adjusted gross income was over $150,000) paid through withholding and estimated payments to avoid an underpayment penalty. Fix the gap with Form W-4: check Step 2 for two jobs, claim credits in Step 3, add extra withholding in Step 4(c), or add other income/deductions in Step 4(a)–(b).</p>',
+    topic: 'tax refund and W-4 withholding',
+    sections: [
+      {
+        id: 'why-refund-or-owe',
+        title: 'Why you get a refund or owe',
+        html: `
+          <p>Withholding is a pay-as-you-go estimate. Your employer computes federal withholding from your W-4 and each paycheck’s wages; your actual tax depends on total annual income, filing status, deductions and credits. Common mismatches in 2027:</p>
+          <ul class="check-list">
+            <li><strong>Two jobs or a working spouse:</strong> each job withholds as if it were your only income, so combined withholding is too low unless Step 2 is checked.</li>
+            <li><strong>Side income or 1099 work:</strong> no withholding on freelance, gig or investment income; estimated payments may be needed.</li>
+            <li><strong>Life changes:</strong> marriage, divorce, a child or a spouse changing jobs alters credits and brackets mid-year.</li>
+            <li><strong>Bonus or overtime:</strong> supplemental withholding at 22% can over- or under-withhold depending on your bracket.</li>
+            <li><strong>Credits and deductions:</strong> claiming the child tax credit, education credits or itemized deductions lowers tax but does not lower withholding unless you put them on the W-4.</li>
+          </ul>
+        `,
+      },
+      {
+        id: 'safe-harbor-and-penalties',
+        title: 'Safe harbor rules and underpayment penalties',
+        html: `
+          <p>You can owe tax in April without a penalty if you meet a safe harbor through timely withholding and estimated payments. For most taxpayers that means paying at least <strong>90% of the current year’s tax</strong> or <strong>100% of the prior year’s tax</strong>. If your prior-year adjusted gross income was more than $150,000 (or $75,000 for married filing separately), the prior-year safe harbor rises to <strong>110%</strong>.</p>
+          <p>The penalty is calculated on the underpaid amount for the period it was unpaid, so catching up earlier in the year costs less. Withholding is treated as paid evenly through the year, while estimated payments are credited when made. Special rules apply to farmers, fishermen and some higher-income taxpayers.</p>
+          <p class="note">These are general 2027 planning rules, not tax advice. Use IRS Form 2210 or consult a tax professional if you may owe a penalty.</p>
+        `,
+      },
+      {
+        id: 'fix-w4-withholding-steps',
+        title: 'How to fix your W-4 step by step',
+        html: `
+          <ol class="steps">
+            <li><strong>Estimate your 2027 tax:</strong> project total income from all jobs, subtract the standard deduction or itemized deductions, apply credits and compare with expected withholding. Our <a href="/w4-withholding-calculator/">W-4 withholding calculator</a> can help with federal withholding.</li>
+            <li><strong>Two incomes? Check Step 2:</strong> if you have two jobs or a working spouse, use the IRS Tax Withholding Estimator and check Step 2 (or use the multiple-jobs worksheet on the W-4) so each job withholds enough.</li>
+            <li><strong>Credits in Step 3:</strong> enter the total dollar amount of credits you expect — for example, child tax credit or education credits — not a number of allowances. Credits reduce withholding dollar for dollar.</li>
+            <li><strong>Adjust for other income or deductions in Step 4(a)/(b):</strong> enter non-job income such as interest, dividends or 1099 profit in 4(a), and deductions you expect to claim beyond the standard deduction in 4(b).</li>
+            <li><strong>Use Step 4(c) for fine-tuning:</strong> ask your employer for an extra flat dollar amount per paycheck. Divide your projected shortfall by the number of paychecks left in the year.</li>
+            <li><strong>Recheck after a few paychecks:</strong> compare YTD withholding with your estimate and adjust if needed. Give a new W-4 to your employer; never send it to the IRS.</li>
+          </ol>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'Why do I owe taxes instead of getting a refund?',
+        answer:
+          'Usually because too little was withheld during the year: two jobs or a working spouse without Step 2 checked, side income without estimated payments, a life change mid-year, or credits/deductions not entered on your W-4. A large balance due can also trigger an underpayment penalty.',
+      },
+      {
+        question: 'What is the safe harbor rule for underpayment penalties?',
+        answer:
+          'For most taxpayers, no penalty applies if timely withholding and estimated payments cover at least 90% of the current year’s tax or 100% of the prior year’s tax. If prior-year AGI exceeded $150,000 ($75,000 married filing separately), the prior-year safe harbor is 110%.',
+      },
+      {
+        question: 'How do I stop getting a big refund?',
+        answer:
+          'Increase your take-home pay during the year by lowering excess withholding: claim credits you are entitled to in W-4 Step 3, reduce any extra withholding in Step 4(c), and use the IRS Tax Withholding Estimator or our W-4 calculator to check the result. Remember that a refund is only the return of your own over-withheld money.',
+      },
+      {
+        question: 'Do I need to file a new W-4 every year?',
+        answer:
+          'No. A W-4 stays in effect until you give your employer a new one. You should review it after marriage, divorce, a child, a new job, a raise, a spouse’s job change or a large change in other income or deductions.',
+      },
+    ],
+    sources: COMMON_FEDERAL_SOURCES.filter((source) => source.url.includes('p15t') || source.url.includes('fw4')),
+    related: [
+      { href: '/w4-withholding-calculator/', label: 'W-4 Withholding Calculator', badge: 'W-4', blurb: 'See federal withholding per paycheck.' },
+      { href: '/guides/what-is-fit-on-my-paycheck/', label: 'What Is FIT on My Paycheck?', badge: 'GUIDE', blurb: 'Federal income tax withheld explained.' },
+      { href: '/', label: 'Texas Paycheck Calculator', badge: 'TX', blurb: 'Estimate take-home pay for 2027.' },
+    ],
+  },
 ];
 
 export function getGuide(slug: string): GuidePageData | undefined {

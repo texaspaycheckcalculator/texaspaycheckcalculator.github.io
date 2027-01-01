@@ -13,9 +13,9 @@ const excerpt = (html: string): string => {
 };
 
 const groups = [
-  { label: 'Paycheck basics', slugs: ['what-is-fica-on-my-paycheck', 'what-is-oasdi-on-my-paycheck', 'what-is-fit-on-my-paycheck', 'what-does-ytd-mean-on-a-paycheck'] },
-  { label: 'Pay & planning', slugs: ['hourly-to-salary-chart', 'how-many-paychecks-in-a-year', 'how-much-tax-is-taken-out-of-my-paycheck'] },
-  { label: 'Compare & decide', slugs: ['texas-vs-florida-vs-nyc-paycheck-comparison'] },
+  { label: 'Paycheck basics', slugs: ['what-is-fica-on-my-paycheck', 'what-is-oasdi-on-my-paycheck', 'what-is-fit-on-my-paycheck', 'what-does-ytd-mean-on-a-paycheck', 'how-to-read-pay-stub'] },
+  { label: 'Pay & planning', slugs: ['hourly-to-salary-chart', 'how-many-paychecks-in-a-year', 'how-much-tax-is-taken-out-of-my-paycheck', '401k-contribution-limits-2027', 'hsa-vs-fsa-2027', 'tax-refund-under-withholding'] },
+  { label: 'Job changes & comparisons', slugs: ['w2-vs-1099-taxes', 'severance-pay-tax', 'overtime-pay-rules-2027', 'texas-vs-florida-vs-nyc-paycheck-comparison'] },
 ];
 let n = 0;
 const groupsWithNumbers = groups.map((group) => ({
@@ -87,7 +87,7 @@ const schema = [
         plain-English guides explain the numbers on your paycheck and link to the calculator that does the math.
       </p>
       <div class="hero-meta">
-        <span>8 guides</span>
+        <span>{GUIDES.length} guides</span>
         <span>2027 rules</span>
         <span>Sources reviewed Jan 1, 2027</span>
       </div>
