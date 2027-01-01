@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { GUIDES } from '../../data/guides';
 import { SITE } from '../../data/site';
+import { SALARY_SPECS, salaryHref, salaryLabel } from '../../data/salaryPages';
 
 const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
 const path = '/guides/';
@@ -120,11 +121,25 @@ const schema = [
         ))
       }
 
+      <div class="salary-callout">
+        <div class="group-head">
+          <h2>Salary after-tax comparisons</h2>
+          <span>{SALARY_SPECS.length} pages</span>
+        </div>
+        <p class="salary-callout-lead">See how much $40,000 to $150,000 a year, or $15 to $35 an hour, leaves after taxes across all 50 states and D.C.</p>
+        <div class="salary-callout-links">
+          {SALARY_SPECS.map((spec) => (
+            <a href={salaryHref(spec, 'en')} class="salary-callout-link">{salaryLabel(spec, 'en')}</a>
+          ))}
+          <a href="/after-taxes/" class="salary-callout-link salary-callout-link--hub">All salary pages →</a>
+        </div>
+      </div>
+
       <div class="guides-cta">
         <div>
           <span class="cta-kicker">Put the guide to work</span>
           <h2>Run your own 2027 numbers.</h2>
-          <p>Free paycheck calculators for Texas, Florida, NYC and 27 more states and cities — no signup, all math in your browser.</p>
+          <p>Free paycheck calculators for all 50 states and D.C. — no signup, all math in your browser.</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn--primary" href="/#calculator">Open the Texas calculator</a>
@@ -394,11 +409,55 @@ const schema = [
     justify-content: space-between;
     gap: 24px 36px;
     flex-wrap: wrap;
-    margin-top: 44px;
+    margin-top: 24px;
     padding: 24px 26px;
     border: 1.5px solid var(--ink);
     background: var(--card);
     box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .salary-callout {
+    margin-top: 44px;
+    padding: 22px 24px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .salary-callout-lead {
+    margin: 6px 0 14px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .salary-callout-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .salary-callout-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 5px 11px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .salary-callout-link:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .salary-callout-link--hub {
+    background: var(--accent-soft);
   }
 
   .cta-kicker {

@@ -71,6 +71,8 @@ export const GET: APIRoute = () => {
     );
   }
   entries.push(
+    entry('Salary after taxes in 2027', 'Compare take-home pay by salary and hourly rate across all 50 states and D.C. for 2027.', '/after-taxes/', 'en', 'page', ['salary', 'after tax', 'take home', 'hourly']),
+    entry('Salario después de impuestos en 2027', 'Compara el pago neto por salario y tarifa por hora en los 50 estados y D.C. para 2027.', '/es/despues-de-impuestos/', 'es', 'page', ['salario', 'sueldo neto', 'por hora']),
     entry('All calculators, tools and guides', 'Directory of every 2027 paycheck calculator, tool and guide.', '/calculators/', 'en', 'page'),
     entry('Paycheck guides hub', 'Plain-English 2027 guides to FICA, OASDI, FIT, pay schedules and state comparisons.', '/guides/', 'en', 'page'),
     entry('About and methodology', 'How 2027 paycheck estimates work, sources, assumptions and limits.', '/about/', 'en', 'page'),

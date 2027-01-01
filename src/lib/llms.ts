@@ -130,14 +130,20 @@ export function buildLlmsTxt(): string {
   ).join('\n');
   const esGuides = ES_GUIDES.map((guide) => `- [${guide.h1}](${base}${guide.path}): ${guide.description}`).join('\n');
   const esTools = ES_TOOLS.map((tool) => `- [${tool.h1}](${base}${tool.path}): ${tool.description}`).join('\n');
-  const salaryPages = SALARY_SPECS.map(
-    (spec) =>
-      `- [${spec.label} after taxes in 2027 – every state compared](${base}/after-taxes/${spec.param}/): all 50 states and D.C. take-home pay on ${spec.label}.`,
-  ).join('\n');
-  const esSalaryPages = SALARY_SPECS.map(
-    (spec) =>
-      `- [${spec.labelEs} después de impuestos en 2027 – todos los estados](${base}/es/despues-de-impuestos/${spec.esParam}/): pago neto en los 50 estados y D.C. para ${spec.labelEs}.`,
-  ).join('\n');
+  const salaryPages = [
+    `- [Salary after taxes in 2027](${base}/after-taxes/): index of all salary and hourly after-tax comparison pages.`,
+    ...SALARY_SPECS.map(
+      (spec) =>
+        `- [${spec.label} after taxes in 2027 – every state compared](${base}/after-taxes/${spec.param}/): all 50 states and D.C. take-home pay on ${spec.label}.`,
+    ),
+  ].join('\n');
+  const esSalaryPages = [
+    `- [Salario después de impuestos en 2027](${base}/es/despues-de-impuestos/): índice de todas las páginas de salario y tarifa por hora.`,
+    ...SALARY_SPECS.map(
+      (spec) =>
+        `- [${spec.labelEs} después de impuestos en 2027 – todos los estados](${base}/es/despues-de-impuestos/${spec.esParam}/): pago neto en los 50 estados y D.C. para ${spec.labelEs}.`,
+    ),
+  ].join('\n');
 
   return `# ${SITE.name}
 
@@ -175,7 +181,7 @@ ${salaryPages}
 - [Inicio en español](${base}/es/): calculadora de cheque de pago de Texas y selector de 51 estados y ciudades (los 50 estados y D.C.), con reglas de 2027.
 - [Guías en español](${base}/es/guias/): 15 guías sobre FICA, OASDI, FIT, YTD, tabla de salario por hora, impuestos retenidos, cheques de pago al año, comparación Texas/Florida/NYC, W-2 vs 1099, finiquito, recibo de pago, 401(k), horas extra, HSA/FSA y reembolsos.
 - [Herramientas en español](${base}/es/herramientas/): 21 herramientas — bonos, comparar ofertas, pago neto deseado, salario por hora, aumentos, impuestos 1099, costo de empleador, 401(k), retención W-4, horas extra, finiquito, ahorro HSA/FSA, frecuencia de pago, mudanza, Roth vs 401(k) tradicional, aportación del empleador al 401(k), W-2 vs 1099, impuestos multiestatales, revisión de retención, RSU y bono bruto.
-- [Salario después de impuestos en español](${base}/es/despues-de-impuestos/60000/): comparación de $50,000, $60,000, $75,000, $100,000, $20/hora y $25/hora en los 50 estados y D.C.
+- [Salario después de impuestos en español](${base}/es/despues-de-impuestos/): índice de páginas para $40,000 a $150,000 al año y $15 a $35 por hora en los 50 estados y D.C.
 - [Metodología en español](${base}/es/metodologia/): supuestos, fuentes oficiales y límites de las estimaciones.
 - [Privacidad en español](${base}/es/privacidad/): datos locales, Consent Mode v2 y opciones de cookies.
 - [Directorio en español](${base}/es/calculadoras/) y [búsqueda](${base}/es/buscar/): todas las calculadoras, herramientas y guías en un solo lugar.
@@ -355,7 +361,7 @@ Index file: ${base}/llms.txt
 # Trust and legal summary
 
 ## About and methodology
-${base}/about/ — Independent editorial team. 2027 federal withholding follows IRS Publication 15-T Worksheet 1A; FICA uses the 2027 Social Security wage base of $192,300, Medicare 1.45% and Additional Medicare 0.9% over $200,000. State rules cover 51 state and city calculators across all 50 states and Washington, D.C. (including New York City), with local taxes modeled for Ohio, Michigan, Oregon, Pennsylvania, Maryland, Indiana, Kentucky, Alabama, Delaware and Missouri. The site also publishes 21 pay planning tools, 12 salary comparison pages ($50,000, $60,000, $75,000, $100,000, $20/hour and $25/hour in English and Spanish) and 15 guides. Estimates assume one job, a full year of residency and no supplemental wages unless W-4 entries are added.
+${base}/about/ — Independent editorial team. 2027 federal withholding follows IRS Publication 15-T Worksheet 1A; FICA uses the 2027 Social Security wage base of $192,300, Medicare 1.45% and Additional Medicare 0.9% over $200,000. State rules cover 51 state and city calculators across all 50 states and Washington, D.C. (including New York City), with local taxes modeled for Ohio, Michigan, Oregon, Pennsylvania, Maryland, Indiana, Kentucky, Alabama, Delaware and Missouri. The site also publishes 21 pay planning tools, 26 salary comparison pages (13 each in English and Spanish: $40,000–$150,000 a year and $15–$35 an hour) and 15 guides. Estimates assume one job, a full year of residency and no supplemental wages unless W-4 entries are added.
 
 ## Privacy
 ${base}/privacy-policy/ — Calculator inputs are processed locally in the browser and are not transmitted or stored. Shared result links encode inputs in the URL. Google Tag Manager container GTM-T4V92LRX is loaded for measurement tags. No accounts, no email collection, no sale of personal information.

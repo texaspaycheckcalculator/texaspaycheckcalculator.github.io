@@ -331,7 +331,145 @@
       "keywords": [],
       "sha256": "11aa9a42eb1ba920918bcb7ed9356d6b2aad5b446079ac14c170b46c7313f628",
       "baselineAt": "2027-01-01T12:49:54.052Z"
+    },
+    {
+      "id": "ar-withholding-formula-2027",
+      "label": "Arkansas DFA: 2027 Withholding Tax Formula",
+      "url": "https://www.dfa.arkansas.gov/wp-content/uploads/Withholding-Tax-Formula.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "8a2d94f074d0a0a59ed8210a43b996a102367b4113f0f9ecec996dace11cbc64",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
+    },
+    {
+      "id": "de-withholding-tables",
+      "label": "Delaware Division of Revenue: Employer Withholding Tables",
+      "url": "https://revenue.delaware.gov/employers-guide-withholding-tables/",
+      "type": "html",
+      "keywords": [
+        "withholding",
+        "table"
+      ],
+      "sha256": "45b73251318a649a21639b1555d9e39c26b19e67812a213404f3dc058740cd9c",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
+    },
+    {
+      "id": "de-tax-rate-changes",
+      "label": "Delaware Division of Revenue: Tax Rate Changes",
+      "url": "https://revenue.delaware.gov/software-developer/tax-rate-changes/",
+      "type": "html",
+      "keywords": [
+        "rate",
+        "Paid Leave"
+      ],
+      "sha256": "9c1d2ba826d1c2dbc88d0a1f497825e030d003932ac4a1d7899768951bbab316",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
+    },
+    {
+      "id": "dc-income-tax-rates",
+      "label": "D.C. Office of Tax and Revenue: Individual and Fiduciary Income Tax Rates",
+      "url": "https://otr.cfo.dc.gov/page/dc-individual-and-fiduciary-income-tax-rates",
+      "type": "html",
+      "keywords": [
+        "rate",
+        "bracket"
+      ],
+      "sha256": "28df0a66636b8556c9b3f2bee9c5285927d08805b2e49ea5dd37d0a04807e477",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
+    },
+    {
+      "id": "hi-tdi-2027",
+      "label": "Hawaii DLIR: 2027 Maximum Weekly Wage Base and TDI Benefit Amount",
+      "url": "https://labor.hawaii.gov/dcd/files/2026/12/2027-Maximum-Weekly-Wage-Base-Weekly-Benefit-Amount.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "a05aafdf941beb1c6707a565c692a05c63ecb51c438e235c80a793d625184afe",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
+    },
+    {
+      "id": "mt-hb337-2027",
+      "label": "Montana Revenue: HB 337 individual income tax changes",
+      "url": "https://revenue.mt.gov/news/recent-news/HB-337",
+      "type": "html",
+      "keywords": [
+        "4.7",
+        "5.4",
+        "rate"
+      ],
+      "sha256": "3c468de5e59d75d5b6e973b1810be1c6ed84b2296a109418378298b00e50e342",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
+    },
+    {
+      "id": "mt-withholding-tables-2027",
+      "label": "Montana Revenue: Updated Wage Withholding Tables (MW-4)",
+      "url": "https://revenue.mt.gov/news/recent-news/updated-wage-withholding-tables-mw-4",
+      "type": "html",
+      "keywords": [
+        "withholding",
+        "table",
+        "2027"
+      ],
+      "sha256": "195f7a2e07b00847735e3c74c5c5d3b5d0fcdfe626f841eb2428429556d19c3a",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
+    },
+    {
+      "id": "ne-withholding-2027",
+      "label": "Nebraska DOR: 2027 Income Tax Withholding Tables",
+      "url": "https://revenue.nebraska.gov/sites/default/files/doc/business/Cir_En_2026/2027_weekly.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "2a3ba000d0c3c544ccc1236e0cf8be03dcd0f74479a165bc42577ab7b260a8f5",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
+    },
+    {
+      "id": "nm-withholding-rates",
+      "label": "New Mexico Taxation and Revenue: Withholding Tax Rates",
+      "url": "https://www.tax.newmexico.gov/all-nm-taxes/current-historic-tax-rates-overview/withholding-tax-rates/",
+      "type": "html",
+      "keywords": [
+        "withholding",
+        "rate"
+      ],
+      "sha256": "5c84e3c83e426dc78b3f10b9ffd6efc4afe57a1478c8d44f028a6102b3e8e8fa",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
+    },
+    {
+      "id": "sd-individual-taxes",
+      "label": "South Dakota Department of Revenue: Individuals",
+      "url": "https://dor.sd.gov/individuals/taxes/",
+      "type": "html",
+      "keywords": [
+        "income tax",
+        "individual"
+      ],
+      "sha256": "7c5a30447e170b4ae26a21ab5df12e610805a8ada3efc08ec6a69ff725d10a59",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
+    },
+    {
+      "id": "wv-individuals",
+      "label": "West Virginia Tax Division: Individuals",
+      "url": "https://tax.wv.gov/Individuals/Pages/Individuals.aspx",
+      "type": "html",
+      "keywords": [
+        "income tax",
+        "rate"
+      ],
+      "sha256": "eb2eb4ca6f80f38d27107a48147e6785774f10e5982c23657b72af457a819cfc",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
+    },
+    {
+      "id": "nh-interest-dividends",
+      "label": "New Hampshire DRA: Interest and Dividends Tax",
+      "url": "https://www.revenue.nh.gov/taxes-glance/interest-dividends-tax",
+      "type": "html",
+      "keywords": [
+        "interest",
+        "dividends",
+        "tax"
+      ],
+      "sha256": "83ef1db56a958a0779d143bbf30a24d205db7dc5a12f3503a86a7f03d0014403",
+      "baselineAt": "2027-01-01T17:37:37.007Z"
     }
   ],
-  "lastBaselineUpdate": "2027-01-01T12:50:04.717Z"
+  "lastBaselineUpdate": "2027-01-01T17:37:37.007Z"
 }

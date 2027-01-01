@@ -5,7 +5,7 @@ import { SITE } from '../data/site';
 
 <TrustLayout
   title="Privacy Policy | Texas Paycheck Calculator"
-  description="Privacy policy for Texas Paycheck Calculator: calculator inputs stay in your browser, we do not store salary data, and we explain how Google Tag Manager is used."
+  description="Privacy policy for Texas Paycheck Calculator: calculator inputs stay in your browser, saved comparisons and offline cache stay on your device, and we explain how Google Tag Manager is used."
   path="/privacy-policy/"
   h1="Privacy policy"
   lead="Your salary is your business. Our calculator runs entirely in your browser; we do not receive or store the numbers you enter."
@@ -19,7 +19,9 @@ import { SITE } from '../data/site';
     <li>Shared result links put your inputs in the URL itself; anyone with the link can decode them. Share links only with people you trust.</li>
     <li>We do not require an account, email address or payment information, and we do not sell personal information.</li>
     <li>We use Google Tag Manager for measurement tags under Google Consent Mode v2; see “Cookies, analytics and your choices” below.</li>
-    <li>The embeddable widget at <code>/embed/</code> loads no analytics and sends no salary data anywhere.</li>
+    <li>The embeddable widget at <code>/embed/</code> loads no analytics and sends no salary data anywhere; the embed customizer builds the iframe code in your browser and does not store your choices.</li>
+    <li>Saved comparisons are stored only in your browser's local storage; they never leave your device.</li>
+    <li>Offline support uses your browser's service worker cache for pages and assets you visit; it is not used for tracking.</li>
   </ul>
 
   <h2>Information you enter in the calculator</h2>
@@ -27,7 +29,8 @@ import { SITE } from '../data/site';
     Salary, hourly rate, hours, deductions, filing status, W-4 entries and state or local selections are used
     only to calculate your estimate inside your browser. They are not sent to us and are not saved by this
     website. If you reload the page, the inputs reset to the page defaults unless the URL contains a shared
-    result link.
+    result link. Saved state comparisons in compare mode are stored in your browser's local storage as described
+    below; they contain only the comparison summary you choose to save.
   </p>
 
   <h2>Shared result links</h2>
@@ -35,6 +38,23 @@ import { SITE } from '../data/site';
     When you click “Copy link,” the page builds a URL that encodes your calculator inputs. That URL stays on
     your device until you paste or send it somewhere. Anyone who receives the link can open it and see or
     decode the inputs. Do not share a link if it contains information you want to keep private.
+  </p>
+
+  <h2>Saved comparisons and local storage</h2>
+  <p>
+    When you use compare mode and select “Save comparison,” the state comparison summary is stored in your
+    browser's local storage under the key <code>tpc_saved_comparisons_v1</code>. It stays on your device, is not
+    sent to us or any third party, and can be removed with the “Clear saved” button or by clearing site data in
+    your browser. Your cookie consent choice is stored separately under <code>tpc_consent_v1</code>.
+  </p>
+
+  <h2>Offline support and service worker cache</h2>
+  <p>
+    This site can be installed as a progressive web app and uses a service worker (<code>/sw.js</code>) to cache
+    pages, styles, scripts and images you visit in your browser's cache storage so the calculator remains
+    available without a connection. The cache stays on your device, does not contain the salary figures you type
+    into the calculator, and is not used for analytics or advertising. You can remove it in your browser's
+    site-data settings; the offline fallback pages are plain HTML with no analytics.
   </p>
 
   <h2>Cookies, analytics and your choices</h2>

@@ -1,15 +1,47 @@
 {
+  "id": "/",
   "name": "Texas Paycheck Calculator — The Paycheck Desk",
   "short_name": "Paycheck Desk",
-  "description": "Free 2027 paycheck calculators for all 50 states, Washington, D.C. and NYC, plus pay tools and guides.",
+  "description": "Free 2027 paycheck calculators for all 50 states, Washington, D.C. and NYC, plus 21 pay tools, salary comparison pages and guides.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f3eee3",
   "theme_color": "#14181c",
   "lang": "en-US",
+  "categories": ["finance", "business", "productivity"],
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Texas Paycheck Calculator",
+      "short_name": "Texas Paycheck",
+      "description": "Estimate 2027 Texas take-home pay after federal tax and FICA.",
+      "url": "/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "All Calculators",
+      "short_name": "All Calculators",
+      "description": "All 51 state and city paycheck calculators, tools and guides.",
+      "url": "/calculators/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "$60,000 After Taxes",
+      "short_name": "$60k After Taxes",
+      "description": "Compare $60,000 take-home pay across all 50 states and D.C.",
+      "url": "/after-taxes/60000/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Calculadora en Español",
+      "short_name": "Español",
+      "description": "Calculadora de cheque de pago de Texas y los 50 estados.",
+      "url": "/es/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ]
 }

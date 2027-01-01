@@ -1,0 +1,361 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { createDefaultInput } from '../lib/defaults';
+import { calculatePaycheck } from '../lib/tax';
+import { money } from '../lib/format';
+import { SALARY_SPECS, salaryHref, salaryLabel } from '../data/salaryPages';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const es = locale === 'es';
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const path = es ? '/es/despues-de-impuestos/' : '/after-taxes/';
+const pageUrl = `${siteBase}${path}`;
+const ogImage = `/og/${es ? 'es-' : ''}after-taxes-hub.png`;
+
+const cards = SALARY_SPECS.map((spec) => {
+  const result = calculatePaycheck({
+    ...createDefaultInput('TX'),
+    annualSalary: spec.annualSalary,
+    filingStatus: 'single',
+    payFrequency: 'biweekly',
+  });
+  return {
+    href: salaryHref(spec, locale),
+    label: salaryLabel(spec, locale),
+    mode: spec.mode,
+    annualSalary: spec.annualSalary,
+    texasNetAnnual: result.netAnnual,
+    texasNetPerPeriod: result.netPerPeriod,
+  };
+});
+const salaryCards = cards.filter((card) => card.mode === 'salary');
+const hourlyCards = cards.filter((card) => card.mode === 'hourly');
+
+const tools = es
+  ? [
+      { href: '/es/calculadora-de-mudanza/', label: 'Calculadora de mudanza', blurb: 'Compara el pago neto entre dos estados y el salario equivalente.' },
+      { href: '/es/comparar-ofertas-de-trabajo/', label: 'Comparar ofertas de trabajo', blurb: 'Compara dos ofertas por pago neto anual y por cheque.' },
+      { href: '/es/calculadora-de-salario-por-hora/', label: 'Salario por hora', blurb: 'Convierte una tarifa por hora con horas extra a pago anual y neto.' },
+      { href: '/es/calculadora-de-pago-neto-deseado/', label: 'Pago neto deseado', blurb: 'Calcula el salario bruto necesario para tu meta neta.' },
+    ]
+  : [
+      { href: '/relocation-calculator/', label: 'Relocation calculator', blurb: 'Compare take-home pay between two states and the matching salary.' },
+      { href: '/compare-paycheck-offers/', label: 'Compare job offers', blurb: 'Compare two offers by annual and per-paycheck take-home pay.' },
+      { href: '/hourly-to-salary-calculator/', label: 'Hourly to salary', blurb: 'Convert an hourly rate with overtime into annual and net pay.' },
+      { href: '/target-take-home-pay-calculator/', label: 'Target take-home pay', blurb: 'Work backward from a target net paycheck to gross salary.' },
+    ];
+
+const title = es
+  ? 'Salario después de impuestos 2027: compara todos los estados'
+  : 'Salary After Taxes in 2027: Compare Every State';
+const description = es
+  ? 'Páginas de salario después de impuestos para $40,000, $50,000, $60,000, $75,000, $80,000, $100,000, $120,000, $150,000 y tarifas de $15 a $35 por hora en los 50 estados y D.C.'
+  : 'After-tax salary pages for $40,000, $50,000, $60,000, $75,000, $80,000, $100,000, $120,000, $150,000 and $15–$35 hourly rates across all 50 states and D.C.';
+const heading = es
+  ? 'Salario después de impuestos en 2027'
+  : 'Salary after taxes in 2027';
+const lead = es
+  ? 'Elige un salario anual o una tarifa por hora para ver cuánto queda después de impuestos federales, FICA, impuestos estatales y locales en los 50 estados y Washington, D.C.'
+  : 'Pick an annual salary or hourly rate to see how much stays after federal income tax, FICA, and state and local taxes across all 50 states and Washington, D.C.';
+
+const faq = es
+  ? [
+      { q: '¿Cuánto queda de un salario después de impuestos en 2027?', a: 'Depende del estado y del salario. En estados sin impuesto sobre la renta de salarios como Texas, Florida, Nevada, Nuevo Hampshire, Dakota del Sur, Tennessee, Washington, Alaska y Wyoming, solo se descuentan impuesto federal y FICA. En estados con impuesto sobre la renta, impuestos locales y licencias, el pago neto es menor. Elige una página de salario para ver la tabla completa de los 50 estados y D.C.' },
+      { q: '¿Qué salario o tarifa por hora puedo comparar?', a: 'Hay páginas para $40,000, $50,000, $60,000, $75,000, $80,000, $100,000, $120,000 y $150,000 al año, además de tarifas de $15, $20, $25, $30 y $35 por hora a 40 horas semanales. Cada página usa las reglas de 2027 y enlaza a la calculadora completa de cada estado.' },
+    ]
+  : [
+      { q: 'How much of a salary is left after taxes in 2027?', a: 'It depends on the state and the salary. In states without a wage income tax such as Texas, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Washington, Alaska and Wyoming, only federal income tax and FICA are withheld. States with income tax, local taxes and leave programs take more. Pick a salary page to see the full 50-state and D.C. comparison table.' },
+      { q: 'Which salary and hourly pages are available?', a: 'There are pages for $40,000, $50,000, $60,000, $75,000, $80,000, $100,000, $120,000 and $150,000 a year, plus $15, $20, $25, $30 and $35 per hour at 40 hours a week. Each page uses 2027 rules and links to the full calculator for every state.' },
+    ];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: es ? 'es-US' : 'en-US',
+    isPartOf: { '@id': `${siteBase}/#website` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    mainEntity: { '@id': `${pageUrl}#salary-list` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${pageUrl}#salary-list`,
+    name: es ? 'Páginas de salario después de impuestos 2027' : '2027 after-tax salary pages',
+    numberOfItems: cards.length,
+    itemListElement: cards.map((card, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: es ? `${card.label} después de impuestos en 2027` : `${card.label} after taxes in 2027`,
+      url: `${siteBase}${card.href}`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: es ? 'Inicio' : 'Home', item: es ? `${siteBase}/es/` : `${siteBase}/` },
+      { '@type': 'ListItem', position: 2, name: es ? 'Después de impuestos' : 'After taxes', item: pageUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${title} | ${SITE.name}`} description={description} path={path} ogImage={ogImage} locale={locale} schema={schema}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <nav class="crumbs salary-crumbs" aria-label={es ? 'Miga de pan' : 'Breadcrumb'}>
+        <a href={es ? '/es/' : '/'}>{es ? 'Inicio' : 'Home'}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{es ? 'Después de impuestos' : 'After taxes'}</span>
+      </nav>
+      <div class="hero-head">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>{es ? 'La mesa de cheques' : 'The Paycheck Desk'}<span class="eyebrow-sep" aria-hidden="true">/</span>{es ? 'Año fiscal 2027' : 'Tax year 2027'}</p>
+          <h1>{heading}</h1>
+          <p class="hero-lead">{lead}</p>
+        </div>
+        <aside class="hero-figure" aria-label={es ? 'Dato clave' : 'Key fact'}>
+          <span class="hero-figure-kicker">{es ? 'Páginas disponibles' : 'Pages available'}</span>
+          <strong class="hero-figure-value">{cards.length}</strong>
+          <span class="hero-figure-label">{es ? 'salarios y tarifas por hora comparados en los 50 estados y D.C.' : 'salary and hourly pages compared across all 50 states and D.C.'}</span>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-wrap" aria-label={es ? 'Respuesta corta' : 'The short answer'}>
+    <div class="container">
+      <div class="quick-answer">
+        <span class="quick-label">{es ? 'Respuesta corta' : 'The short answer'}</span>
+        <div class="quick-body">
+          <p set:html={es
+            ? 'El pago neto depende del salario y del estado. En Texas, un trabajador soltero que gana <strong>$60,000</strong> recibe aproximadamente <strong>\$50,458 al año</strong> después de impuesto federal y FICA; en un estado con impuesto sobre la renta el resultado es menor. Elige una página abajo para ver la tabla de los 50 estados y D.C.'
+            : 'Take-home pay depends on salary and state. In Texas, a single worker earning <strong>$60,000</strong> takes home about <strong>$50,458 a year</strong> after federal income tax and FICA; a state with income tax leaves less. Pick a page below to see the full 50-state and D.C. table.'} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="container">
+      <div class="salary-hub-block">
+        <h2>{es ? 'Por salario anual' : 'By annual salary'}</h2>
+        <div class="salary-hub-grid">
+          {salaryCards.map((card) => (
+            <a href={card.href} class="salary-hub-card">
+              <span class="salary-hub-kicker">{es ? 'Salario anual' : 'Annual salary'}</span>
+              <strong>{card.label}</strong>
+              <span class="salary-hub-net">{es ? 'Texas neto' : 'Texas take-home'}: {money(card.texasNetAnnual)}/{es ? 'año' : 'yr'}</span>
+              <span class="salary-hub-sub">{money(card.texasNetPerPeriod)} {es ? 'cada 2 semanas' : 'every 2 weeks'}</span>
+              <span class="salary-hub-link">{es ? 'Ver los 50 estados' : 'View all 50 states'} →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="salary-hub-block">
+        <h2>{es ? 'Por tarifa por hora' : 'By hourly rate'}</h2>
+        <div class="salary-hub-grid salary-hub-grid--hourly">
+          {hourlyCards.map((card) => (
+            <a href={card.href} class="salary-hub-card">
+              <span class="salary-hub-kicker">{es ? '40 horas por semana' : '40 hours a week'}</span>
+              <strong>{card.label}</strong>
+              <span class="salary-hub-net">{es ? 'Texas neto' : 'Texas take-home'}: {money(card.texasNetAnnual)}/{es ? 'año' : 'yr'}</span>
+              <span class="salary-hub-sub">{money(card.texasNetPerPeriod)} {es ? 'cada 2 semanas' : 'every 2 weeks'}</span>
+              <span class="salary-hub-link">{es ? 'Ver los 50 estados' : 'View all 50 states'} →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="salary-hub-block">
+        <h2>{es ? 'Herramientas para comparar' : 'Tools for comparing'}</h2>
+        <div class="salary-tool-grid">
+          {tools.map((tool) => (
+            <a href={tool.href} class="salary-tool-card">
+              <strong>{tool.label}</strong>
+              <span>{tool.blurb}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="salary-hub-block" id="faq">
+        <h2>{es ? 'Preguntas frecuentes' : 'Frequently asked questions'}</h2>
+        <div class="faq-list">
+          {faq.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <p class="note">{es ? 'Solo estimaciones educativas, no asesoría fiscal. Los cálculos usan reglas de 2027 y no incluyen deducciones antes de impuestos. Fuentes: Publicación 15-T del IRS (2027), Administración del Seguro Social y departamentos de ingresos estatales.' : 'Educational estimates only, not tax advice. Calculations use 2027 rules with no pre-tax deductions. Sources: IRS Publication 15-T (2027), Social Security Administration and state revenue departments.'}</p>
+    </div>
+  </section>
+
+  <style>
+    .salary-crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .salary-crumbs a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .salary-crumbs a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+    }
+    .salary-crumbs [aria-current='page'] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .hub-section {
+      padding: 26px 0 46px;
+    }
+    .salary-hub-block {
+      margin-bottom: 36px;
+    }
+    .salary-hub-block h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      letter-spacing: -0.02em;
+    }
+    .salary-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .salary-hub-grid--hourly {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .salary-hub-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 16px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      background: var(--card);
+      box-shadow: 4px 4px 0 var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .salary-hub-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .salary-hub-kicker {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .salary-hub-card strong {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .salary-hub-net {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .salary-hub-sub {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+    .salary-hub-link {
+      margin-top: 6px;
+      color: var(--accent-dark);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .salary-tool-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .salary-tool-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 14px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .salary-tool-card:hover {
+      background: var(--white);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .salary-tool-card strong {
+      font-family: var(--font-display);
+      font-size: 1rem;
+    }
+    .salary-tool-card span {
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+    @media (max-width: 980px) {
+      .salary-hub-grid,
+      .salary-hub-grid--hourly,
+      .salary-tool-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 560px) {
+      .salary-hub-grid,
+      .salary-hub-grid--hourly,
+      .salary-tool-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</BaseLayout>

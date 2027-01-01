@@ -1,6 +1,6 @@
 ﻿# Texas Paycheck Calculator
 
-Free, independent **2027 paycheck calculators** for all 50 states and Washington, D.C. (51 state and city calculators, including Texas, Florida, NYC, California, Connecticut, Delaware, Hawaii, Indiana, South Carolina and more), **21 pay planning tools**, **12 salary after-tax comparison pages** and **15 plain-English paycheck guides** - plus a full **Spanish edition** at `/es/` with all 51 localized state/city calculators, 21 Spanish tools, 12 Spanish salary pages, 15 Spanish guides, Spanish trust pages, Spanish Open Graph images and a Spanish embeddable widget with customizer. The site is fully static, installable as a PWA with an offline fallback, privacy-first (all math runs in the browser) and built for GitHub Pages.
+Free, independent **2027 paycheck calculators** for all 50 states and Washington, D.C. (51 state and city calculators, including Texas, Florida, NYC, California, Connecticut, Delaware, Hawaii, Indiana, South Carolina and more), **21 pay planning tools**, **13 salary after-tax comparison pages** and **15 plain-English paycheck guides** - plus a full **Spanish edition** at `/es/` with all 51 localized state/city calculators, 21 Spanish tools, 13 Spanish salary pages, 15 Spanish guides, Spanish trust pages, Spanish Open Graph images and a Spanish embeddable widget with customizer. The site is fully static, installable as a PWA with an offline fallback, privacy-first (all math runs in the browser) and built for GitHub Pages.
 
 - **Live site:** https://texaspaycheckcalculator.github.io/
 - **Repository:** https://github.com/texaspaycheckcalculator/texaspaycheckcalculator.github.io
@@ -93,18 +93,27 @@ Free, independent **2027 paycheck calculators** for all 50 states and Washington
 | `/rsu-tax-calculator/` | Estimate net RSU proceeds after 22% supplemental withholding, FICA and state tax |
 | `/bonus-gross-up-calculator/` | Work backward from a desired net bonus to the required gross bonus |
 
-### Salary after-tax comparison pages (12: 6 EN + 6 ES)
+### Salary after-tax comparison pages (26: 13 EN + 13 ES)
+
+Hub pages: `/after-taxes/` (English) and `/es/despues-de-impuestos/` (Spanish) list every salary page with Texas take-home figures and structured `ItemList` schema.
 
 | English URL | Spanish URL | Salary |
 | --- | --- | --- |
+| `/after-taxes/40000/` | `/es/despues-de-impuestos/40000/` | $40,000/year |
 | `/after-taxes/50000/` | `/es/despues-de-impuestos/50000/` | $50,000/year |
 | `/after-taxes/60000/` | `/es/despues-de-impuestos/60000/` | $60,000/year |
 | `/after-taxes/75000/` | `/es/despues-de-impuestos/75000/` | $75,000/year |
+| `/after-taxes/80000/` | `/es/despues-de-impuestos/80000/` | $80,000/year |
 | `/after-taxes/100000/` | `/es/despues-de-impuestos/100000/` | $100,000/year |
+| `/after-taxes/120000/` | `/es/despues-de-impuestos/120000/` | $120,000/year |
+| `/after-taxes/150000/` | `/es/despues-de-impuestos/150000/` | $150,000/year |
+| `/after-taxes/hourly-15/` | `/es/despues-de-impuestos/hora-15/` | $15/hour (40h/week) |
 | `/after-taxes/hourly-20/` | `/es/despues-de-impuestos/hora-20/` | $20/hour (40h/week) |
 | `/after-taxes/hourly-25/` | `/es/despues-de-impuestos/hora-25/` | $25/hour (40h/week) |
+| `/after-taxes/hourly-30/` | `/es/despues-de-impuestos/hora-30/` | $30/hour (40h/week) |
+| `/after-taxes/hourly-35/` | `/es/despues-de-impuestos/hora-35/` | $35/hour (40h/week) |
 
-Each page ranks all 51 state/city calculators by annual take-home pay, shows per-paycheck amounts, compares four pay schedules in Texas and answers common salary questions with FAQ schema.
+Each page ranks all 51 state/city calculators by annual take-home pay, shows per-paycheck amounts, compares four pay schedules in Texas, links to related scenario tools and salary pages, and publishes `WebPage`, `ItemList`, `FAQPage` and `BreadcrumbList` structured data.
 
 ### Guides and trust pages
 
@@ -122,7 +131,7 @@ Each page ranks all 51 state/city calculators by annual take-home pay, shows per
 - Spanish home `/es/` = **Calculadora de cheque de pago de Texas**, with quick Texas / Florida / NYC tabs and a fully translated calculator UI (labels, state-specific fields, breakdown, result card, warnings, share summary and PNG result card).
 - 50 more Spanish state/city calculators at `/es/calculadora-de-cheque-.../` — all 51 state and city calculators are available in both languages, built from `src/data/es/` with all dollar figures computed by the same 2027 tax engine.
 - Spanish tools hub `/es/herramientas/` and all 21 tools fully localized in UI + page content (`src/components/tools/ToolIslandEs.tsx`, `src/components/tools/ScenarioTool.tsx`, `src/data/es/tools.ts`, `src/data/extraTools.ts`).
-- Spanish salary pages at `/es/despues-de-impuestos/.../` (6 pages) and Spanish guides hub `/es/guias/` with all 15 guides translated/adapted.
+- Spanish salary hub `/es/despues-de-impuestos/` and 13 Spanish salary pages at `/es/despues-de-impuestos/.../`, plus Spanish guides hub `/es/guias/` with all 15 guides translated/adapted.
 - Spanish trust pages: `/es/metodologia/`, `/es/privacidad/`, `/es/contacto/`, `/es/terminos/`, `/es/aviso-legal/`, `/es/actualizaciones/` and `/es/politica-editorial/`.
 - Spanish embeddable widget at `/es/embed/` (`EmbedWidgetEs.tsx`, noindex, no analytics, iframe-friendly).
 - Language switcher (`ES` / `EN`) in the header and mobile menu, `lang="es-US"`, `es_US` Open Graph locale and `hreflang` pairs (`en-US`, `es-US`, `x-default`) generated in `BaseLayout.astro` from the route map in `src/lib/i18n.ts` — including every calculator, tool and guide.
@@ -148,7 +157,8 @@ Each page ranks all 51 state/city calculators by annual take-home pay, shows per
 - Google Tag Manager container `GTM-T4V92LRX` is the only third-party script; direct GA4 tags are not loaded (GA4 runs inside GTM to avoid double counting).
 - **Google Consent Mode v2** defaults `analytics_storage`, `ad_storage`, `ad_user_data` and `ad_personalization` to `denied` before GTM loads. A cookie banner lets visitors accept analytics or reject non-essential storage; the choice is stored in `localStorage` under `tpc_consent_v1` and can be changed from **Cookie settings** in the footer or privacy policy.
 - Interaction events pushed to the data layer contain only generic labels (calculator state, tool name, action name, share/download actions, feedback yes/no) - never salary or deduction amounts.
-- Saved comparisons and consent choices are kept in browser `localStorage` only; the PWA service worker caches same-origin pages and assets for offline use and never sends data anywhere.
+- Saved comparisons and consent choices are kept in browser `localStorage` only; the PWA service worker (`tpc-shell-v2`) precaches seven core pages plus assets and serves offline fallback pages, never sending data anywhere. The privacy policy documents both features in English and Spanish.
+- Internal links connect calculator pages, guides hubs, the salary directory and the salary hub pages to all 13 salary pages and the 8 scenario tools.
 - The `/embed/` widget loads no GTM or analytics scripts.
 - The Google tag `<noscript>` iframe was removed so tracking does not bypass consent when JavaScript is disabled.
 
@@ -205,6 +215,7 @@ src/
     tools/ToolIslandEs.tsx         Tool island switch (Spanish)
     tools/ScenarioTool.tsx         Shared EN/ES UI for the 8 scenario tools
     SalaryLanding.astro            Salary after-tax comparison page template
+    SalaryHub.astro                Salary directory hub (/after-taxes/ and /es/despues-de-impuestos/)
     embed/EmbedCustomizer.tsx      Embed code customizer (state/language/width)
     tools/tools.css                Tool styles
     embed/EmbedWidget.tsx          Embeddable widget island (English)
@@ -220,7 +231,7 @@ src/
     site.ts                        Site metadata, calculator nav, tool/guide nav
     tools.ts                       Tool landing pages + FAQs + content (incl. extraTools)
     guides.ts                      15 paycheck guides + FAQs + content
-    salaryPages.ts                 Salary page specs ($50k/$60k/$75k/$100k, $20/$25 hourly)
+    salaryPages.ts                 Salary page specs ($40k–$150k, $15–$35 hourly; 13 specs)
     extraStatesData.ts             Bilingual data for the 21 newer states/D.C.
     extraStatePages.ts             Builds English pages for the 21 states/D.C.
     extraToolsData.ts / extraTools.ts  Bilingual data and builders for the 8 scenario tools
@@ -260,14 +271,14 @@ src/
     es/                            Spanish home, [slug] state calculators + tools, guias/ hub + guides, herramientas/ hub, buscador, calculadoras, embed/, metodologia, privacidad, contacto, terminos, aviso-legal, actualizaciones, politica-editorial
     embed/index.astro              Embed widget page + embed code
     about/contact/privacy/terms/disclaimer, 404.astro
-    after-taxes/[salary].astro, es/despues-de-impuestos/[salary].astro
+    after-taxes/index.astro, after-taxes/[salary].astro, es/despues-de-impuestos/index.astro, es/despues-de-impuestos/[salary].astro
     sitemap.xml.ts, robots.txt.ts, llms*.txt.ts, search-index.json.ts
 public/
   favicon.svg, icon-192.png, icon-512.png, apple-touch-icon.png, manifest.webmanifest, sw.js, offline.html, es/offline.html, og/*.png, .nojekyll
 tests/
   tax-engine.test.ts
   tools.test.ts
-lighthouserc.json                  Lighthouse CI assertions (11 URLs; a11y/SEO errors >= 0.9)
+lighthouserc.json                  Lighthouse CI assertions (14 URLs; a11y/SEO errors >= 0.9)
 scripts/
   generate-assets.mjs              Icons + EN/ES OG images
   validate-dist.mjs                Static validation (links, schema, consent, hreflang, sitemap)

@@ -38,7 +38,9 @@ export const GET: APIRoute = ({ site }) => {
     ...ES_GUIDES.map((guide) => ({ path: guide.path, priority: '0.7', changefreq: 'monthly' })),
     { path: '/es/herramientas/', priority: '0.7', changefreq: 'monthly' },
     ...ES_TOOLS.map((tool) => ({ path: tool.path, priority: '0.7', changefreq: 'monthly' })),
+    { path: '/after-taxes/', priority: '0.8', changefreq: 'monthly' },
     ...SALARY_SPECS.map((spec) => ({ path: `/after-taxes/${spec.param}/`, priority: '0.6', changefreq: 'monthly' })),
+    { path: '/es/despues-de-impuestos/', priority: '0.8', changefreq: 'monthly' },
     ...SALARY_SPECS.map((spec) => ({ path: `/es/despues-de-impuestos/${spec.esParam}/`, priority: '0.6', changefreq: 'monthly' })),
     ...ES_TRUST_PATHS.map((path) => ({ path, priority: '0.3', changefreq: 'yearly' })),
   ];

@@ -4,6 +4,7 @@ import Calculator from './calculator/Calculator.tsx';
 import { CALCULATORS, SITE, getCalculator } from '../data/site';
 import type { CalculatorPageData } from '../data/types';
 import { buildExamplesTable, buildStateComparisonTable } from '../lib/examples';
+import { SALARY_SPECS, salaryHref, salaryLabel } from '../data/salaryPages';
 import { PAGE_TEXT, getEsCalculator, type Locale } from '../lib/i18n';
 
 interface Props {
@@ -27,6 +28,33 @@ const ogImage =
 const ogImageUrl = `${siteBase}${ogImage}`;
 const homeHref = locale === 'es' ? '/es/' : '/';
 const reviewedLabel = locale === 'es' ? '1 de enero de 2027' : SITE.updatedLabel;
+const salaryHubHref = locale === 'es' ? '/es/despues-de-impuestos/' : '/after-taxes/';
+const salaryLinks = SALARY_SPECS.map((spec) => ({
+  href: salaryHref(spec, locale),
+  label: salaryLabel(spec, locale),
+}));
+const scenarioToolLinks =
+  locale === 'es'
+    ? [
+        { href: '/es/calculadora-de-mudanza/', label: 'Mudanza entre estados' },
+        { href: '/es/comparador-oferta-w2-vs-1099/', label: 'W-2 vs 1099' },
+        { href: '/es/calculadora-roth-vs-401k-tradicional/', label: 'Roth vs 401(k)' },
+        { href: '/es/calculadora-aportacion-empleador-401k/', label: 'Aportación del empleador' },
+        { href: '/es/calculadora-impuestos-varios-estados/', label: 'Trabajo remoto multiestatal' },
+        { href: '/es/revision-de-retencion/', label: 'Revisión de retención' },
+        { href: '/es/calculadora-de-impuestos-rsu/', label: 'Impuestos de RSU' },
+        { href: '/es/calculadora-de-bono-bruto/', label: 'Bono bruto' },
+      ]
+    : [
+        { href: '/relocation-calculator/', label: 'Relocation calculator' },
+        { href: '/w2-vs-1099-offer-calculator/', label: 'W-2 vs 1099 offer' },
+        { href: '/roth-vs-traditional-401k-calculator/', label: 'Roth vs 401(k)' },
+        { href: '/employer-401k-match-calculator/', label: 'Employer 401(k) match' },
+        { href: '/multi-state-remote-tax-calculator/', label: 'Multi-state remote tax' },
+        { href: '/withholding-checkup-calculator/', label: 'Withholding checkup' },
+        { href: '/rsu-tax-calculator/', label: 'RSU tax' },
+        { href: '/bonus-gross-up-calculator/', label: 'Bonus gross-up' },
+      ];
 
 // Build example tables and inject them into section HTML.
 const examplesHtml = page.examples ? buildExamplesTable(page.examples) : '';
@@ -564,6 +592,41 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
           <p class="calc-guides-more">
             <a href={locale === 'es' ? '/es/guias/' : '/guides/'}>{T.guidesAll}</a>
           </p>
+        </section>
+
+        <section class="related-block" aria-labelledby="salary-links-title">
+          <h2 id="salary-links-title">
+            {locale === 'es' ? 'Salario después de impuestos por monto' : 'After-tax pay by salary'}
+          </h2>
+          <p class="link-block-lead">
+            {locale === 'es'
+              ? 'Compara el pago neto en los 50 estados y D.C. para salarios anuales y tarifas por hora comunes.'
+              : 'Compare take-home pay across all 50 states and D.C. for common annual salaries and hourly rates.'}
+          </p>
+          <div class="link-chip-grid">
+            {salaryLinks.map((item) => (
+              <a href={item.href} class="link-chip">{item.label}</a>
+            ))}
+            <a href={salaryHubHref} class="link-chip link-chip--hub">
+              {locale === 'es' ? 'Todos los salarios →' : 'All salary pages →'}
+            </a>
+          </div>
+        </section>
+
+        <section class="related-block" aria-labelledby="scenario-tools-title">
+          <h2 id="scenario-tools-title">
+            {locale === 'es' ? 'Herramientas de escenarios' : 'Scenario planning tools'}
+          </h2>
+          <p class="link-block-lead">
+            {locale === 'es'
+              ? 'Estima mudanzas, ofertas, retiro, trabajo remoto multiestatal, RSU y bonos con reglas de 2027.'
+              : 'Estimate moves, job offers, retirement, multi-state remote work, RSUs and bonuses with 2027 rules.'}
+          </p>
+          <div class="link-chip-grid">
+            {scenarioToolLinks.map((item) => (
+              <a href={item.href} class="link-chip">{item.label}</a>
+            ))}
+          </div>
         </section>
       </article>
 
@@ -1166,6 +1229,43 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
     text-transform: uppercase;
+  }
+
+  .link-block-lead {
+    margin: -6px 0 12px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .link-chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .link-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 5px 11px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .link-chip:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .link-chip--hub {
+    background: var(--accent-soft);
   }
 
   .related-grid {

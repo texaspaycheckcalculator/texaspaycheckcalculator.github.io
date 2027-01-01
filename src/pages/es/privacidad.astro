@@ -4,7 +4,7 @@ import TrustLayout from '../../components/TrustLayout.astro';
 
 <TrustLayout
   title="Política de privacidad | Texas Paycheck Calculator"
-  description="Política de privacidad de Texas Paycheck Calculator: los datos de la calculadora se quedan en tu navegador, explicamos Google Tag Manager, Consent Mode v2 y tus opciones de cookies."
+  description="Política de privacidad de Texas Paycheck Calculator: los datos de la calculadora, las comparaciones guardadas y la caché sin conexión se quedan en tu navegador; explicamos Google Tag Manager, Consent Mode v2 y tus opciones de cookies."
   path="/es/privacidad/"
   h1="Política de privacidad"
   lead="Tu salario es asunto tuyo. Nuestra calculadora funciona completamente en tu navegador; no recibimos ni almacenamos los números que escribes."
@@ -19,7 +19,9 @@ import TrustLayout from '../../components/TrustLayout.astro';
     <li>Los enlaces para compartir resultados ponen tus datos en la propia URL; cualquiera con el enlace puede decodificarlos. Comparte enlaces solo con personas de confianza.</li>
     <li>No pedimos cuenta, correo electrónico ni datos de pago, y no vendemos información personal.</li>
     <li>Usamos Google Tag Manager para etiquetas de medición bajo Google Consent Mode v2; consulta “Cookies, analítica y tus opciones”.</li>
-    <li>La calculadora para incrustar en <code>/embed/</code> no carga analítica ni envía datos de salario.</li>
+    <li>La calculadora para incrustar en <code>/embed/</code> no carga analítica ni envía datos de salario; el personalizador de widgets crea el código iframe en tu navegador y no guarda tus elecciones.</li>
+    <li>Las comparaciones guardadas se almacenan solo en el almacenamiento local de tu navegador; nunca salen de tu dispositivo.</li>
+    <li>El soporte sin conexión usa la caché del service worker del navegador para las páginas y recursos que visitas; no se usa para rastreo.</li>
   </ul>
 
   <h2>Información que escribes en la calculadora</h2>
@@ -27,7 +29,9 @@ import TrustLayout from '../../components/TrustLayout.astro';
     El salario, la tarifa por hora, las horas, las deducciones, el estado civil fiscal, los datos del W-4 y las
     selecciones de estado o ciudad se usan solo para calcular tu estimación dentro de tu navegador. No se envían
     a nosotros ni se guardan en este sitio. Si recargas la página, los datos vuelven a los valores
-    predeterminados salvo que la URL contenga un enlace para compartir.
+    predeterminados salvo que la URL contenga un enlace para compartir. Las comparaciones de estados que guardas
+    en el modo comparar se almacenan en el almacenamiento local de tu navegador como se describe abajo; solo
+    contienen el resumen de comparación que decides guardar.
   </p>
 
   <h2>Enlaces para compartir resultados</h2>
@@ -35,6 +39,24 @@ import TrustLayout from '../../components/TrustLayout.astro';
     Cuando haces clic en “Copiar enlace”, la página crea una URL que codifica los datos de la calculadora. Esa URL
     se queda en tu dispositivo hasta que la pegues o la envíes a algún lugar. Quien reciba el enlace puede abrirlo
     y ver o decodificar los datos. No compartas un enlace si contiene información que quieres mantener privada.
+  </p>
+
+  <h2>Comparaciones guardadas y almacenamiento local</h2>
+  <p>
+    Cuando usas el modo comparar y eliges «Guardar comparación», el resumen de la comparación de estados se
+    guarda en el almacenamiento local de tu navegador con la clave <code>tpc_saved_comparisons_v1</code>.
+    Permanece en tu dispositivo, no se envía a nosotros ni a terceros y puedes borrarlo con el botón «Borrar
+    guardadas» o eliminando los datos del sitio en tu navegador. Tu elección de cookies se guarda por separado
+    en <code>tpc_consent_v1</code>.
+  </p>
+
+  <h2>Soporte sin conexión y caché del service worker</h2>
+  <p>
+    Este sitio se puede instalar como aplicación web progresiva y usa un service worker (<code>/sw.js</code>)
+    para guardar en la caché de tu navegador las páginas, estilos, scripts e imágenes que visitas, de modo que
+    la calculadora siga disponible sin conexión. La caché permanece en tu dispositivo, no contiene los datos de
+    salario que escribes en la calculadora y no se usa para analítica ni publicidad. Puedes eliminarla en la
+    configuración de datos del sitio de tu navegador; las páginas sin conexión son HTML simple sin analítica.
   </p>
 
   <h2>Cookies, analítica y tus opciones</h2>

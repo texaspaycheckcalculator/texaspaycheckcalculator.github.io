@@ -10,6 +10,7 @@ import {
 } from '../lib/i18n';
 import { ES_TOOLS, ES_TOOL_NAV } from '../data/es/tools';
 import { ES_GUIDES } from '../data/es/guides';
+import { SALARY_SPECS, salaryHref, salaryLabel } from '../data/salaryPages';
 
 interface Props {
   locale?: Locale;
@@ -25,8 +26,8 @@ const title = isEs
   ? 'Todas las calculadoras y herramientas 2027 | The Paycheck Desk'
   : 'All Paycheck Calculators, Tools & Guides 2027 | The Paycheck Desk';
 const description = isEs
-  ? 'Directorio completo: 51 calculadoras de cheque de pago por estado y ciudad (los 50 estados y D.C.), 21 herramientas de pago y 15 guías en español para 2027.'
-  : 'Full directory: 51 state and city paycheck calculators (all 50 states and D.C.), 21 pay planning tools and 15 paycheck guides for 2027.';
+  ? 'Directorio completo: 51 calculadoras de cheque de pago por estado y ciudad (los 50 estados y D.C.), 13 páginas de salario, 21 herramientas de pago y 15 guías en español para 2027.'
+  : 'Full directory: 51 state and city paycheck calculators (all 50 states and D.C.), 13 salary after-tax pages, 21 pay planning tools and 15 paycheck guides for 2027.';
 
 const calculators = isEs
   ? ES_CALCULATORS.map((item) => ({
@@ -79,6 +80,16 @@ const guides = isEs
       };
     });
 
+const salaryLocale = isEs ? 'es' : 'en';
+const salaries = SALARY_SPECS.map((spec) => ({
+  href: salaryHref(spec, salaryLocale),
+  badge: spec.mode === 'hourly' ? (isEs ? 'HORA' : 'HOURLY') : isEs ? 'SALARIO' : 'SALARY',
+  title: isEs ? `${spec.labelEs} después de impuestos` : `${spec.label} after taxes`,
+  blurb: isEs
+    ? `Pago neto en los 50 estados y D.C. para ${spec.labelEs} con reglas de 2027.`
+    : `Take-home pay across all 50 states and D.C. on ${spec.label} with 2027 rules.`,
+}));
+
 const labels = isEs
   ? {
       home: 'Inicio',
@@ -86,12 +97,14 @@ const labels = isEs
       eyebrow: 'Directorio',
       h1: 'Todas las calculadoras,',
       h1Em: 'herramientas y guías.',
-      lead: 'Cada calculadora y herramienta de 2027 en un solo lugar: 51 sistemas estatales y de ciudad (los 50 estados y D.C.), 21 herramientas de planificación y 15 guías claras en español.',
+      lead: 'Cada calculadora y herramienta de 2027 en un solo lugar: 51 sistemas estatales y de ciudad (los 50 estados y D.C.), 13 páginas de salario, 21 herramientas de planificación y 15 guías claras en español.',
       calculators: 'Calculadoras de cheque de pago',
+      salaries: 'Salario después de impuestos',
       tools: 'Herramientas de pago',
       guides: 'Guías de cheque de pago',
       open: 'Abrir',
       calcCount: (n: number) => `${n} calculadoras`,
+      salaryCount: (n: number) => `${n} páginas de salario`,
       toolCount: (n: number) => `${n} herramientas`,
       guideCount: (n: number) => `${n} guías`,
     }
@@ -101,12 +114,14 @@ const labels = isEs
       eyebrow: 'Directory',
       h1: 'Every calculator, tool',
       h1Em: 'and guide.',
-      lead: 'Every 2027 paycheck calculator, planning tool and plain-English guide in one place: 51 state and city systems (all 50 states and D.C.), 21 tools and 15 guides.',
+      lead: 'Every 2027 paycheck calculator, planning tool and plain-English guide in one place: 51 state and city systems (all 50 states and D.C.), 13 salary pages, 21 tools and 15 guides.',
       calculators: 'Paycheck calculators',
+      salaries: 'Salary after taxes',
       tools: 'Pay tools',
       guides: 'Paycheck guides',
       open: 'Open',
       calcCount: (n: number) => `${n} calculators`,
+      salaryCount: (n: number) => `${n} salary pages`,
       toolCount: (n: number) => `${n} tools`,
       guideCount: (n: number) => `${n} guides`,
     };
@@ -127,7 +142,7 @@ const schema = [
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: [...calculators, ...tools, ...guides].map((item, index) => ({
+          itemListElement: [...calculators, ...salaries, ...tools, ...guides].map((item, index) => ({
             '@type': 'ListItem',
             position: index + 1,
             name: item.title,
@@ -175,6 +190,23 @@ const schema = [
       </div>
       <div class="idx-grid">
         {calculators.map((item) => (
+          <a href={item.href} class="idx-card">
+            <span class="idx-badge">{item.badge}</span>
+            <span class="idx-copy">
+              <strong>{item.title}</strong>
+              {item.blurb && <span>{item.blurb}</span>}
+            </span>
+            <span class="idx-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="idx-head">
+        <h2>{labels.salaries}</h2>
+        <span>{labels.salaryCount(salaries.length)}</span>
+      </div>
+      <div class="idx-grid">
+        {salaries.map((item) => (
           <a href={item.href} class="idx-card">
             <span class="idx-badge">{item.badge}</span>
             <span class="idx-copy">

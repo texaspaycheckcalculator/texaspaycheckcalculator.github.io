@@ -4,7 +4,7 @@ import { CALCULATORS, SITE } from '../data/site';
 import { createDefaultInput } from '../lib/defaults';
 import { calculatePaycheck, type PayFrequency, type StateKey } from '../lib/tax';
 import { money, money0 } from '../lib/format';
-import type { SalarySpec } from '../data/salaryPages';
+import { SALARY_SPECS, salaryHref, salaryLabel, type SalarySpec } from '../data/salaryPages';
 import type { Locale } from '../lib/i18n';
 
 interface Props {
@@ -129,6 +129,29 @@ const freqLabel = (f: PayFrequency) =>
     ? { weekly: 'Semanal', biweekly: 'Cada 2 semanas', semimonthly: 'Dos veces al mes', monthly: 'Mensual' }[f]
     : { weekly: 'Weekly', biweekly: 'Every 2 weeks', semimonthly: 'Twice a month', monthly: 'Monthly' }[f];
 
+const salaryHub = es ? '/es/despues-de-impuestos/' : '/after-taxes/';
+const otherSalaries = SALARY_SPECS.filter((item) => item.param !== spec.param).map((item) => ({
+  href: salaryHref(item, locale),
+  label: salaryLabel(item, locale),
+}));
+const relatedTools = es
+  ? [
+      { href: '/es/calculadora-de-mudanza/', label: 'Calculadora de mudanza', badge: 'MUDANZA', blurb: 'Compara el pago neto entre dos estados y el salario necesario para igualarlo.' },
+      { href: '/es/comparar-ofertas-de-trabajo/', label: 'Comparar ofertas de trabajo', badge: 'OFERTAS', blurb: 'Compara dos ofertas de salario y estado por pago neto anual.' },
+      { href: '/es/calculadora-de-salario-por-hora/', label: 'Calculadora de salario por hora', badge: 'HORA', blurb: 'Convierte una tarifa por hora con horas extra a pago semanal, mensual y anual.' },
+      { href: '/es/calculadora-de-pago-neto-deseado/', label: 'Pago neto deseado', badge: 'META', blurb: 'Calcula el salario bruto necesario para llegar a un pago neto meta.' },
+      { href: '/es/calculadora-de-401k/', label: 'Calculadora de 401(k)', badge: '401(K)', blurb: 'Mira cuánto baja tu pago neto y cuánto ahorras en impuestos con el 401(k).' },
+      { href: '/es/calculadora-de-bono-bruto/', label: 'Calculadora de bono bruto', badge: 'BONO', blurb: 'Calcula el bono bruto necesario para recibir un bono neto específico.' },
+    ]
+  : [
+      { href: '/relocation-calculator/', label: 'Relocation calculator', badge: 'MOVE', blurb: 'Compare take-home pay between two states and the salary needed to match it.' },
+      { href: '/compare-paycheck-offers/', label: 'Compare job offers', badge: 'OFFERS', blurb: 'Compare two salary and state offers by annual take-home pay.' },
+      { href: '/hourly-to-salary-calculator/', label: 'Hourly to salary calculator', badge: 'HOURLY', blurb: 'Convert an hourly rate with overtime into weekly, monthly and annual pay.' },
+      { href: '/target-take-home-pay-calculator/', label: 'Target take-home pay', badge: 'TARGET', blurb: 'Work backward from a desired net paycheck to the gross salary required.' },
+      { href: '/401k-calculator/', label: '401(k) calculator', badge: '401(K)', blurb: 'See how a 401(k) deferral changes take-home pay and tax savings.' },
+      { href: '/bonus-gross-up-calculator/', label: 'Bonus gross-up calculator', badge: 'BONUS', blurb: 'Work backward from the net bonus you want to the gross bonus required.' },
+    ];
+
 const title = es
   ? `${spec.labelEs} después de impuestos 2027 – Todos los estados comparados`
   : `${spec.label} After Taxes in 2027 – Every State Compared`;
@@ -166,9 +189,13 @@ const faqRate = es
 const faqState = es
   ? { q: '¿Qué estado deja más pago neto?', a: `Los estados sin impuesto sobre la renta de salarios —como Texas, Florida, Nevada, Tennessee, Washington, Alaska, Nuevo Hampshire, Dakota del Sur y Wyoming— suelen dejar el mayor pago neto. En esta tabla, ${best.name} encabeza con ${money(best.netAnnual)} al año para ${spec.labelEs}.` }
   : { q: 'Which state leaves the most take-home pay?', a: `States without a wage income tax — such as Texas, Florida, Nevada, Tennessee, Washington, Alaska, New Hampshire, South Dakota and Wyoming — generally leave the most take-home pay. In this table, ${best.name} leads at ${money(best.netAnnual)} a year for ${spec.label}.` };
-const faqHourly = es
-  ? { q: '¿Cómo se calcula el pago neto por hora?', a: `Multiplicamos ${spec.labelEs} por 40 horas semanales y 52 semanas para obtener el salario bruto anual de ${money(annualSalary)}, y luego aplicamos las reglas federales y estatales de 2027. No se incluyen horas extra ni deducciones antes de impuestos.` }
-  : { q: 'How is hourly take-home pay calculated?', a: `We multiply ${spec.label} by 40 hours a week and 52 weeks to get ${money(annualSalary)} of annual gross pay, then apply 2027 federal and state rules. No overtime or pre-tax deductions are included.` };
+const faqHourly = spec.mode === 'hourly'
+  ? es
+    ? { q: '¿Cómo se calcula el pago neto por hora?', a: `Multiplicamos ${spec.labelEs} por 40 horas semanales y 52 semanas para obtener el salario bruto anual de ${money(annualSalary)}, y luego aplicamos las reglas federales y estatales de 2027. No se incluyen horas extra ni deducciones antes de impuestos.` }
+    : { q: 'How is hourly take-home pay calculated?', a: `We multiply ${spec.label} by 40 hours a week and 52 weeks to get ${money(annualSalary)} of annual gross pay, then apply 2027 federal and state rules. No overtime or pre-tax deductions are included.` }
+  : es
+    ? { q: '¿Cómo se calcula este pago neto anual?', a: `Aplicamos las reglas federales y estatales de 2027 al salario anual de ${money(annualSalary)}: impuesto federal de la Publicación 15-T del IRS, Seguro Social al 6.2% hasta $192,300, Medicare al 1.45%, impuesto estatal sobre la renta, impuestos locales y contribuciones de licencia cuando aplican. No se incluyen deducciones antes de impuestos.` }
+    : { q: 'How is this annual take-home pay calculated?', a: `We apply 2027 federal and state rules to the ${money(annualSalary)} annual salary: federal income tax from IRS Publication 15-T, Social Security at 6.2% up to $192,300, Medicare at 1.45%, state income tax, local taxes and leave contributions where applicable. No pre-tax deductions are included.` };
 const faq = [faqRate, faqState, faqHourly];
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -191,6 +218,21 @@ const schema = [
     inLanguage: es ? 'es-US' : 'en-US',
     isPartOf: { '@id': `${siteBase}/#website` },
     breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    mainEntity: { '@id': `${pageUrl}#states` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${pageUrl}#states`,
+    name: es ? `Pago neto de ${spec.labelEs} por estado en 2027` : `${spec.label} take-home pay by state in 2027`,
+    numberOfItems: sorted.length,
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    itemListElement: sorted.map((row, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: row.name,
+      url: `${siteBase}${row.href}`,
+    })),
   },
   faqSchema,
   {
@@ -209,6 +251,13 @@ const schema = [
 <BaseLayout title={`${title} | ${SITE.name}`} description={description} path={path} ogImage={ogImage} locale={locale} schema={schema}>
     <section class="hero">
       <div class="container hero-inner">
+        <nav class="crumbs salary-crumbs" aria-label={es ? 'Miga de pan' : 'Breadcrumb'}>
+          <a href={es ? '/es/' : '/'}>{es ? 'Inicio' : 'Home'}</a>
+          <span aria-hidden="true">/</span>
+          <a href={salaryHub}>{es ? 'Después de impuestos' : 'After taxes'}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{spec.labelEs}</span>
+        </nav>
         <div class="hero-head">
           <div class="hero-copy">
             <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>{es ? 'La mesa de cheques' : 'The Paycheck Desk'}<span class="eyebrow-sep" aria-hidden="true">/</span>{es ? 'Año fiscal 2027' : 'Tax year 2027'}</p>
@@ -268,6 +317,21 @@ const schema = [
             </div>
           </section>
 
+          <section class="guide-block" id="salaries">
+            <h2>{es ? 'Otros salarios después de impuestos' : 'Other salaries after taxes'}</h2>
+            <div class="prose">
+              <p>{es ? 'Compara cuánto queda después de impuestos en los 50 estados y D.C. para otros salarios y tarifas por hora, o abre el directorio completo.' : 'Compare take-home pay across all 50 states and D.C. for other salaries and hourly rates, or open the full directory.'}</p>
+              <div class="salary-chips">
+                {otherSalaries.map((item) => (
+                  <a href={item.href} class="salary-chip">{item.label}</a>
+                ))}
+                <a href={salaryHub} class="salary-chip salary-chip--hub">
+                  {es ? 'Todos los salarios →' : 'All salary pages →'}
+                </a>
+              </div>
+            </div>
+          </section>
+
           <section class="guide-block" id="faq">
             <h2>{es ? 'Preguntas frecuentes' : 'Frequently asked questions'}</h2>
             <div class="faq-list">
@@ -280,8 +344,127 @@ const schema = [
             </div>
           </section>
 
+          <section class="guide-block" id="tools">
+            <h2>{es ? 'Herramientas para comparar y planificar' : 'Tools to compare and plan'}</h2>
+            <div class="prose">
+              <p>{es ? 'Usa estas calculadoras gratuitas para comparar ofertas, planificar una mudanza, convertir salario por hora y estimar el efecto de un 401(k) o un bono.' : 'Use these free calculators to compare offers, plan a move, convert hourly pay and estimate the effect of a 401(k) or bonus.'}</p>
+              <div class="salary-tool-grid">
+                {relatedTools.map((tool) => (
+                  <a href={tool.href} class="salary-tool-card">
+                    <span class="salary-tool-badge">{tool.badge}</span>
+                    <strong>{tool.label}</strong>
+                    <span>{tool.blurb}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+
           <p class="note">{es ? 'Solo estimaciones educativas, no asesoría fiscal. Fuentes: Publicación 15-T del IRS (2027), Administración del Seguro Social y departamentos de ingresos estatales.' : 'Educational estimates only, not tax advice. Sources: IRS Publication 15-T (2027), Social Security Administration and state revenue departments.'}</p>
         </article>
       </div>
     </section>
+
+    <style>
+      .salary-crumbs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 18px;
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .salary-crumbs a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .salary-crumbs a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+      }
+      .salary-crumbs [aria-current='page'] {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .salary-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .salary-chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 5px 11px;
+        border: 1.5px solid var(--ink);
+        border-radius: 2px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .salary-chip:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .salary-chip--hub {
+        background: var(--accent-soft);
+      }
+      .salary-tool-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .salary-tool-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 12px;
+        border: 1.5px solid var(--ink);
+        border-radius: 2px;
+        background: var(--paper);
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .salary-tool-card:hover {
+        background: var(--white);
+        box-shadow: 4px 4px 0 var(--ink);
+        transform: translate(-1px, -1px);
+      }
+      .salary-tool-badge {
+        align-self: flex-start;
+        padding: 3px 6px;
+        border: 1px solid var(--ink);
+        background: var(--accent-soft);
+        font-family: var(--font-mono);
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+      .salary-tool-card strong {
+        font-family: var(--font-display);
+        font-size: 0.98rem;
+        line-height: 1.2;
+      }
+      .salary-tool-card > span:last-child {
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.45;
+      }
+      @media (max-width: 760px) {
+        .salary-tool-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
 </BaseLayout>

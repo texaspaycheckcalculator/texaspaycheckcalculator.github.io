@@ -365,17 +365,26 @@ for (const [slug, badge, l1, l2, s1, s2, esL1, esL2a, esL2b, esS1, esS2] of NEW_
 }
 
 const SALARY_OG = [
+  ['40000', '$40,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$40,000 después de impuestos', 'Todos los estados'],
   ['50000', '$50,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$50,000 después de impuestos', 'Todos los estados'],
   ['60000', '$60,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$60,000 después de impuestos', 'Todos los estados'],
   ['75000', '$75,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$75,000 después de impuestos', 'Todos los estados'],
+  ['80000', '$80,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$80,000 después de impuestos', 'Todos los estados'],
   ['100000', '$100,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$100,000 después de impuestos', 'Todos los estados'],
+  ['120000', '$120,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$120,000 después de impuestos', 'Todos los estados'],
+  ['150000', '$150,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$150,000 después de impuestos', 'Todos los estados'],
+  ['hourly-15', '$15/Hour After Taxes', 'Every State Compared', 'Annual take-home at 40 hours a week', 'across all 50 states and D.C.', '$15/hora después de impuestos', 'Todos los estados'],
   ['hourly-20', '$20/Hour After Taxes', 'Every State Compared', 'Annual take-home at 40 hours a week', 'across all 50 states and D.C.', '$20/hora después de impuestos', 'Todos los estados'],
   ['hourly-25', '$25/Hour After Taxes', 'Every State Compared', 'Annual take-home at 40 hours a week', 'across all 50 states and D.C.', '$25/hora después de impuestos', 'Todos los estados'],
+  ['hourly-30', '$30/Hour After Taxes', 'Every State Compared', 'Annual take-home at 40 hours a week', 'across all 50 states and D.C.', '$30/hora después de impuestos', 'Todos los estados'],
+  ['hourly-35', '$35/Hour After Taxes', 'Every State Compared', 'Annual take-home at 40 hours a week', 'across all 50 states and D.C.', '$35/hora después de impuestos', 'Todos los estados'],
 ];
 for (const [slug, l1, l2, s1, s2, esL1, esL2] of SALARY_OG) {
   OG_PAGES.push({ file: `after-taxes-${slug}.png`, badge: '2027', line1: l1, line2: l2, sub1: s1, sub2: s2, keep: '50+DC', keepLabel: 'states in one comparison table', meta: 'Salary / 2027' });
   ES_OG_PAGES.push({ file: `es-after-taxes-${slug}.png`, badge: '2027', locale: 'es', line1: esL1, line2: esL2, sub1: 'Pago neto en los 50 estados', sub2: 'y D.C. con reglas de 2027.', keep: '50+DC', keepLabel: 'estados en una tabla comparativa', meta: 'Salario / 2027' });
 }
+OG_PAGES.push({ file: 'after-taxes-hub.png', badge: '2027', line1: 'Salary After Taxes', line2: 'Every State Compared', sub1: 'Salary and hourly pages from $15/hr', sub2: 'to $150,000 across all 50 states and D.C.', keep: '13', keepLabel: 'salary and hourly pages for 2027', meta: 'Salary / 2027' });
+ES_OG_PAGES.push({ file: 'es-after-taxes-hub.png', badge: '2027', locale: 'es', line1: 'Salario después de impuestos', line2: 'Todos los estados', sub1: 'Páginas por salario y tarifa por hora', sub2: 'de $15/hora a $150,000 en 2027.', keep: '13', keepLabel: 'páginas de salario y por hora', meta: 'Salario / 2027' });
 
 for (const page of [...OG_PAGES, ...EXTRA_OG_PAGES, ...ES_OG_PAGES]) {
   const svg = ogSvg(page);

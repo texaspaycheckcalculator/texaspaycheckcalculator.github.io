@@ -330,6 +330,17 @@ try {
 
     await page.goto(`${base}/es/privacidad/`, { waitUntil: 'domcontentloaded' });
     check((await page.locator('h1').innerText()) === 'Política de privacidad', 'Spanish privacy h1 mismatch');
+    const esPrivacy = await page.locator('.trust-card').innerText();
+    check(
+      esPrivacy.includes('tpc_saved_comparisons_v1') && esPrivacy.includes('/sw.js') && esPrivacy.includes('service worker'),
+      'Spanish privacy policy missing saved comparisons or service worker disclosure',
+    );
+    await page.goto(`${base}/privacy-policy/`, { waitUntil: 'domcontentloaded' });
+    const enPrivacy = await page.locator('.trust-card').innerText();
+    check(
+      enPrivacy.includes('tpc_saved_comparisons_v1') && enPrivacy.includes('/sw.js') && enPrivacy.includes('service worker'),
+      'English privacy policy missing saved comparisons or service worker disclosure',
+    );
     await page.goto(`${base}/es/metodologia/`, { waitUntil: 'domcontentloaded' });
     check((await page.locator('h1').innerText()) === 'Sobre y metodología', 'Spanish methodology h1 mismatch');
     await page.goto(`${base}/es/contacto/`, { waitUntil: 'domcontentloaded' });
@@ -627,16 +638,29 @@ try {
   {
     const { context, page } = await newPage();
     for (const [path, heading] of [
+      ['/after-taxes/40000/', '$40,000 After Taxes'],
       ['/after-taxes/50000/', '$50,000 After Taxes'],
       ['/after-taxes/60000/', '$60,000 After Taxes'],
       ['/after-taxes/75000/', '$75,000 After Taxes'],
+      ['/after-taxes/80000/', '$80,000 After Taxes'],
       ['/after-taxes/100000/', '$100,000 After Taxes'],
+      ['/after-taxes/120000/', '$120,000 After Taxes'],
+      ['/after-taxes/150000/', '$150,000 After Taxes'],
+      ['/after-taxes/hourly-15/', '$15/hour After Taxes'],
       ['/after-taxes/hourly-20/', '$20/hour After Taxes'],
       ['/after-taxes/hourly-25/', '$25/hour After Taxes'],
+      ['/after-taxes/hourly-30/', '$30/hour After Taxes'],
+      ['/after-taxes/hourly-35/', '$35/hour After Taxes'],
+      ['/es/despues-de-impuestos/40000/', '$40,000 después de impuestos'],
       ['/es/despues-de-impuestos/50000/', '$50,000 después de impuestos'],
+      ['/es/despues-de-impuestos/80000/', '$80,000 después de impuestos'],
       ['/es/despues-de-impuestos/100000/', '$100,000 después de impuestos'],
+      ['/es/despues-de-impuestos/150000/', '$150,000 después de impuestos'],
+      ['/es/despues-de-impuestos/hora-15/', '$15/hora después de impuestos'],
       ['/es/despues-de-impuestos/hora-20/', '$20/hora después de impuestos'],
       ['/es/despues-de-impuestos/hora-25/', '$25/hora después de impuestos'],
+      ['/es/despues-de-impuestos/hora-30/', '$30/hora después de impuestos'],
+      ['/es/despues-de-impuestos/hora-35/', '$35/hora después de impuestos'],
     ]) {
       await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
       const h1 = await page.locator('h1').innerText();
@@ -645,6 +669,9 @@ try {
       check(rows === 51, `${path}: expected 51 state rows, got ${rows}`);
       const scheduleRows = await page.locator('#schedule tbody tr').count();
       check(scheduleRows === 4, `${path}: expected 4 pay-schedule rows, got ${scheduleRows}`);
+      check((await page.locator('#salaries .salary-chip').count()) === 13, `${path}: expected 13 salary chips`);
+      check((await page.locator('#tools .salary-tool-card').count()) === 6, `${path}: expected 6 related tool cards`);
+      check((await page.locator('.salary-crumbs a').count()) === 2, `${path}: visible salary breadcrumb missing`);
     }
     await page.goto(`${base}/after-taxes/60000/`, { waitUntil: 'domcontentloaded' });
     check(
@@ -656,6 +683,25 @@ try {
       (await page.locator('#by-state tbody a').first().getAttribute('href'))?.startsWith('/'),
       'Salary table state link missing',
     );
+    const salaryLd = await page.locator('script[type="application/ld+json"]').evaluateAll((els) => els.map((el) => JSON.parse(el.textContent || '{}')));
+    const salaryList = salaryLd.find((item) => item?.['@type'] === 'ItemList');
+    check(salaryList?.numberOfItems === 51 && salaryList?.itemListElement?.length === 51, 'Salary page ItemList schema mismatch');
+    check(salaryLd.some((item) => item?.['@type'] === 'FAQPage'), 'Salary page FAQPage schema missing');
+
+    for (const [path, heading, count] of [
+      ['/after-taxes/', 'Salary after taxes in 2027', 13],
+      ['/es/despues-de-impuestos/', 'Salario después de impuestos en 2027', 13],
+    ]) {
+      await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
+      check((await page.locator('h1').innerText()).includes(heading), `${path}: hub h1 mismatch`);
+      check((await page.locator('.salary-hub-card').count()) === count, `${path}: expected ${count} salary hub cards`);
+      check((await page.locator('.salary-tool-card').count()) === 4, `${path}: expected 4 salary hub tool cards`);
+      check((await page.locator('.salary-crumbs a').count()) === 1, `${path}: hub breadcrumb missing`);
+    }
+    await page.goto(`${base}/after-taxes/`, { waitUntil: 'domcontentloaded' });
+    await page.locator('.salary-hub-card').first().click();
+    await page.waitForURL('**/after-taxes/40000/');
+    check((await page.locator('h1').innerText()).includes('$40,000'), 'Salary hub link did not open $40,000 page');
     await context.close();
   }
 
@@ -704,13 +750,28 @@ try {
     const manifestResponse = await page.request.get(`${base}/manifest.webmanifest`);
     check(manifestResponse.ok(), 'manifest.webmanifest not served');
     const manifest = await manifestResponse.json();
-    check(manifest.name && manifest.start_url === '/' && manifest.icons?.length === 2, 'Manifest content mismatch');
+    check(
+      manifest.name && manifest.start_url === '/' && manifest.icons?.length === 2 && manifest.shortcuts?.length === 4,
+      'Manifest content mismatch',
+    );
+    check(
+      manifest.shortcuts?.some((item) => item.url === '/after-taxes/60000/') &&
+        manifest.shortcuts?.some((item) => item.url === '/es/'),
+      'Manifest shortcuts missing salary or Spanish entry',
+    );
     for (const icon of manifest.icons) {
       const res = await page.request.get(`${base}${icon.src}`);
       check(res.ok(), `Manifest icon missing: ${icon.src}`);
     }
     const swResponse = await page.request.get(`${base}/sw.js`);
-    check(swResponse.ok() && (await swResponse.text()).includes('tpc-shell-v1'), 'Service worker missing or invalid');
+    const swText = await swResponse.text();
+    check(
+      swResponse.ok() &&
+        swText.includes('tpc-shell-v2') &&
+        swText.includes("'/after-taxes/'") &&
+        swText.includes("'/es/despues-de-impuestos/'"),
+      'Service worker missing or invalid',
+    );
     for (const offline of ['/offline.html', '/es/offline.html']) {
       const res = await page.request.get(`${base}${offline}`);
       check(res.ok(), `Offline page missing: ${offline}`);
@@ -719,18 +780,43 @@ try {
       if (!('serviceWorker' in navigator)) return false;
       const result = await Promise.race([
         navigator.serviceWorker.ready,
-        new Promise((resolve) => setTimeout(() => resolve(null), 4000)),
+        new Promise((resolve) => setTimeout(() => resolve(null), 8000)),
       ]);
       return Boolean(result);
     });
     check(swRegistered, 'Service worker did not register');
+    await page.waitForTimeout(300);
+    try {
+      await context.setOffline(true);
+      await page.goto(`${base}/not-cached-offline-test/`, { waitUntil: 'domcontentloaded', timeout: 8000 });
+      check((await page.locator('h1').innerText()).includes("You're offline"), 'Offline fallback page did not load');
+    } catch (error) {
+      check(false, `Offline fallback navigation failed: ${error.message}`);
+    } finally {
+      await context.setOffline(false);
+    }
+    const esOffline = await newPage();
+    try {
+      await esOffline.page.goto(`${base}/es/`, { waitUntil: 'load' });
+      await esOffline.page.evaluate(async () => {
+        if ('serviceWorker' in navigator) await navigator.serviceWorker.ready;
+      });
+      await esOffline.context.setOffline(true);
+      await esOffline.page.goto(`${base}/es/no-cacheado-prueba/`, { waitUntil: 'domcontentloaded', timeout: 8000 });
+      check((await esOffline.page.locator('h1').innerText()).includes('sin conexión') || (await esOffline.page.locator('h1').innerText()).includes('Estás sin conexión'), 'Spanish offline fallback page did not load');
+    } catch (error) {
+      check(false, `Spanish offline fallback navigation failed: ${error.message}`);
+    } finally {
+      await esOffline.context.setOffline(false);
+      await esOffline.context.close();
+    }
     await context.close();
   }
 
   /* 6. Mobile layout: no horizontal overflow, mobile nav works */
   {
     const { context, page } = await newPage({ width: 390, height: 844 });
-    for (const path of ['/', '/connecticut-paycheck-calculator/', '/south-carolina-paycheck-calculator/', '/alabama-paycheck-calculator/', '/wyoming-paycheck-calculator/', '/delaware-paycheck-calculator/', '/bonus-tax-calculator/', '/relocation-calculator/', '/bonus-gross-up-calculator/', '/after-taxes/60000/', '/es/despues-de-impuestos/hora-20/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/guides/w2-vs-1099-taxes/', '/privacy-policy/', '/calculators/', '/search/', '/updates/', '/editorial-policy/', '/embed/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/guias/texas-vs-florida-vs-nyc-comparacion/', '/es/guias/hsa-vs-fsa-2027/', '/es/herramientas/', '/es/calculadora-de-bonos/', '/es/calculadora-de-pago-neto-deseado/', '/es/calculadora-de-mudanza/', '/es/calculadora-de-cheque-maryland/', '/es/calculadora-de-cheque-indiana/', '/es/calculadora-de-cheque-carolina-del-sur/', '/es/calculadora-de-cheque-wyoming/', '/es/privacidad/', '/es/embed/', '/es/calculadoras/', '/es/buscar/', '/es/actualizaciones/', '/es/politica-editorial/']) {
+    for (const path of ['/', '/connecticut-paycheck-calculator/', '/south-carolina-paycheck-calculator/', '/alabama-paycheck-calculator/', '/wyoming-paycheck-calculator/', '/delaware-paycheck-calculator/', '/bonus-tax-calculator/', '/relocation-calculator/', '/bonus-gross-up-calculator/', '/after-taxes/', '/after-taxes/60000/', '/after-taxes/150000/', '/after-taxes/hourly-35/', '/es/despues-de-impuestos/', '/es/despues-de-impuestos/hora-20/', '/es/despues-de-impuestos/hora-35/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/guides/w2-vs-1099-taxes/', '/privacy-policy/', '/calculators/', '/search/', '/updates/', '/editorial-policy/', '/embed/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/guias/texas-vs-florida-vs-nyc-comparacion/', '/es/guias/hsa-vs-fsa-2027/', '/es/herramientas/', '/es/calculadora-de-bonos/', '/es/calculadora-de-pago-neto-deseado/', '/es/calculadora-de-mudanza/', '/es/calculadora-de-cheque-maryland/', '/es/calculadora-de-cheque-indiana/', '/es/calculadora-de-cheque-carolina-del-sur/', '/es/calculadora-de-cheque-wyoming/', '/es/privacidad/', '/es/embed/', '/es/calculadoras/', '/es/buscar/', '/es/actualizaciones/', '/es/politica-editorial/']) {
       await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(150);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);

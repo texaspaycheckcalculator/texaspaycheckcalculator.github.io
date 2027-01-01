@@ -291,14 +291,27 @@ const EXPECTED_ROUTES = [
   'rsu-tax-calculator/index.html',
   'bonus-gross-up-calculator/index.html',
   'es/calculadora-de-mudanza/index.html',
+  'after-taxes/index.html',
+  'after-taxes/40000/index.html',
   'after-taxes/50000/index.html',
   'after-taxes/60000/index.html',
   'after-taxes/75000/index.html',
+  'after-taxes/80000/index.html',
   'after-taxes/100000/index.html',
+  'after-taxes/120000/index.html',
+  'after-taxes/150000/index.html',
+  'after-taxes/hourly-15/index.html',
   'after-taxes/hourly-20/index.html',
   'after-taxes/hourly-25/index.html',
+  'after-taxes/hourly-30/index.html',
+  'after-taxes/hourly-35/index.html',
+  'es/despues-de-impuestos/index.html',
+  'es/despues-de-impuestos/40000/index.html',
   'es/despues-de-impuestos/50000/index.html',
+  'es/despues-de-impuestos/80000/index.html',
+  'es/despues-de-impuestos/hora-15/index.html',
   'es/despues-de-impuestos/hora-25/index.html',
+  'es/despues-de-impuestos/hora-35/index.html',
   'guides/index.html',
   'guides/what-is-fica-on-my-paycheck/index.html',
   'guides/texas-vs-florida-vs-nyc-paycheck-comparison/index.html',
@@ -308,7 +321,32 @@ for (const route of EXPECTED_ROUTES) {
 }
 
 // Sitemap count sanity
-if (sitemapPaths.size < 200) warnings.push(`Sitemap has ${sitemapPaths.size} URLs - update validate-dist if intentional`);
+if (sitemapPaths.size < 220) warnings.push(`Sitemap has ${sitemapPaths.size} URLs - update validate-dist if intentional`);
+
+// Salary hub and detail pages must publish ItemList + FAQPage structured data and saved-comparison privacy copy.
+const salarySchemaChecks = [
+  ['after-taxes/60000/index.html', 'ItemList', 51],
+  ['after-taxes/index.html', 'ItemList', 13],
+  ['es/despues-de-impuestos/hora-30/index.html', 'ItemList', 51],
+  ['es/despues-de-impuestos/index.html', 'ItemList', 13],
+];
+for (const [file, expectedType, expectedCount] of salarySchemaChecks) {
+  const html = await readFile(path.join(DIST, file), 'utf8');
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const list = blocks.find((block) => block?.['@type'] === expectedType);
+  if (!list) fail(`${file}: missing ${expectedType} structured data`);
+  else {
+    if (list.numberOfItems !== expectedCount) fail(`${file}: ${expectedType} numberOfItems expected ${expectedCount}, got ${list.numberOfItems}`);
+    if ((list.itemListElement ?? []).length !== expectedCount) fail(`${file}: ${expectedType} itemListElement expected ${expectedCount}`);
+  }
+  if (!blocks.some((block) => block?.['@type'] === 'FAQPage')) fail(`${file}: missing FAQPage structured data`);
+}
+for (const file of ['privacy-policy/index.html', 'es/privacidad/index.html']) {
+  const html = await readFile(path.join(DIST, file), 'utf8');
+  if (!html.includes('tpc_saved_comparisons_v1') || !html.includes('/sw.js')) {
+    fail(`${file}: privacy policy missing saved comparisons or service worker disclosure`);
+  }
+}
 
 // hreflang pairs: English home and Spanish home must point at each other, and Spanish pages must declare es-US
 const hreflangChecks = [
@@ -364,6 +402,16 @@ const hreflangChecks = [
   ['rsu-tax-calculator/index.html', 'es-US', '/es/calculadora-de-impuestos-rsu/'],
   ['after-taxes/60000/index.html', 'es-US', '/es/despues-de-impuestos/60000/'],
   ['es/despues-de-impuestos/hora-20/index.html', 'en-US', '/after-taxes/hourly-20/'],
+  ['after-taxes/index.html', 'es-US', '/es/despues-de-impuestos/'],
+  ['es/despues-de-impuestos/index.html', 'en-US', '/after-taxes/'],
+  ['after-taxes/40000/index.html', 'es-US', '/es/despues-de-impuestos/40000/'],
+  ['after-taxes/80000/index.html', 'es-US', '/es/despues-de-impuestos/80000/'],
+  ['after-taxes/120000/index.html', 'es-US', '/es/despues-de-impuestos/120000/'],
+  ['after-taxes/150000/index.html', 'es-US', '/es/despues-de-impuestos/150000/'],
+  ['after-taxes/hourly-15/index.html', 'es-US', '/es/despues-de-impuestos/hora-15/'],
+  ['after-taxes/hourly-30/index.html', 'es-US', '/es/despues-de-impuestos/hora-30/'],
+  ['after-taxes/hourly-35/index.html', 'es-US', '/es/despues-de-impuestos/hora-35/'],
+  ['es/despues-de-impuestos/hora-35/index.html', 'en-US', '/after-taxes/hourly-35/'],
 ];
 for (const [file, hreflang, expectedPath] of hreflangChecks) {
   const full = path.join(DIST, file);
