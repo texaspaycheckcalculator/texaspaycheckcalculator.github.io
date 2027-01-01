@@ -8,6 +8,16 @@ import michigan from './pages/michigan';
 import colorado from './pages/colorado';
 import oregon from './pages/oregon';
 import adpSalary from './pages/adp-salary';
+import { california } from './pages/california';
+import { newJersey } from './pages/new-jersey';
+import { georgia } from './pages/georgia';
+import { arizona } from './pages/arizona';
+import { pennsylvania } from './pages/pennsylvania';
+import { northCarolina } from './pages/north-carolina';
+import { virginia } from './pages/virginia';
+import { washington } from './pages/washington';
+import { massachusetts } from './pages/massachusetts';
+import { maryland } from './pages/maryland';
 
 export const CALCULATOR_PAGES: CalculatorPageData[] = [
   texas,
@@ -19,6 +29,16 @@ export const CALCULATOR_PAGES: CalculatorPageData[] = [
   colorado,
   oregon,
   adpSalary,
+  california,
+  newJersey,
+  georgia,
+  arizona,
+  pennsylvania,
+  northCarolina,
+  virginia,
+  washington,
+  massachusetts,
+  maryland,
 ];
 
 export const HOME_PAGE = texas;

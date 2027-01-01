@@ -1,11 +1,21 @@
 import { taxFromBrackets } from './federal';
 import {
+  ARIZONA,
+  CALIFORNIA,
   COLORADO,
+  GEORGIA,
   ILLINOIS,
+  MARYLAND,
+  MASSACHUSETTS,
   MICHIGAN,
+  NEW_JERSEY,
   NEW_YORK,
+  NORTH_CAROLINA,
   OHIO,
   OREGON,
+  PENNSYLVANIA,
+  VIRGINIA,
+  WASHINGTON,
 } from './rates2027';
 import type { CalculatorInput, FilingStatus, PayBucket } from './types';
 
@@ -300,6 +310,223 @@ export function computeStateTaxes(
         leaveItems,
         stateLeave: sumLeave(leaveItems),
         notes,
+      };
+    }
+
+    case 'CA': {
+      const taxable = Math.max(0, wages - CALIFORNIA.standardDeduction[filing]);
+      const grossTax = taxFromBrackets(taxable, CALIFORNIA.brackets[filing]);
+      const credit = CALIFORNIA.exemptionCredit[filing];
+      const surtax = Math.max(0, taxable - CALIFORNIA.mentalHealthThreshold) * CALIFORNIA.mentalHealthRate;
+      const stateIncomeTax = Math.max(0, grossTax - credit) + surtax;
+      const leaveItems: LeaveItem[] = [
+        {
+          id: 'ca-sdi',
+          label: 'California SDI (State Disability Insurance)',
+          amount: gross * CALIFORNIA.sdiRate,
+          bucket: 'state',
+        },
+      ];
+      return {
+        ...ZERO,
+        stateIncomeTax,
+        stateTaxLabel: 'California income tax',
+        leaveItems,
+        stateLeave: sumLeave(leaveItems),
+        notes: [
+          'Includes the 1.4% California SDI withholding on all wages (no wage cap) and the 1% Mental Health Services surtax on taxable income over $1,000,000.',
+          'Head of household uses the joint rate schedule as an estimate.',
+        ],
+      };
+    }
+
+    case 'NJ': {
+      const taxable = Math.max(0, wages - NEW_JERSEY.standardDeduction[filing]);
+      const stateIncomeTax = taxFromBrackets(taxable, NEW_JERSEY.brackets[filing]);
+      const leaveItems: LeaveItem[] = [
+        {
+          id: 'nj-tdi',
+          label: 'NJ disability insurance (TDI)',
+          amount: Math.min(gross, NEW_JERSEY.leaveWageBase) * NEW_JERSEY.tdiRate,
+          bucket: 'state',
+        },
+        {
+          id: 'nj-fli',
+          label: 'NJ family leave insurance (FLI)',
+          amount: Math.min(gross, NEW_JERSEY.leaveWageBase) * NEW_JERSEY.fliRate,
+          bucket: 'state',
+        },
+        {
+          id: 'nj-ui',
+          label: 'NJ unemployment (UI)',
+          amount: Math.min(gross, NEW_JERSEY.uiWageBase) * NEW_JERSEY.uiRate,
+          bucket: 'state',
+        },
+        {
+          id: 'nj-wf',
+          label: 'NJ workforce fund (WF/SWF)',
+          amount: Math.min(gross, NEW_JERSEY.uiWageBase) * NEW_JERSEY.wfRate,
+          bucket: 'state',
+        },
+      ];
+      return {
+        ...ZERO,
+        stateIncomeTax,
+        stateTaxLabel: 'New Jersey income tax',
+        leaveItems,
+        stateLeave: sumLeave(leaveItems),
+        notes: [
+          'Includes 2027 New Jersey worker deductions: 0.24% TDI, 0.24% FLI (wage base $177,100), 0.3825% UI and 0.0425% WF/SWF (wage base $46,400).',
+        ],
+      };
+    }
+
+    case 'GA': {
+      const taxable = Math.max(0, wages - GEORGIA.standardDeduction[filing]);
+      return {
+        ...ZERO,
+        stateIncomeTax: taxable * GEORGIA.rate,
+        stateTaxLabel: 'Georgia income tax',
+        notes: [
+          `Georgia flat rate of 4.99% after the $${GEORGIA.standardDeduction[filing].toLocaleString('en-US')} standard deduction.`,
+        ],
+      };
+    }
+
+    case 'AZ': {
+      const taxable = Math.max(0, wages - ARIZONA.standardDeduction[filing]);
+      return {
+        ...ZERO,
+        stateIncomeTax: taxable * ARIZONA.rate,
+        stateTaxLabel: 'Arizona income tax',
+        notes: [
+          `Arizona flat rate of 2.5% after the $${ARIZONA.standardDeduction[filing].toLocaleString('en-US')} standard deduction.`,
+        ],
+      };
+    }
+
+    case 'PA': {
+      const stateIncomeTax = gross * PENNSYLVANIA.rate;
+      const localRate = clampRate(input.paLocalRate);
+      const localTax = gross * localRate;
+      return {
+        ...ZERO,
+        stateIncomeTax,
+        stateTaxLabel: 'Pennsylvania income tax',
+        localTax,
+        localTaxLabel: 'Local earned income tax',
+        notes: [
+          'Pennsylvania has no standard deduction and generally does not reduce taxable wages for 401(k) deferrals; state and local tax are estimated on gross wages.',
+        ],
+      };
+    }
+
+    case 'NC': {
+      const taxable = Math.max(0, wages - NORTH_CAROLINA.standardDeduction[filing]);
+      return {
+        ...ZERO,
+        stateIncomeTax: taxable * NORTH_CAROLINA.rate,
+        stateTaxLabel: 'North Carolina income tax',
+        notes: [
+          `North Carolina flat rate of 3.49% for 2027 after the $${NORTH_CAROLINA.standardDeduction[filing].toLocaleString('en-US')} standard deduction.`,
+        ],
+      };
+    }
+
+    case 'VA': {
+      const taxable = Math.max(
+        0,
+        wages - VIRGINIA.standardDeduction[filing] - VIRGINIA.personalExemption[filing],
+      );
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, VIRGINIA.brackets),
+        stateTaxLabel: 'Virginia income tax',
+        notes: [
+          `Uses Virginia's 2027 standard deduction ($${VIRGINIA.standardDeduction[filing].toLocaleString('en-US')}) and $${VIRGINIA.personalExemption[filing].toLocaleString('en-US')} personal exemption before the 2%–5.75% brackets.`,
+        ],
+      };
+    }
+
+    case 'WA': {
+      const leaveItems: LeaveItem[] = [
+        {
+          id: 'wa-pfml',
+          label: 'Washington Paid Family & Medical Leave (employee share)',
+          amount: Math.min(gross, WASHINGTON.pfmlWageBase) * WASHINGTON.pfmlEmployeeRate,
+          bucket: 'state',
+        },
+        {
+          id: 'wa-cares',
+          label: 'WA Cares Fund premium',
+          amount: gross * WASHINGTON.caresRate,
+          bucket: 'state',
+        },
+      ];
+      return {
+        ...ZERO,
+        leaveItems,
+        stateLeave: sumLeave(leaveItems),
+        notes: [
+          'Washington has no state income tax. The estimate includes the 0.8484% employee PFML share (up to $192,300) and the 0.58% WA Cares premium; employees with an approved WA Cares exemption do not pay the 0.58%.',
+        ],
+      };
+    }
+
+    case 'MA': {
+      const taxable = Math.max(0, wages - MASSACHUSETTS.personalExemption[filing]);
+      const base = taxable * MASSACHUSETTS.rate;
+      const surtax =
+        Math.max(0, taxable - MASSACHUSETTS.surtaxThreshold) * MASSACHUSETTS.surtaxRate;
+      const leaveItems: LeaveItem[] = [
+        {
+          id: 'ma-pfml',
+          label: 'Massachusetts PFML (employee share)',
+          amount: Math.min(gross, MASSACHUSETTS.pfmlWageBase) * MASSACHUSETTS.pfmlEmployeeRate,
+          bucket: 'state',
+        },
+      ];
+      return {
+        ...ZERO,
+        stateIncomeTax: base + surtax,
+        stateTaxLabel: 'Massachusetts income tax',
+        leaveItems,
+        stateLeave: sumLeave(leaveItems),
+        notes: [
+          'Massachusetts taxes wages at 5% after the personal exemption, plus a 4% surtax on taxable income above $1,143,700 (2027 draft threshold). Includes the 0.46% employee PFML contribution up to $192,300.',
+        ],
+      };
+    }
+
+    case 'MD': {
+      const exemptionAmount = MARYLAND.personalExemption * MARYLAND.exemptionCount[filing];
+      const taxable = Math.max(
+        0,
+        wages - MARYLAND.standardDeduction[filing] - exemptionAmount,
+      );
+      const stateIncomeTax = taxFromBrackets(taxable, MARYLAND.brackets[filing]);
+      const countyRate = clampRate(input.mdCountyRate);
+      const localTax = taxable * countyRate;
+      const leaveItems: LeaveItem[] = [
+        {
+          id: 'md-famli',
+          label: 'Maryland FAMLI (employee share)',
+          amount: Math.min(gross, MARYLAND.famliWageBase) * MARYLAND.famliEmployeeRate,
+          bucket: 'state',
+        },
+      ];
+      return {
+        ...ZERO,
+        stateIncomeTax,
+        stateTaxLabel: 'Maryland income tax',
+        localTax,
+        localTaxLabel: 'Maryland county income tax',
+        leaveItems,
+        stateLeave: sumLeave(leaveItems),
+        notes: [
+          'Includes the $3,500 single / $7,000 joint or head-of-household standard deduction, $3,200 per personal exemption, and Maryland FAMLI employee contribution of 0.45% up to $192,300 starting January 1, 2027.',
+          `County tax estimated at ${(countyRate * 100).toFixed(2)}% of Maryland taxable income.`,
+        ],
       };
     }
 

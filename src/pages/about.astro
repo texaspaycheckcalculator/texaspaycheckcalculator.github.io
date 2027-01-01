@@ -13,15 +13,18 @@ import { SITE } from '../data/site';
 >
   <h2>What we do</h2>
   <p>
-    We build free, privacy-first paycheck calculators for the states people ask about most: Texas, Florida,
-    New York City, Illinois, Ohio, Michigan, Colorado and Oregon, plus a salary-focused estimator for
-    comparing offers and checking pay stubs. Every calculation runs inside your browser. You do not need an
-    account, and the salary or deduction numbers you type are not sent to a server or stored by us.
+    We build free, privacy-first paycheck calculators for 18 state and city tax systems: Texas, Florida,
+    New York City, Illinois, Ohio, Michigan, Colorado, Oregon, California, New Jersey, Georgia, Arizona,
+    Pennsylvania, North Carolina, Virginia, Washington, Massachusetts and Maryland. We also publish eight
+    pay planning tools and eight plain-English paycheck guides. Every calculation runs inside your browser.
+    You do not need an account, and the salary or deduction numbers you type are not sent to a server or
+    stored by us.
   </p>
   <p>
     Our goal is simple: give you a clear, fast estimate of what a salary or hourly wage actually pays after
     federal, state and local taxes — and explain the parts that surprise people, such as New York City's
-    resident tax, Ohio city taxes, Colorado's 2027 rate change, FAMLI and Paid Leave Oregon.
+    resident tax, Ohio city taxes, California's uncapped SDI, New Jersey's worker leave contributions,
+    Washington's PFML and WA Cares premiums, Maryland's new FAMLI deduction and Colorado's 2027 rate change.
   </p>
 
   <h2 id="methodology">How our paycheck estimates work</h2>
@@ -58,9 +61,11 @@ import { SITE } from '../data/site';
     <li><strong>Post-tax deductions:</strong> Roth 401(k), garnishments, union dues and similar items reduce take-home pay without lowering income tax.</li>
   </ul>
   <p>
-    State-specific deductions such as New York Paid Family Leave and disability insurance, Colorado FAMLI,
-    Paid Leave Oregon and the Oregon Statewide Transit Tax are post-tax deductions and do not reduce federal
-    or state taxable income. Local city taxes may be estimated on gross wages where noted on the state page.
+    State paid-leave, disability and family-leave deductions — New York Paid Family Leave and disability,
+    Colorado FAMLI, Paid Leave Oregon and the transit tax, California SDI, New Jersey TDI/FLI/UI/WF,
+    Washington PFML and WA Cares, Massachusetts PFML and Maryland FAMLI — are post-tax payroll deductions
+    and do not reduce federal or state income tax. Local taxes may be estimated on gross wages or after
+    state deductions where noted on the state page.
   </p>
 
   <h3>4. State and local taxes</h3>
@@ -72,7 +77,22 @@ import { SITE } from '../data/site';
     <li><strong>Michigan:</strong> 4.25% flat tax after a $6,100 personal exemption per exemption, plus optional Detroit, Grand Rapids or custom city tax estimated on gross wages.</li>
     <li><strong>Colorado:</strong> 2027 graduated withholding schedule (3.7% to 8.4%) after the Colorado allowance ($5,500 single, $11,000 joint, $8,500 head of household), plus the 0.43% employee FAMLI premium on gross wages up to $192,300.</li>
     <li><strong>Oregon:</strong> 2027 Oregon brackets with the federal income tax subtraction (up to $9,000, phased out at higher incomes), $272/$544 credit, Paid Leave Oregon (0.6% employee share, capped at $192,300), 0.1% Statewide Transit Tax, and optional Portland-area Metro SHS and Multnomah County PFA estimates.</li>
+    <li><strong>California:</strong> 2027 rate schedule 1%–13.3% (including the 1% Mental Health Services surtax over $1,000,000), $5,900/$11,800 standard deduction, $158/$316 exemption credit and 1.4% SDI on all wages with no cap. Head of household uses the joint schedule as an estimate.</li>
+    <li><strong>New Jersey:</strong> 2027 brackets 1.4%–10.75% after the $1,000/$2,000/$1,500 standard deduction, plus worker TDI 0.24% and FLI 0.24% on wages up to $177,100, UI 0.3825% and WF/SWF 0.0425% on wages up to $46,400. Head of household uses the single schedule as an estimate.</li>
+    <li><strong>Georgia:</strong> 4.99% flat rate after the 2027 standard deduction of $15,000 single / $30,000 joint. No local wage tax.</li>
+    <li><strong>Arizona:</strong> 2.5% flat rate after a standard deduction matching the 2027 federal amount ($16,600 single, $24,925 head of household, $33,200 joint). No local wage tax.</li>
+    <li><strong>Pennsylvania:</strong> 3.07% flat state rate on gross wages with no standard deduction, plus an editable local earned income tax rate (default 1%; Philadelphia roughly 3.73% resident / 3.42% nonresident). Pennsylvania generally does not allow 401(k) deferrals to reduce state wages.</li>
+    <li><strong>North Carolina:</strong> 3.49% flat rate for 2027 after the $12,750 single / $19,125 head of household / $25,500 joint standard deduction. No local wage tax.</li>
+    <li><strong>Virginia:</strong> 2%, 3%, 5% and 5.75% brackets after the 2027 $9,200 single / $18,400 joint standard deduction and $930/$1,860 personal exemption. No local wage tax.</li>
+    <li><strong>Washington:</strong> no state income tax on wages. Includes the 2027 employee PFML share of 0.8484% on wages up to $192,300 and the 0.58% WA Cares premium on all wages. Employees with an approved WA Cares exemption would not pay the 0.58% line.</li>
+    <li><strong>Massachusetts:</strong> 5% flat rate after the personal exemption ($4,400 single, $6,800 head of household, $8,800 joint), a 4% surtax above the 2027 draft threshold of $1,143,700, and 0.46% employee PFML on wages up to $192,300.</li>
+    <li><strong>Maryland:</strong> ten state brackets from 2% to 6.5% after the $3,500 single / $7,000 joint or head-of-household standard deduction and $3,200 per personal exemption, plus an editable county income tax rate (default 3.0%; range 2.25%–3.3%) and 0.45% employee FAMLI on wages up to $192,300 starting January 1, 2027.</li>
   </ul>
+  <p>
+    Where official 2027 guidance has not been finalized (for example, the Massachusetts high-income surtax
+    threshold) or where a state uses graduated county rates (Maryland), the calculator uses the latest
+    published figure and states the assumption on that state's page. Treat those lines as estimates.
+  </p>
 
   <h3>5. What an estimate does not include</h3>
   <p>

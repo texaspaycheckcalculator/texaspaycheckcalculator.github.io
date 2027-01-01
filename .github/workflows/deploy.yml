@@ -39,6 +39,7 @@ jobs:
           SITE_URL: https://texaspaycheckcalculator.github.io
 
       - name: Set up Chrome for smoke tests
+        id: setup-chrome
         uses: browser-actions/setup-chrome@v1
         with:
           chrome-version: stable

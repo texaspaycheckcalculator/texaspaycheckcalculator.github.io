@@ -216,6 +216,112 @@ describe('Oregon', () => {
   });
 });
 
+describe('California', () => {
+  it('applies graduating brackets, exemption credit and 1.4% SDI', () => {
+    const result = calculatePaycheck(input({ state: 'CA' }));
+    expect(result.stateIncomeTax).toBe(1573.08);
+    expect(result.stateLeave).toBe(840);
+    expect(result.netAnnual).toBe(48044.92);
+    expect(result.breakdown.some((row) => row.label.includes('SDI'))).toBe(true);
+  });
+
+  it('adds the 1% mental health surtax on taxable income over $1,000,000', () => {
+    const result = calculatePaycheck(input({ state: 'CA', annualSalary: 1500000 }));
+    expect(result.stateIncomeTax).toBeGreaterThan(90000);
+  });
+});
+
+describe('New Jersey', () => {
+  it('applies NJ brackets plus worker TDI, FLI, UI and workforce deductions', () => {
+    const result = calculatePaycheck(input({ state: 'NJ' }));
+    expect(result.stateIncomeTax).toBe(1767.25);
+    expect(result.stateLeave).toBeCloseTo(485.2, 2);
+    expect(result.netAnnual).toBe(48205.55);
+  });
+});
+
+describe('Georgia', () => {
+  it('applies the 4.99% flat rate after the $15,000 standard deduction', () => {
+    const result = calculatePaycheck(input({ state: 'GA' }));
+    expect(result.stateIncomeTax).toBe(2245.5);
+    expect(result.netAnnual).toBe(48212.5);
+  });
+});
+
+describe('Arizona', () => {
+  it('applies the 2.5% flat rate after the federal-matching standard deduction', () => {
+    const result = calculatePaycheck(input({ state: 'AZ' }));
+    expect(result.stateIncomeTax).toBe(1085);
+    expect(result.netAnnual).toBe(49373);
+  });
+});
+
+describe('Pennsylvania', () => {
+  it('applies the 3.07% state rate and default 1% local EIT on gross wages', () => {
+    const result = calculatePaycheck(input({ state: 'PA' }));
+    expect(result.stateIncomeTax).toBe(1842);
+    expect(result.localTax).toBe(600);
+    expect(result.netAnnual).toBe(48016);
+
+    const philly = calculatePaycheck(input({ state: 'PA', paLocalRate: 3.735 }));
+    expect(philly.localTax).toBeCloseTo(2241, 0);
+  });
+});
+
+describe('North Carolina', () => {
+  it('applies the 3.49% flat rate after the $12,750 standard deduction', () => {
+    const result = calculatePaycheck(input({ state: 'NC' }));
+    expect(result.stateIncomeTax).toBe(1649.03);
+    expect(result.netAnnual).toBe(48808.97);
+  });
+});
+
+describe('Virginia', () => {
+  it('applies VA brackets after the $9,200 standard deduction and $930 exemption', () => {
+    const result = calculatePaycheck(input({ state: 'VA' }));
+    expect(result.stateIncomeTax).toBe(2610.03);
+    expect(result.netAnnual).toBe(47847.97);
+  });
+});
+
+describe('Washington', () => {
+  it('has no income tax but withholds PFML and WA Cares premiums', () => {
+    const result = calculatePaycheck(input({ state: 'WA' }));
+    expect(result.stateIncomeTax).toBe(0);
+    expect(result.stateLeave).toBeCloseTo(857.04, 2);
+    expect(result.netAnnual).toBe(49600.96);
+  });
+});
+
+describe('Massachusetts', () => {
+  it('applies the 5% rate after the personal exemption plus 0.46% PFML', () => {
+    const result = calculatePaycheck(input({ state: 'MA' }));
+    expect(result.stateIncomeTax).toBe(2780);
+    expect(result.stateLeave).toBe(276);
+    expect(result.netAnnual).toBe(47402);
+  });
+
+  it('adds the 4% surtax above the 2027 threshold', () => {
+    const result = calculatePaycheck(input({ state: 'MA', annualSalary: 1500000 }));
+    expect(result.stateIncomeTax).toBeGreaterThan(75000);
+  });
+});
+
+describe('Maryland', () => {
+  it('applies MD brackets, county tax and FAMLI', () => {
+    const result = calculatePaycheck(input({ state: 'MD' }));
+    expect(result.stateIncomeTax).toBe(2479.25);
+    expect(result.localTax).toBe(1599);
+    expect(result.stateLeave).toBe(270);
+    expect(result.netAnnual).toBe(46109.75);
+  });
+
+  it('uses the entered county rate', () => {
+    const result = calculatePaycheck(input({ state: 'MD', mdCountyRate: 2.25 }));
+    expect(result.localTax).toBeCloseTo(53300 * 0.0225, 2);
+  });
+});
+
 describe('Other state (federal only)', () => {
   it('returns federal taxes only and a warning', () => {
     const result = calculatePaycheck(input({ state: 'OTHER' }));

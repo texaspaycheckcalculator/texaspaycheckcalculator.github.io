@@ -159,6 +159,16 @@ const EXPECTED_ROUTES = [
   'michigan-paycheck-calculator/index.html',
   'colorado-paycheck-calculator/index.html',
   'oregon-paycheck-calculator/index.html',
+  'california-paycheck-calculator/index.html',
+  'new-jersey-paycheck-calculator/index.html',
+  'georgia-paycheck-calculator/index.html',
+  'arizona-paycheck-calculator/index.html',
+  'pennsylvania-paycheck-calculator/index.html',
+  'north-carolina-paycheck-calculator/index.html',
+  'virginia-paycheck-calculator/index.html',
+  'washington-paycheck-calculator/index.html',
+  'massachusetts-paycheck-calculator/index.html',
+  'maryland-paycheck-calculator/index.html',
   'adp-salary-paycheck-calculator/index.html',
   'bonus-tax-calculator/index.html',
   'compare-paycheck-offers/index.html',
@@ -177,7 +187,7 @@ for (const route of EXPECTED_ROUTES) {
 }
 
 // Sitemap count sanity
-if (sitemapPaths.size < 30) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
+if (sitemapPaths.size < 40) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
 
 for (const warning of warnings) console.warn(`WARN ${warning}`);
 if (errors.length) {

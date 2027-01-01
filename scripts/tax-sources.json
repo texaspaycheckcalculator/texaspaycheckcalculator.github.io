@@ -13,7 +13,7 @@
         "standard deduction"
       ],
       "sha256": "3a0ad13428f6a7a47d09c34e070ce47700eda6e21ebb546ee313b6342a36241b",
-      "baselineAt": "2027-01-01T08:30:06.712Z"
+      "baselineAt": "2027-01-01T08:43:22.092Z"
     },
     {
       "id": "irs-pub-15",
@@ -22,7 +22,7 @@
       "type": "pdf",
       "keywords": [],
       "sha256": "e7c28836faf33d732b88f5467ac689d9a3dbf0a14f75c7470c6d96902e7c6ff8",
-      "baselineAt": "2027-01-01T08:30:08.468Z"
+      "baselineAt": "2027-01-01T08:43:23.693Z"
     },
     {
       "id": "ssa-wage-base",
@@ -35,7 +35,7 @@
         "2027"
       ],
       "sha256": "1ada93f10c237b57258ca70605ca6b9dd1316756dc05d1ca981057cfd543ce50",
-      "baselineAt": "2027-01-01T08:30:11.280Z"
+      "baselineAt": "2027-01-01T08:43:26.445Z"
     },
     {
       "id": "irs-notice-2026-66",
@@ -44,7 +44,7 @@
       "type": "pdf",
       "keywords": [],
       "sha256": "d36060fae77e49760073db883f048abb3076ac5d9cf73772977b4cd4aca46aba",
-      "baselineAt": "2027-01-01T08:30:12.112Z"
+      "baselineAt": "2027-01-01T08:43:28.048Z"
     },
     {
       "id": "irs-topic-751",
@@ -58,7 +58,7 @@
         "wage base"
       ],
       "sha256": "dbf009b51dbda255744e45290eaf44deed25af8cb54c96889d1a2cc1919b4aa7",
-      "baselineAt": "2027-01-01T08:30:12.418Z"
+      "baselineAt": "2027-01-01T08:43:28.353Z"
     },
     {
       "id": "irs-topic-560",
@@ -71,7 +71,7 @@
         "Additional Medicare"
       ],
       "sha256": "5ee8b67438b9cfdf1f7bc02ef2856164e5d8d9b3137c66a28583a6d5908f7689",
-      "baselineAt": "2027-01-01T08:30:12.689Z"
+      "baselineAt": "2027-01-01T08:43:28.630Z"
     },
     {
       "id": "irs-w4",
@@ -80,7 +80,7 @@
       "type": "pdf",
       "keywords": [],
       "sha256": "46313fcddfb5c3f0d842c79f9a511e1aa61f5c561f02f7f29ed8e55aa43c269f",
-      "baselineAt": "2027-01-01T08:30:12.948Z"
+      "baselineAt": "2027-01-01T08:43:28.910Z"
     },
     {
       "id": "ny-nys50-t-nys",
@@ -94,7 +94,7 @@
         "standard deduction"
       ],
       "sha256": "1fcf23906f78a6bde9fb159bcf039313c566455aebf4ffc97a0a1fba79c4b20e",
-      "baselineAt": "2027-01-01T08:30:13.270Z"
+      "baselineAt": "2027-01-01T08:43:29.236Z"
     },
     {
       "id": "ny-nys50-t-nyc",
@@ -107,7 +107,7 @@
         "rate"
       ],
       "sha256": "a6bf0b575172044b1a46d4566da50029dadc285086a5a634bdc755b163ea0fce",
-      "baselineAt": "2027-01-01T08:30:14.741Z"
+      "baselineAt": "2027-01-01T08:43:30.775Z"
     },
     {
       "id": "il-700-t",
@@ -121,7 +121,7 @@
         "2027"
       ],
       "sha256": "0581056aa8098de3cfc1df82713f63285d6f6d8d73311d3c7b9ff0c275cad675",
-      "baselineAt": "2027-01-01T08:30:15.376Z"
+      "baselineAt": "2027-01-01T08:43:31.642Z"
     },
     {
       "id": "mi-2027-withholding",
@@ -135,7 +135,7 @@
         "2027"
       ],
       "sha256": "e85f64a697fed92a9076172b6e9d90eb91d0d48c8b8c252ab0b853adce571ddd",
-      "baselineAt": "2027-01-01T08:30:15.938Z"
+      "baselineAt": "2027-01-01T08:43:34.010Z"
     },
     {
       "id": "or-2027-formulas",
@@ -144,7 +144,7 @@
       "type": "pdf",
       "keywords": [],
       "sha256": "9b609f85ce74abd8e33b9dd572360857a516961cb948605152164c780dcfbea1",
-      "baselineAt": "2027-01-01T08:30:18.272Z"
+      "baselineAt": "2027-01-01T08:43:35.388Z"
     },
     {
       "id": "oh-employer-withholding",
@@ -158,8 +158,117 @@
         "exemption"
       ],
       "sha256": "5264e7ead0642d776cc8f927edd53fbe11248025b2a272b181e230df1088d721",
-      "baselineAt": "2027-01-01T08:30:18.965Z"
+      "baselineAt": "2027-01-01T08:43:36.598Z"
+    },
+    {
+      "id": "ca-edd-rates",
+      "label": "California EDD: Rates and withholding (SDI 2027)",
+      "url": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+      "type": "html",
+      "keywords": [
+        "1.4",
+        "SDI",
+        "2027",
+        "withholding"
+      ],
+      "sha256": "f4c6d94630bad02b153883f605631b2c4efab8bb05cfb3f0c31ae2441732ba11",
+      "baselineAt": "2027-01-01T08:43:39.307Z"
+    },
+    {
+      "id": "nj-dol-rates",
+      "label": "New Jersey Department of Labor: Worker contribution rates (2027)",
+      "url": "https://www.nj.gov/labor/ea/employer-services/rate-info/",
+      "type": "html",
+      "keywords": [
+        "177,100",
+        "46,400",
+        "0.0024",
+        "0.003825"
+      ],
+      "sha256": "a7bed7d15b87a2bc8bfa23584b9dfa99e3de93cf999d868d9512806ed25111ee",
+      "baselineAt": "2027-01-01T08:43:40.211Z"
+    },
+    {
+      "id": "pa-dor-rates",
+      "label": "Pennsylvania Department of Revenue: Tax rates",
+      "url": "https://pa.gov/agencies/revenue/resources/tax-rates",
+      "type": "html",
+      "keywords": [
+        "3.07",
+        "personal income tax"
+      ],
+      "sha256": "1f8664958c86485f061ee6cb54215fc6ea0a6348001cbf100284b7b18c5aaaba",
+      "baselineAt": "2027-01-01T08:43:42.374Z"
+    },
+    {
+      "id": "nc-dor-rates",
+      "label": "North Carolina DOR: Tax rate schedules",
+      "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules",
+      "type": "html",
+      "keywords": [
+        "3.49",
+        "2027",
+        "standard deduction",
+        "3.99"
+      ],
+      "sha256": "fd22f03f7314711e16aafc5326f6435cb332f01f85a2bf3bc44a6a8db1ea1ebf",
+      "baselineAt": "2027-01-01T08:43:42.970Z"
+    },
+    {
+      "id": "va-tax-26-82",
+      "label": "Virginia Tax: Legislative Summary 26-82 (2027 standard deduction)",
+      "url": "https://tax.virginia.gov/laws-rules-decisions/legislative-summaries/26-82",
+      "type": "html",
+      "keywords": [
+        "9,200",
+        "18,400",
+        "standard deduction"
+      ],
+      "sha256": "31925f9630244dd9a9582caf0115a9b2b2a35f8225c964e154c87352dbe60299",
+      "baselineAt": "2027-01-01T08:43:43.539Z"
+    },
+    {
+      "id": "wa-paid-leave-updates",
+      "label": "Washington Paid Family & Medical Leave: Updates (2027 rate)",
+      "url": "https://paidleave.wa.gov/updates",
+      "type": "html",
+      "keywords": [
+        "1.2",
+        "70.7",
+        "2027",
+        "premium"
+      ],
+      "sha256": "1c0c7c631f4e786e57d53dfef2b662aeeeabb873f84952d7f26a55646a167d48",
+      "baselineAt": "2027-01-01T08:43:48.412Z"
+    },
+    {
+      "id": "ma-dor-rates",
+      "label": "Massachusetts DOR: Tax rates",
+      "url": "https://mass.gov/info-details/tax-rates",
+      "type": "html",
+      "keywords": [
+        "5.00",
+        "4%",
+        "surtax",
+        "1,143,700"
+      ],
+      "sha256": "d9f0054af48ce4d75f72b739b8d360af7ebf2193d18b2043d613080a6089e2e5",
+      "baselineAt": "2027-01-01T08:43:49.171Z"
+    },
+    {
+      "id": "md-famli-employees",
+      "label": "Maryland FAMLI: Employee contributions",
+      "url": "https://paidleave.maryland.gov/employees",
+      "type": "html",
+      "keywords": [
+        "0.45",
+        "0.9",
+        "2027",
+        "contribution"
+      ],
+      "sha256": "4a6783734a6b528b5c19faca93119026081a93d194cca9426b22413c5054278d",
+      "baselineAt": "2027-01-01T08:43:50.996Z"
     }
   ],
-  "lastBaselineUpdate": "2027-01-01T08:30:20.828Z"
+  "lastBaselineUpdate": "2027-01-01T08:43:52.536Z"
 }

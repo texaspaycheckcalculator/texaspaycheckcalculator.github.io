@@ -11,6 +11,16 @@ export type StateKey =
   | 'MI'
   | 'CO'
   | 'OR'
+  | 'CA'
+  | 'NJ'
+  | 'GA'
+  | 'AZ'
+  | 'PA'
+  | 'NC'
+  | 'VA'
+  | 'WA'
+  | 'MA'
+  | 'MD'
   | 'OTHER';
 
 export type NyResidency = 'nyc' | 'yonkers' | 'ny_state';
@@ -82,6 +92,10 @@ export interface CalculatorInput {
   /** Custom Michigan city rate in percent. */
   michiganCityRate: number;
   oregonArea: OregonArea;
+  /** Pennsylvania local earned income tax rate in percent (typically 1%). */
+  paLocalRate: number;
+  /** Maryland county income tax rate in percent (2.25–3.3%). */
+  mdCountyRate: number;
 }
 
 export type PayBucket =

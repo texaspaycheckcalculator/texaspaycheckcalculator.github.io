@@ -81,6 +81,46 @@ try {
     await context.close();
   }
 
+  /* 1b. New 2027 state calculators render with their own defaults and fields */
+  {
+    const { context, page } = await newPage();
+    const expectedStates = [
+      ['california-paycheck-calculator', '$1,847.88'],
+      ['new-jersey-paycheck-calculator', '$1,854.06'],
+      ['georgia-paycheck-calculator', '$1,854.33'],
+      ['arizona-paycheck-calculator', '$1,898.96'],
+      ['pennsylvania-paycheck-calculator', '$1,846.77'],
+      ['north-carolina-paycheck-calculator', '$1,877.27'],
+      ['virginia-paycheck-calculator', '$1,840.31'],
+      ['washington-paycheck-calculator', '$1,907.73'],
+      ['massachusetts-paycheck-calculator', '$1,823.15'],
+      ['maryland-paycheck-calculator', '$1,773.45'],
+    ];
+    for (const [slug, expectedNet] of expectedStates) {
+      await page.goto(`${base}/${slug}/`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('.calc-net-amount');
+      const net = (await page.locator('.calc-net-amount').innerText()).trim();
+      check(net === expectedNet, `${slug}: expected default net ${expectedNet}, got ${net}`);
+    }
+    // State selector on the home page switches to newly added states
+    await page.goto(`${base}/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.calc-net-amount');
+    await page.locator('.calc-state-select select').selectOption('PA');
+    await page.waitForTimeout(150);
+    check(
+      (await page.locator('.calc-net-amount').innerText()).trim() === '$1,846.77',
+      'Home state selector did not switch to Pennsylvania',
+    );
+    check((await page.locator('.calc-local-grid').count()) >= 1, 'PA local rate field missing after state switch');
+    await page.locator('.calc-state-select select').selectOption('MD');
+    await page.waitForTimeout(150);
+    check(
+      (await page.locator('.calc-net-amount').innerText()).trim() === '$1,773.45',
+      'Home state selector did not switch to Maryland',
+    );
+    await context.close();
+  }
+
   /* 2. Tools: each island renders and reacts to an input change */
   {
     const toolTests = [
@@ -203,4 +243,4 @@ if (errors.length) {
   for (const error of errors) console.error(` - ${error}`);
   process.exit(1);
 }
-console.log('E2E smoke passed: calculator pages, 8 tools, guides, consent banner, embed and mobile layout.');
+console.log('E2E smoke passed: 18 state/city calculators, 8 tools, guides, consent banner, embed and mobile layout.');

@@ -10,7 +10,7 @@ import type {
 
 export const TAX_YEAR = 2027;
 export const TAX_YEAR_LABEL = '2027';
-export const RATES_VERIFIED_ON = 'December 31, 2026';
+export const RATES_VERIFIED_ON = 'January 1, 2027';
 
 export interface TaxBracket {
   min: number;
@@ -76,6 +76,16 @@ export const STATE_OPTIONS: StateOption[] = [
   { value: 'MI', label: 'Michigan', short: 'MI', tab: false },
   { value: 'CO', label: 'Colorado', short: 'CO', tab: false },
   { value: 'OR', label: 'Oregon', short: 'OR', tab: false },
+  { value: 'CA', label: 'California', short: 'CA', tab: false },
+  { value: 'NJ', label: 'New Jersey', short: 'NJ', tab: false },
+  { value: 'GA', label: 'Georgia', short: 'GA', tab: false },
+  { value: 'AZ', label: 'Arizona', short: 'AZ', tab: false },
+  { value: 'PA', label: 'Pennsylvania', short: 'PA', tab: false },
+  { value: 'NC', label: 'North Carolina', short: 'NC', tab: false },
+  { value: 'VA', label: 'Virginia', short: 'VA', tab: false },
+  { value: 'WA', label: 'Washington', short: 'WA', tab: false },
+  { value: 'MA', label: 'Massachusetts', short: 'MA', tab: false },
+  { value: 'MD', label: 'Maryland', short: 'MD', tab: false },
   { value: 'OTHER', label: 'Other state (federal only)', short: 'US', tab: false },
 ];
 
@@ -88,10 +98,20 @@ export const STATE_NAMES: Record<StateKey, string> = {
   MI: 'Michigan',
   CO: 'Colorado',
   OR: 'Oregon',
+  CA: 'California',
+  NJ: 'New Jersey',
+  GA: 'Georgia',
+  AZ: 'Arizona',
+  PA: 'Pennsylvania',
+  NC: 'North Carolina',
+  VA: 'Virginia',
+  WA: 'Washington',
+  MA: 'Massachusetts',
+  MD: 'Maryland',
   OTHER: 'your state',
 };
 
-export const NO_STATE_TAX_STATES: StateKey[] = ['TX', 'FL', 'OTHER'];
+export const NO_STATE_TAX_STATES: StateKey[] = ['TX', 'FL', 'WA', 'OTHER'];
 
 /* ------------------------------------------------------------------ */
 /* Federal 2027 (IRS Publication 15-T, 2027)                           */
@@ -406,6 +426,164 @@ export const OREGON = {
 } as const;
 
 /* ------------------------------------------------------------------ */
+/* Additional 2027 state parameters                                    */
+/* ------------------------------------------------------------------ */
+
+const CA_SINGLE = buildBrackets([
+  [0, 11456, 0.01],
+  [11456, 27157, 0.02],
+  [27157, 42861, 0.04],
+  [42861, 59498, 0.06],
+  [59498, 75197, 0.08],
+  [75197, 384109, 0.093],
+  [384109, 460927, 0.103],
+  [460927, 768213, 0.113],
+  [768213, Infinity, 0.123],
+]);
+
+const CA_MFJ = buildBrackets([
+  [0, 22912, 0.01],
+  [22912, 54314, 0.02],
+  [54314, 85722, 0.04],
+  [85722, 118996, 0.06],
+  [118996, 150394, 0.08],
+  [150394, 768218, 0.093],
+  [768218, 921854, 0.103],
+  [921854, 1536426, 0.113],
+  [1536426, Infinity, 0.123],
+]);
+
+export const CALIFORNIA = {
+  standardDeduction: { single: 5900, mfs: 5900, hoh: 11800, mfj: 11800 } as Record<FilingStatus, number>,
+  exemptionCredit: { single: 158, mfs: 158, hoh: 316, mfj: 316 } as Record<FilingStatus, number>,
+  brackets: { single: CA_SINGLE, mfs: CA_SINGLE, hoh: CA_MFJ, mfj: CA_MFJ } as Record<FilingStatus, TaxBracket[]>,
+  mentalHealthThreshold: 1000000,
+  mentalHealthRate: 0.01,
+  sdiRate: 0.014,
+} as const;
+
+const NJ_SINGLE = buildBrackets([
+  [0, 20000, 0.014],
+  [20000, 35000, 0.0175],
+  [35000, 40000, 0.035],
+  [40000, 75000, 0.05525],
+  [75000, 500000, 0.0637],
+  [500000, 1000000, 0.0897],
+  [1000000, Infinity, 0.1075],
+]);
+
+const NJ_MFJ = buildBrackets([
+  [0, 20000, 0.014],
+  [20000, 50000, 0.0175],
+  [50000, 70000, 0.0245],
+  [70000, 80000, 0.035],
+  [80000, 150000, 0.05525],
+  [150000, 500000, 0.0637],
+  [500000, 1000000, 0.0897],
+  [1000000, Infinity, 0.1075],
+]);
+
+export const NEW_JERSEY = {
+  standardDeduction: { single: 1000, mfs: 1000, hoh: 1500, mfj: 2000 } as Record<FilingStatus, number>,
+  brackets: { single: NJ_SINGLE, mfs: NJ_SINGLE, hoh: NJ_SINGLE, mfj: NJ_MFJ } as Record<
+    FilingStatus,
+    TaxBracket[]
+  >,
+  uiRate: 0.003825,
+  wfRate: 0.000425,
+  uiWageBase: 46400,
+  tdiRate: 0.0024,
+  fliRate: 0.0024,
+  leaveWageBase: 177100,
+} as const;
+
+export const GEORGIA = {
+  rate: 0.0499,
+  standardDeduction: { single: 15000, mfs: 15000, hoh: 15000, mfj: 30000 } as Record<FilingStatus, number>,
+} as const;
+
+export const ARIZONA = {
+  rate: 0.025,
+  standardDeduction: { single: 16600, mfs: 16600, hoh: 24925, mfj: 33200 } as Record<FilingStatus, number>,
+} as const;
+
+export const PENNSYLVANIA = {
+  rate: 0.0307,
+  localDefaultRate: 0.01,
+} as const;
+
+export const NORTH_CAROLINA = {
+  rate: 0.0349,
+  standardDeduction: { single: 12750, mfs: 12750, hoh: 19125, mfj: 25500 } as Record<FilingStatus, number>,
+} as const;
+
+export const VIRGINIA = {
+  standardDeduction: { single: 9200, mfs: 9200, hoh: 9200, mfj: 18400 } as Record<FilingStatus, number>,
+  personalExemption: { single: 930, mfs: 930, hoh: 930, mfj: 1860 } as Record<FilingStatus, number>,
+  brackets: buildBrackets([
+    [0, 3000, 0.02],
+    [3000, 5000, 0.03],
+    [5000, 17000, 0.05],
+    [17000, Infinity, 0.0575],
+  ]),
+} as const;
+
+export const WASHINGTON = {
+  pfmlTotalRate: 0.012,
+  pfmlEmployeeShare: 0.707,
+  pfmlEmployeeRate: 0.008484,
+  pfmlWageBase: 192300,
+  caresRate: 0.0058,
+} as const;
+
+export const MASSACHUSETTS = {
+  rate: 0.05,
+  surtaxRate: 0.04,
+  surtaxThreshold: 1143700,
+  personalExemption: { single: 4400, mfs: 4400, hoh: 6800, mfj: 8800 } as Record<FilingStatus, number>,
+  pfmlEmployeeRate: 0.0046,
+  pfmlWageBase: 192300,
+} as const;
+
+const MD_SINGLE = buildBrackets([
+  [0, 1000, 0.02],
+  [1000, 2000, 0.03],
+  [2000, 3000, 0.04],
+  [3000, 100000, 0.0475],
+  [100000, 125000, 0.05],
+  [125000, 150000, 0.0525],
+  [150000, 250000, 0.055],
+  [250000, 500000, 0.0575],
+  [500000, 1000000, 0.0625],
+  [1000000, Infinity, 0.065],
+]);
+
+const MD_MFJ = buildBrackets([
+  [0, 1000, 0.02],
+  [1000, 2000, 0.03],
+  [2000, 3000, 0.04],
+  [3000, 150000, 0.0475],
+  [150000, 175000, 0.05],
+  [175000, 225000, 0.0525],
+  [225000, 300000, 0.055],
+  [300000, 600000, 0.0575],
+  [600000, 1200000, 0.0625],
+  [1200000, Infinity, 0.065],
+]);
+
+export const MARYLAND = {
+  standardDeduction: { single: 3500, mfs: 3500, hoh: 7000, mfj: 7000 } as Record<FilingStatus, number>,
+  personalExemption: 3200,
+  exemptionCount: { single: 1, mfs: 1, hoh: 1, mfj: 2 } as Record<FilingStatus, number>,
+  brackets: { single: MD_SINGLE, mfs: MD_SINGLE, hoh: MD_MFJ, mfj: MD_MFJ } as Record<
+    FilingStatus,
+    TaxBracket[]
+  >,
+  famliEmployeeRate: 0.0045,
+  famliWageBase: 192300,
+} as const;
+
+/* ------------------------------------------------------------------ */
 /* Public metadata used by UI copy                                     */
 /* ------------------------------------------------------------------ */
 
@@ -421,6 +599,16 @@ export const STATE_TAX_SUMMARY: Record<
   MI: { name: 'Michigan', taxLine: '4.25% flat + city tax if applicable', hasStateIncomeTax: true },
   CO: { name: 'Colorado', taxLine: '3.7%–8.4% + FAMLI', hasStateIncomeTax: true },
   OR: { name: 'Oregon', taxLine: 'OR rates + Paid Leave + local', hasStateIncomeTax: true },
+  CA: { name: 'California', taxLine: '1%–13.3% + 1.4% SDI', hasStateIncomeTax: true },
+  NJ: { name: 'New Jersey', taxLine: '1.4%–10.75% + TDI, FLI, UI', hasStateIncomeTax: true },
+  GA: { name: 'Georgia', taxLine: '4.99% flat state income tax', hasStateIncomeTax: true },
+  AZ: { name: 'Arizona', taxLine: '2.5% flat state income tax', hasStateIncomeTax: true },
+  PA: { name: 'Pennsylvania', taxLine: '3.07% flat + local EIT', hasStateIncomeTax: true },
+  NC: { name: 'North Carolina', taxLine: '3.49% flat state income tax', hasStateIncomeTax: true },
+  VA: { name: 'Virginia', taxLine: '2%–5.75% state income tax', hasStateIncomeTax: true },
+  WA: { name: 'Washington', taxLine: 'No income tax · PFML + WA Cares', hasStateIncomeTax: false },
+  MA: { name: 'Massachusetts', taxLine: '5% flat + PFML (4% surtax >$1.14M)', hasStateIncomeTax: true },
+  MD: { name: 'Maryland', taxLine: '2%–6.5% + county tax + FAMLI', hasStateIncomeTax: true },
   OTHER: { name: 'Other state', taxLine: 'Federal only — state tax not included', hasStateIncomeTax: false },
 };
 

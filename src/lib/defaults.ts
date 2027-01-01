@@ -30,5 +30,7 @@ export function createDefaultInput(state: StateKey = 'TX'): CalculatorInput {
     michiganCity: 'none',
     michiganCityRate: 1,
     oregonArea: 'none',
+    paLocalRate: 1,
+    mdCountyRate: 3,
   };
 }

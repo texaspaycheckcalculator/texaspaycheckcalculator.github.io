@@ -10,7 +10,7 @@ const adpSalary: CalculatorPageData = {
     'Independent ADP salary paycheck calculator for 2027. See take-home pay after federal tax, FICA, state and local taxes. Not affiliated with ADP.',
   h1: 'ADP Salary Paycheck Calculator',
   heroLead:
-    'Turn an annual salary into an estimated 2027 take-home paycheck. Choose one of eight states — including Texas, Florida and New York City — or use the federal-only estimate for other states. Independent tool; not affiliated with ADP.',
+    'Turn an annual salary into an estimated 2027 take-home paycheck. Choose one of 18 state and city calculators — including Texas, Florida, New York City, California and New Jersey — or use the federal-only estimate for other states. Independent tool; not affiliated with ADP.',
   quickAnswer:
     '<p><strong>A salary paycheck calculator turns gross salary into net pay</strong> by subtracting federal income tax, Social Security, Medicare, state and local taxes, and any deductions you elect. On a $60,000 salary with no state income tax, a single worker takes home about <strong>$50,458 a year</strong> — roughly <strong>$1,940.69 every two weeks</strong> — in 2027. Add your state in the calculator for a state-specific result.</p>',
   examples: {
@@ -30,7 +30,7 @@ const adpSalary: CalculatorPageData = {
         <ul class="check-list">
           <li>Federal income tax withholding using the 2027 IRS Publication 15-T percentage method.</li>
           <li>Social Security and Medicare, including the Additional Medicare Tax above $200,000.</li>
-          <li>State income tax for eight supported calculators, plus local taxes where they apply.</li>
+          <li>State income tax for 18 state and city calculators, plus local taxes where they apply.</li>
           <li>Pre-tax 401(k), health insurance and HSA/FSA contributions, and post-tax deductions.</li>
         </ul>
         <p>Use it to sanity-check a job offer, plan a budget or compare your take-home pay with an actual ADP pay stub. It is a salary-focused companion to our state calculators for <a href="/">Texas</a>, <a href="/florida-paycheck-calculator/">Florida</a> and <a href="/nyc-paycheck-calculator/">New York City</a>.</p>
@@ -43,13 +43,13 @@ const adpSalary: CalculatorPageData = {
       html: `
         <ol class="steps">
           <li><strong>Keep “Salary” selected and enter gross annual pay.</strong> Use the pre-tax salary from your offer letter or pay stub — not the monthly or biweekly amount. Or switch to Hourly to enter an hourly rate, hours and overtime.</li>
-          <li><strong>Choose your state.</strong> The quick tabs cover Texas, Florida and New York City. Use the state menu for Illinois, Ohio, Michigan, Colorado, Oregon, or “Other state” for a federal-only estimate.</li>
+          <li><strong>Choose your state.</strong> The quick tabs cover Texas, Florida and New York City. Use the state menu for Illinois, Ohio, Michigan, Colorado, Oregon, California, New Jersey, Georgia, Arizona, Pennsylvania, North Carolina, Virginia, Washington, Massachusetts, Maryland, or “Other state” for a federal-only estimate.</li>
           <li><strong>Pick your pay schedule and filing status.</strong> Weekly, every two weeks, twice a month and monthly show the same annual pay split into a different number of paychecks. Filing status changes federal withholding.</li>
-          <li><strong>Add local details if your state asks.</strong> NYC residency, Ohio city or school district rate, Michigan city tax, or Portland-area local taxes appear automatically for those states.</li>
+          <li><strong>Add local details if your state asks.</strong> NYC residency, Ohio city or school district rate, Michigan city tax, Portland-area local taxes, Pennsylvania local EIT or Maryland county rate appear automatically for those states.</li>
           <li><strong>Open “Deductions &amp; W-4 details” for a closer match.</strong> Add 401(k) percent, health premiums, HSA/FSA, post-tax deductions and W-4 Step 2, 3 or 4 entries if you use them.</li>
           <li><strong>Read the take-home figure and breakdown.</strong> The big number is per paycheck; the table below shows every tax and deduction per paycheck and per year.</li>
         </ol>
-        <div class="callout"><div><p><strong>Supported states in this calculator:</strong> Texas, Florida, New York City (including NYC resident, Yonkers and rest-of-state/commuter options), Illinois, Ohio, Michigan, Colorado and Oregon. If your state is not listed, “Other state” estimates federal income tax and FICA only — it leaves out state income tax, so your real take-home pay in a state with an income tax will generally be lower.</p></div></div>
+        <div class="callout"><div><p><strong>Supported states in this calculator:</strong> Texas, Florida, New York City (including NYC resident, Yonkers and rest-of-state/commuter options), Illinois, Ohio, Michigan, Colorado, Oregon, California, New Jersey, Georgia, Arizona, Pennsylvania, North Carolina, Virginia, Washington, Massachusetts and Maryland. If your state is not listed, “Other state” estimates federal income tax and FICA only — it leaves out state income tax, so your real take-home pay in a state with an income tax will generally be lower.</p></div></div>
       `,
     },
     {
@@ -63,8 +63,8 @@ const adpSalary: CalculatorPageData = {
             <tr><td>Federal income tax</td><td>IRS Publication 15-T percentage method using your filing status and W-4 entries.</td><td>Yes</td></tr>
             <tr><td>Social Security</td><td>6.2% of wages up to $192,300; maximum $11,922.60.</td><td>Yes</td></tr>
             <tr><td>Medicare</td><td>1.45% of all wages, plus 0.9% on wages above $200,000.</td><td>Yes</td></tr>
-            <tr><td>State and local income tax</td><td>2027 rules for TX, FL, NYC, IL, OH, MI, CO and OR; local city, school and Portland-area taxes where modeled.</td><td>Yes</td></tr>
-            <tr><td>State paid leave / disability</td><td>NY PFL and disability, Colorado FAMLI, Paid Leave Oregon and Oregon transit tax.</td><td>Yes</td></tr>
+            <tr><td>State and local income tax</td><td>2027 rules for TX, FL, NYC, IL, OH, MI, CO, OR, CA, NJ, GA, AZ, PA, NC, VA, WA, MA and MD; local city, county, school and Portland-area taxes where modeled.</td><td>Yes</td></tr>
+            <tr><td>State paid leave / disability</td><td>NY PFL and disability, Colorado FAMLI, Paid Leave Oregon and transit tax, California SDI, New Jersey TDI/FLI/UI, Washington PFML/WA Cares, Massachusetts PFML and Maryland FAMLI.</td><td>Yes</td></tr>
             <tr><td>Pre-tax deductions</td><td>Traditional 401(k) up to $25,500, Section 125 health premiums, HSA/FSA.</td><td>Yes</td></tr>
             <tr><td>Post-tax deductions</td><td>Roth 401(k), garnishments, union dues or other after-tax items you enter.</td><td>Yes</td></tr>
             <tr><td>Bonuses, RSUs, commissions</td><td>Supplemental wages have separate withholding rules.</td><td>No</td></tr>
@@ -86,12 +86,12 @@ const adpSalary: CalculatorPageData = {
     },
     {
       id: 'salary-after-taxes-by-state',
-      title: '$60,000 salary after taxes in eight states',
+      title: '$60,000 salary after taxes across 18 state and city calculators',
       tocLabel: '$60,000 by state',
       html: `
         <p>State taxes are often the biggest difference between two offers with the same salary. This table runs the same $60,000 salary through each supported 2027 calculator:</p>
         {{STATE_COMPARISON_TABLE}}
-        <p>At $60,000, Texas and Florida leave the most take-home pay because neither state taxes wages. New York City leaves the least among the states shown: New York State tax, NYC resident tax, Paid Family Leave and disability reduce take-home pay by about $4,784 compared with Texas. Colorado and Oregon land in the middle once their new 2027 rates and paid-leave programs are included.</p>
+        <p>At $60,000, Texas and Florida leave the most take-home pay because neither state taxes wages. Washington is close behind: it has no income tax, but PFML and WA Cares still take about $857. New York City, Maryland and Massachusetts leave the least among the states shown: New York City taxes state, city and leave programs, Maryland combines state brackets with county tax and FAMLI, and Massachusetts adds PFML on top of its 5% tax.</p>
         <p>If you are comparing offers in different cities, remember that local taxes can move the result too. A 2.5% Ohio city tax on $60,000 adds $1,500, while a 2.4% Detroit resident tax adds $1,440. Use the state dropdown in the calculator above to add local details.</p>
       `,
     },

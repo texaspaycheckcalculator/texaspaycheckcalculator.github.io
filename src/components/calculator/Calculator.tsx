@@ -609,6 +609,48 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
             </div>
           )}
 
+          {input.state === 'PA' && (
+            <div class="calc-local-grid">
+              <label class="calc-mini-field calc-col-span-2">
+                <span>Local earned income tax rate (%) — most PA places are 1%</span>
+                <span class="calc-input-affix">
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    min="0"
+                    max="4"
+                    step="0.05"
+                    placeholder="1"
+                    value={numValue(input.paLocalRate)}
+                    onInput={(event) => update('paLocalRate', Math.max(0, toNumber(event)))}
+                  />
+                  <span class="calc-affix-end">%</span>
+                </span>
+              </label>
+            </div>
+          )}
+
+          {input.state === 'MD' && (
+            <div class="calc-local-grid">
+              <label class="calc-mini-field calc-col-span-2">
+                <span>Maryland county income tax rate (%) — 2.25% to 3.3%</span>
+                <span class="calc-input-affix">
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    min="0"
+                    max="4"
+                    step="0.05"
+                    placeholder="3"
+                    value={numValue(input.mdCountyRate)}
+                    onInput={(event) => update('mdCountyRate', Math.max(0, toNumber(event)))}
+                  />
+                  <span class="calc-affix-end">%</span>
+                </span>
+              </label>
+            </div>
+          )}
+
           {/* Advanced details */}
           <details class="calc-adv">
             <summary>

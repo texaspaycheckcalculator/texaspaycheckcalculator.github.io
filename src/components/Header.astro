@@ -17,7 +17,7 @@ function isActive(path: string): boolean {
     <span class="topline-facts">
       <span>SS wage base <b>$192,300</b></span>
       <span>401(k) limit <b>$25,500</b></span>
-      <span>Sources reviewed <b>Dec 31, 2026</b></span>
+      <span>Sources reviewed <b>Jan 1, 2027</b></span>
     </span>
   </div>
 </div>
@@ -37,7 +37,7 @@ function isActive(path: string): boolean {
         <div class="nav-dd-panel">
           <div class="nav-dd-head">
             <span class="nav-dd-title">Index of calculators</span>
-            <span class="nav-dd-note">Nine desks · 2027 tax tables</span>
+            <span class="nav-dd-note">{CALCULATORS.length} desks · 2027 tax tables</span>
           </div>
           <div class="nav-dd-grid">
             {
@@ -265,9 +265,11 @@ function isActive(path: string): boolean {
   .nav-dd-panel {
     position: absolute;
     top: calc(100% + 15px);
-    right: -96px;
-    width: 610px;
-    max-width: min(92vw, 610px);
+    right: -110px;
+    width: 790px;
+    max-width: min(94vw, 790px);
+    max-height: min(78vh, 620px);
+    overflow-y: auto;
     padding: 18px;
     background: var(--card);
     border: 1.5px solid var(--ink);
@@ -303,7 +305,7 @@ function isActive(path: string): boolean {
 
   .nav-dd-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0 14px;
   }
 
