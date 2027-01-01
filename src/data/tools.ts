@@ -818,6 +818,461 @@ export const TOOLS: ToolPageData[] = [
       { href: '/', label: 'Texas Paycheck Calculator', badge: 'TX', blurb: 'Add a 401(k), health premiums and W-4 details.' },
     ],
   },
+  {
+    slug: 'w4-withholding-calculator',
+    path: '/w4-withholding-calculator/',
+    title: 'W-4 Withholding Calculator 2027 – Estimate Federal Tax Per Paycheck',
+    description:
+      'Enter your 2027 Form W-4 Steps 2, 3 and 4 to estimate federal income tax withheld per paycheck and take-home pay using IRS Publication 15-T.',
+    h1: 'W-4 Withholding Calculator',
+    kicker: 'W-4 desk',
+    heroLead:
+      'Changing your W-4 changes every paycheck. Enter your filing status, salary and W-4 Steps 2–4 to see the estimated federal income tax withheld per paycheck and per year under 2027 rules.',
+    heroFact: {
+      value: '$190.46',
+      label: 'Federal income tax withheld per biweekly paycheck on $60,000 (single, standard W-4)',
+      note: '$4,952 per year using the 2027 IRS Publication 15-T percentage-method tables. Take-home: $1,940.69 per paycheck.',
+    },
+    quickAnswer:
+      '<p><strong>A single worker earning $60,000 with a standard 2027 W-4 has about $190.46 of federal income tax withheld each biweekly paycheck</strong> ($4,952 per year), leaving about $1,940.69 take-home per paycheck after FICA. Checking Step 2 (multiple jobs) raises federal withholding to about $332.49 per check. A $2,000 Step 3 credit reduces it to about $113.54 per check.</p>',
+    sections: [
+      {
+        id: 'how-w4-changes-withholding',
+        title: 'How each W-4 step changes your paycheck',
+        html: `
+          <p>Your employer calculates federal withholding from the Form W-4 you have on file using the percentage-method tables in IRS Publication 15-T. Each section of the 2027 form does something different:</p>
+          <div class="check-grid">
+            <div class="check-card"><strong>Step 1 — filing status</strong>Single, married filing jointly or head of household selects the withholding table. Married filing separately uses the single table.</div>
+            <div class="check-card"><strong>Step 2 — multiple jobs</strong>Checking the box uses a table with less built-in credit, so each job withholds more. It is the usual fix when two incomes lead to an April balance due.</div>
+            <div class="check-card"><strong>Step 3 — credits</strong>Dependents and other credits reduce annual withholding dollar for dollar. Enter the total credit amount, not a number of allowances.</div>
+            <div class="check-card"><strong>Step 4 — adjustments</strong>4(a) other income adds to taxable wages, 4(b) deductions reduce them, and 4(c) asks for a flat extra dollar amount per paycheck.</div>
+          </div>
+        `,
+      },
+      {
+        id: 'w4-examples-2027',
+        title: 'W-4 withholding examples for 2027',
+        html: `
+          <p>Here is how a single worker paid every two weeks on a $60,000 salary changes federal withholding with common W-4 entries:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>W-4 setup</th><th>Federal tax per year</th><th>Per biweekly paycheck</th></tr></thead>
+            <tbody>
+              <tr><td>Standard W-4 (no Steps 2–4 entries)</td><td class="num">$4,952.00</td><td class="num">$190.46</td></tr>
+              <tr><td>Step 2 checked (multiple jobs)</td><td class="num">$8,644.64</td><td class="num">$332.49</td></tr>
+              <tr><td>$2,000 Step 3 credit</td><td class="num">$2,952.00</td><td class="num">$113.54</td></tr>
+              <tr><td>$50 extra per paycheck in Step 4(c)</td><td class="num">$6,252.00</td><td class="num">$240.46</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Single filer, $60,000 salary, Texas (no state wage tax), biweekly pay, no pre-tax deductions, 2027 Publication 15-T percentage-method tables. Examples assume one change at a time.</p>
+          <p>Step 2 nearly doubles withholding for this worker because the standard table builds in the full single standard deduction and lower brackets. Step 3 credits lower it. Use the calculator above to combine several steps at once.</p>
+        `,
+      },
+      {
+        id: 'when-to-update-w4',
+        title: 'When to give your employer a new W-4',
+        html: `
+          <ul class="check-list">
+            <li><strong>Life changes:</strong> marriage, divorce, a child, a spouse starting or stopping work, or a second job.</li>
+            <li><strong>Big income changes:</strong> a raise, bonus, side income or a large deduction you expect to itemize.</li>
+            <li><strong>Refund too large or balance due:</strong> compare last year’s refund or balance with your current W-4 and adjust credits or extra withholding.</li>
+            <li><strong>Changing jobs:</strong> every new employer needs a new W-4. The old one does not follow you.</li>
+          </ul>
+          <p>Give the completed form to your employer, not the IRS. Employers do not send W-4s to the agency; they keep them for payroll. Re-check after a few paychecks that the new withholding matches your estimate.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much federal tax is withheld on $60,000 with a standard W-4?',
+        answer:
+          'A single worker paid biweekly has about $4,952 per year withheld under 2027 percentage-method tables, or $190.46 per paycheck. That is only federal income tax; FICA is separate. Texas has no state income tax.',
+      },
+      {
+        question: 'How much more is withheld if I check Step 2 on my W-4?',
+        answer:
+          'For a single $60,000 biweekly worker in 2027, checking Step 2 raises federal withholding from about $190.46 to $332.49 per paycheck. Step 2 is designed for two jobs or a working spouse so each job withholds closer to its share of total tax.',
+      },
+      {
+        question: 'How do I enter credits in W-4 Step 3?',
+        answer:
+          'Enter the total dollar amount of credits you expect for the year — for example, $2,000 as a single total for two children claiming the child tax credit — rather than a number of allowances. The credit reduces withholding dollar for dollar.',
+      },
+      {
+        question: 'Can I put an extra flat amount on my W-4?',
+        answer:
+          'Yes. Use Step 4(c) to ask your employer to withhold an additional flat amount from each paycheck. It is useful when you have side income, a spouse with income or a predictable balance due that Step 2 does not fully cover.',
+      },
+    ],
+    sources: [...COMMON_FEDERAL_SOURCES],
+    related: [
+      { href: '/bonus-tax-calculator/', label: 'Bonus Tax Calculator', badge: 'BONUS', blurb: 'Why a bonus can be withheld at 22%.' },
+      { href: '/guides/what-is-fit-on-my-paycheck/', label: 'What Is FIT on My Paycheck?', badge: 'GUIDE', blurb: 'The federal tax line explained.' },
+      { href: '/', label: 'Texas Paycheck Calculator', badge: 'TX', blurb: 'See federal tax, FICA and net pay together.' },
+    ],
+  },
+  {
+    slug: 'overtime-pay-calculator',
+    path: '/overtime-pay-calculator/',
+    title: 'Overtime Pay Calculator 2027 – Time and a Half & Take-Home Pay',
+    description:
+      'Calculate overtime pay at 1.5× and double-time at 2×, total annual gross pay and estimated take-home pay after 2027 federal, state and FICA taxes.',
+    h1: 'Overtime Pay Calculator',
+    kicker: 'Overtime desk',
+    heroLead:
+      'Overtime adds 1.5 times your regular rate for hours beyond 40 in a workweek. Enter your hourly rate, regular and overtime hours and weeks worked to see gross overtime pay and estimated take-home pay.',
+    heroFact: {
+      value: '$9,750',
+      label: 'Overtime pay on 5 extra hours a week at $25/hour for 52 weeks',
+      note: 'Gross pay rises from $52,000 to $61,750 before taxes. Take-home is about $51,864 a year in Texas, or $1,994.77 biweekly.',
+    },
+    quickAnswer:
+      '<p><strong>At $25 an hour, 5 overtime hours a week add $9,750 a year</strong> (5 × $37.50 × 52 weeks). Total gross pay is $61,750 including 40 regular hours. A single Texas worker without deductions takes home about <strong>$51,864.12 a year</strong>, or $1,994.77 every two weeks. The overtime premium — the extra 0.5× — is $3,250 of that increase; the rest is pay for hours worked.</p>',
+    sections: [
+      {
+        id: 'how-overtime-is-calculated',
+        title: 'How overtime pay is calculated',
+        html: `
+          <p>Under the federal Fair Labor Standards Act (FLSA), covered hourly workers must receive <strong>1.5 times their regular rate</strong> for hours worked over 40 in a workweek. Double-time pay at 2× is not a federal requirement; it applies when an employer promises it, a union contract requires it, or a state law mandates it for certain shifts.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Component</th><th>Formula</th><th>Example: $25/hour, 5 OT hrs, 52 weeks</th></tr></thead>
+            <tbody>
+              <tr><td>Regular pay</td><td>40 × $25 × 52</td><td class="num">$52,000</td></tr>
+              <tr><td>Overtime pay (1.5×)</td><td>5 × $37.50 × 52</td><td class="num">$9,750</td></tr>
+              <tr><td>Overtime premium</td><td>5 × $12.50 × 52</td><td class="num">$3,250</td></tr>
+              <tr><td>Double-time pay (2×)</td><td>Hours × $50 × 52</td><td class="num">$0</td></tr>
+              <tr><td>Total gross</td><td>Regular + overtime + double time</td><td class="num">$61,750</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Overtime premium is the extra half-time portion of the overtime rate. Your total overtime increase includes both the regular pay for those hours and the premium.</p>
+        `,
+      },
+      {
+        id: 'overtime-take-home',
+        title: 'Overtime taxes and take-home pay',
+        html: `
+          <p>Overtime is taxed like ordinary wages for federal income tax, state income tax and FICA. There is no special overtime tax rate, although a larger paycheck can push withholding higher in that period. Note that the 2027 federal tax rules apply to total wages; some states offer limited overtime deductions or exemptions with their own rules and eligibility.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Without overtime</th><th>With 5 OT hours</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr><td>Gross: $52,000</td><td>Gross: $61,750</td><td class="num">+$9,750</td></tr>
+              <tr><td>Take-home (TX): $44,030</td><td>Take-home (TX): $51,864.12</td><td class="num">+$7,834.12</td></tr>
+              <tr><td>Biweekly net: $1,693.46</td><td>Biweekly net: $1,994.77</td><td class="num">+$301.31</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Single filer, no pre-tax deductions, Texas (no state wage tax), biweekly pay, 2027 rules, 40 regular hours plus 5 overtime hours at $25/hour for 52 weeks.</p>
+          <p>About 80% of the extra gross overtime reaches the worker in this Texas example; the rest goes to federal income tax and FICA. In states with income tax, the net increase is smaller.</p>
+        `,
+      },
+      {
+        id: 'overtime-rules-state',
+        title: 'Federal, state and salaried-worker rules',
+        html: `
+          <ul class="check-list">
+            <li><strong>Workweek, not pay period:</strong> overtime is counted per workweek (168 hours, usually Monday–Sunday). Working 45 hours one week and 35 the next does not average out to 40.</li>
+            <li><strong>Regular rate:</strong> nondiscretionary bonuses, shift differentials and certain other pay can raise the regular rate used to calculate overtime.</li>
+            <li><strong>Salaried doesn’t always mean exempt:</strong> salaried employees earning below the salary threshold or working in certain roles may still be owed overtime. Job duties matter too.</li>
+            <li><strong>State rules:</strong> some states require daily overtime (after 8 or 12 hours), double time on certain shifts, or higher thresholds. Check your state labor department.</li>
+          </ul>
+          <p>This calculator is an educational estimate. Confirm your legal overtime entitlement with your state labor office or a qualified professional.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much is time and a half on $25 an hour?',
+        answer:
+          '$25 × 1.5 = $37.50 per overtime hour. At 5 overtime hours per week for 52 weeks, that is $9,750 in overtime pay on top of $52,000 of regular pay at 40 hours.',
+      },
+      {
+        question: 'How is overtime taxed?',
+        answer:
+          'Overtime is taxed as ordinary wages for federal income tax, state income tax and FICA. There is no separate federal overtime tax rate. Higher gross pay in a week can increase withholding for that check, but your annual return reconciles total tax.',
+      },
+      {
+        question: 'When does double-time pay apply?',
+        answer:
+          'Double-time pay at 2× is not required by federal FLSA. It applies when an employer policy, union contract or state law provides it. You can enter those hours separately in the calculator to see the gross and take-home impact.',
+      },
+      {
+        question: 'Does overtime count toward the Social Security wage base?',
+        answer:
+          'Yes. Overtime pay is wages for Social Security and Medicare. Once year-to-date wages pass $192,300 in 2027, Social Security stops being withheld for the rest of the year, while Medicare continues.',
+      },
+    ],
+    sources: [...COMMON_FEDERAL_SOURCES, SOURCES.dolOvertime],
+    related: [
+      { href: '/hourly-to-salary-calculator/', label: 'Hourly to Salary Calculator', badge: 'HOURLY', blurb: 'Convert an hourly rate into yearly pay.' },
+      { href: '/guides/hourly-to-salary-chart/', label: 'Hourly to Salary Chart', badge: 'GUIDE', blurb: 'Common hourly rates converted to annual pay.' },
+      { href: '/', label: 'Texas Paycheck Calculator', badge: 'TX', blurb: 'Switch to hourly mode for overtime estimates.' },
+    ],
+  },
+  {
+    slug: 'severance-pay-calculator',
+    path: '/severance-pay-calculator/',
+    title: 'Severance Pay Calculator 2027 – Tax & Take-Home Pay',
+    description:
+      'Estimate how much of your 2027 severance payment you keep after the 22% federal supplemental withholding, Social Security, Medicare and state taxes.',
+    h1: 'Severance Pay Calculator',
+    kicker: 'Severance desk',
+    heroLead:
+      'Severance pay is usually taxed as supplemental wages. Enter the amount and your year-to-date wages to see the estimated 22% federal withholding, FICA, state and local taxes, and what reaches your account.',
+    heroFact: {
+      value: '$7,035',
+      label: 'Estimated net severance from a $10,000 payment in Texas (single, $60,000 YTD wages)',
+      note: '$2,200 federal withholding (22%), $765 FICA, no Texas state tax. 22% is withholding, not necessarily the final tax.',
+    },
+    quickAnswer:
+      '<p><strong>A $10,000 severance payment in Texas leaves about $7,035</strong> for a single worker with $60,000 of year-to-date wages. That assumes $2,200 of federal supplemental withholding (22%), $620 Social Security and $145 Medicare, and no state income tax. In a state with income tax, state and local withholding also applies. The 22% is a prepayment: your annual return reconciles the actual tax.</p>',
+    sections: [
+      {
+        id: 'how-severance-is-taxed',
+        title: 'How severance pay is taxed in 2027',
+        html: `
+          <div class="check-grid">
+            <div class="check-card"><strong>Federal withholding</strong>Severance is generally supplemental wages. If paid separately from regular wages, most employers withhold a flat 22% up to $1 million and 37% over $1 million.</div>
+            <div class="check-card"><strong>FICA</strong>Severance is wages for Social Security and Medicare. Expect 6.2% Social Security until year-to-date wages reach $192,300, plus 1.45% Medicare and 0.9% Additional Medicare over $200,000.</div>
+            <div class="check-card"><strong>State and local tax</strong>Most states tax severance as ordinary income. Some withhold at a flat supplemental rate; others add it to regular wages. Local taxes may also apply.</div>
+            <div class="check-card"><strong>Final tax at filing</strong>Your actual tax on severance depends on total annual income, deductions and credits. If your marginal rate is below 22%, part of the withholding may come back as a refund.</div>
+          </div>
+        `,
+      },
+      {
+        id: 'severance-examples',
+        title: 'Severance take-home examples',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Severance amount</th><th>Federal 22%</th><th>FICA 7.65%</th><th>State tax (TX)</th><th>Estimated net</th></tr></thead>
+            <tbody>
+              <tr><td>$5,000</td><td class="num">$1,100.00</td><td class="num">$382.50</td><td class="num">$0.00</td><td class="num">$3,517.50</td></tr>
+              <tr><td>$10,000</td><td class="num">$2,200.00</td><td class="num">$765.00</td><td class="num">$0.00</td><td class="num">$7,035.00</td></tr>
+              <tr><td>$25,000</td><td class="num">$5,500.00</td><td class="num">$1,912.50</td><td class="num">$0.00</td><td class="num">$17,587.50</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Single filer, Texas, year-to-date wages of $60,000 (below the Social Security wage base), no pre-tax deductions. FICA applies at 7.65% until the annual Social Security limit is reached.</p>
+        `,
+      },
+      {
+        id: 'severance-planning',
+        title: 'Planning for a severance payment',
+        html: `
+          <ul class="check-list">
+            <li><strong>Check your marginal tax rate:</strong> if your total income puts you in the 12% or 22% federal bracket, 22% withholding is close. In the 24% or higher bracket, you may owe more in April.</li>
+            <li><strong>Employer-paid taxes:</strong> if your employer pays your share of withholding as an additional benefit, the gross amount rises and so does the withholding. Ask payroll for the gross-up details.</li>
+            <li><strong>Health coverage and 401(k):</strong> severance can raise annual wages and affect contribution limits or benefit eligibility. Confirm timing with HR.</li>
+            <li><strong>State rules:</strong> state tax treatment varies. Some states have special rules for severance or retirement-related payouts.</li>
+            <li><strong>Not tax advice:</strong> for large severance packages, consult a tax professional before electing lump-sum or installment payments.</li>
+          </ul>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much tax is taken out of a $10,000 severance payment?',
+        answer:
+          'In Texas, a single worker with $60,000 of year-to-date wages has about $2,965 withheld: $2,200 federal supplemental tax (22%), $620 Social Security and $145 Medicare. Net pay is about $7,035. State income tax would reduce it further in states that tax wages.',
+      },
+      {
+        question: 'Is severance taxed at 22%?',
+        answer:
+          'If paid separately from regular wages, employers generally withhold a flat 22% federal rate on the first $1 million of supplemental wages, and 37% above $1 million. That is withholding, not a final tax bracket; your annual return determines the actual tax.',
+      },
+      {
+        question: 'Does severance pay count toward the Social Security wage base?',
+        answer:
+          'Yes. Severance is wages for FICA and counts toward the $192,300 Social Security wage base and the $200,000 Additional Medicare threshold in 2027. If year-to-date wages already exceeded $192,300, no additional Social Security is withheld.',
+      },
+      {
+        question: 'Can my employer pay the taxes on my severance?',
+        answer:
+          'Some employers gross up a severance payment to cover the employee’s tax withholding. That additional amount is usually taxable wages itself, so the gross pay and withholding both increase. Ask your employer to show the gross-up calculation.',
+      },
+    ],
+    sources: [...COMMON_FEDERAL_SOURCES],
+    related: [
+      { href: '/bonus-tax-calculator/', label: 'Bonus Tax Calculator', badge: 'BONUS', blurb: 'Same 22% supplemental rules as a bonus.' },
+      { href: '/1099-tax-calculator/', label: '1099 Tax Calculator', badge: '1099', blurb: 'If your next income is self-employment.' },
+      { href: '/', label: 'Texas Paycheck Calculator', badge: 'TX', blurb: 'Estimate regular paychecks after taxes.' },
+    ],
+  },
+  {
+    slug: 'hsa-fsa-tax-savings-calculator',
+    path: '/hsa-fsa-tax-savings-calculator/',
+    title: 'HSA & FSA Tax Savings Calculator 2027 – Income Tax and FICA',
+    description:
+      'Estimate the federal income tax, state tax and FICA savings from 2027 HSA or health FSA contributions, the net cost after tax savings, and take-home impact.',
+    h1: 'HSA & FSA Tax Savings Calculator',
+    kicker: 'Benefits desk',
+    heroLead:
+      'HSA and FSA contributions through payroll lower both income tax and FICA. Enter your contribution, salary and state to see the estimated tax savings, the net cost, and how much your take-home pay changes.',
+    heroFact: {
+      value: '$884.25',
+      label: 'Estimated tax savings on a $4,500 self-only HSA contribution ($60,000 salary, Texas, single)',
+      note: '$540 federal income tax + $344.25 FICA. Net cost after tax savings: $3,615.75; $173.08 per biweekly paycheck.',
+    },
+    quickAnswer:
+      '<p><strong>A $4,500 self-only HSA contribution on a $60,000 salary saves about $884.25 in taxes</strong> for a single Texas worker in 2027: $540 of federal income tax (12% bracket) and $344.25 of FICA (7.65%). The net cost after tax savings is $3,615.75, or about $173.08 per biweekly paycheck. HSA and health FSA contributions reduce both income tax and Social Security/Medicare when made through payroll.</p>',
+    sections: [
+      {
+        id: 'how-hsa-fsa-save-taxes',
+        title: 'HSA vs. FSA: how the tax savings work',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Feature</th><th>HSA (2027)</th><th>Health FSA (2027)</th></tr></thead>
+            <tbody>
+              <tr><td>Contribution limit</td><td class="num">$4,500 self-only; $9,000 family</td><td class="num">$3,500 per employee</td></tr>
+              <tr><td>Reduces federal income tax</td><td>Yes, if through payroll or deducted</td><td>Yes, through payroll</td></tr>
+              <tr><td>Reduces Social Security and Medicare</td><td>Yes, through payroll</td><td>Yes, through payroll</td></tr>
+              <tr><td>Reduces state income tax</td><td>Usually; California and New Jersey do not conform</td><td>Usually; check your state</td></tr>
+              <tr><td>Rollover</td><td>Unused balance carries forward and can be invested</td><td>Limited carryover or grace period if the plan offers it</td></tr>
+              <tr><td>Eligibility</td><td>Requires a high-deductible health plan</td><td>Offered by your employer</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">2027 limits from IRS Notice 2026-66 and the 2027 health FSA limit. Catch-up contributions for age 55+ (HSA) are not included in these figures. Contribution limits are per person, not per paycheck.</p>
+        `,
+      },
+      {
+        id: 'hsa-fsa-examples',
+        title: 'HSA and FSA savings examples',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Contribution (Texas, single, $60,000 salary)</th><th>Federal income tax saved</th><th>FICA saved</th><th>Total saved</th><th>Net cost</th></tr></thead>
+            <tbody>
+              <tr><td>$2,000 HSA</td><td class="num">$240.00</td><td class="num">$153.00</td><td class="num">$393.00</td><td class="num">$1,607.00</td></tr>
+              <tr><td>$4,500 HSA (self-only limit)</td><td class="num">$540.00</td><td class="num">$344.25</td><td class="num">$884.25</td><td class="num">$3,615.75</td></tr>
+              <tr><td>$3,500 health FSA (limit)</td><td class="num">$420.00</td><td class="num">$267.75</td><td class="num">$687.75</td><td class="num">$2,812.25</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Estimates assume no other pre-tax deductions and Texas (no state wage tax). The federal savings depend on your marginal bracket; a 22% bracket taxpayer saves more federal income tax, and a state with income tax adds state savings.</p>
+        `,
+      },
+      {
+        id: 'choosing-hsa-fsa',
+        title: 'Choosing between an HSA and an FSA',
+        html: `
+          <ul class="check-list">
+            <li><strong>HSA if you have a qualifying high-deductible health plan:</strong> lower limits than an FSA, but balances roll over, can be invested after a threshold, and withdrawals for qualified medical expenses are tax-free.</li>
+            <li><strong>FSA if you need predictable medical spending:</strong> available immediately for eligible expenses and useful if you do not have an HSA-eligible plan, but use-it-or-lose-it rules apply with limited carryover or grace period.</li>
+            <li><strong>Coordinate limits:</strong> you cannot contribute to an HSA while covered by a general-purpose health FSA. A limited-purpose FSA for dental and vision can coexist with an HSA.</li>
+            <li><strong>Payroll is better:</strong> contributions made through a cafeteria plan avoid not only income tax but also FICA. Contributions you deduct on your return save income tax but not FICA.</li>
+          </ul>
+          <p>This tool is an educational estimate and not tax or benefits advice. Confirm account eligibility and plan rules with your employer or benefits administrator.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does an HSA save in taxes?',
+        answer:
+          'For a single Texas worker earning $60,000 in 2027, a $4,500 self-only HSA contribution through payroll saves about $540 of federal income tax and $344.25 of FICA, for $884.25 total. In a state with income tax, state savings add more; California and New Jersey do not conform to HSA deductions.',
+      },
+      {
+        question: 'What is the 2027 HSA and FSA contribution limit?',
+        answer:
+          'For 2027, the HSA limit is $4,500 for self-only coverage and $9,000 for family coverage, plus catch-up contributions for age 55 and older. The health FSA salary reduction limit is $3,500 per employee.',
+      },
+      {
+        question: 'Do FSA contributions reduce Social Security and Medicare tax?',
+        answer:
+          'Yes, if made through a Section 125 cafeteria plan payroll deduction. Health FSA contributions reduce both federal income tax and FICA. This lowers your Social Security wages for the year, which can slightly reduce future benefits but increases current take-home pay.',
+      },
+      {
+        question: 'Can I have both an HSA and an FSA?',
+        answer:
+          'You cannot contribute to an HSA if you are covered by a general-purpose health FSA. You may be able to pair an HSA with a limited-purpose FSA that covers only dental, vision and preventive care, or a dependent care FSA with different limits. Check your plan documents.',
+      },
+    ],
+    sources: [...COMMON_FEDERAL_SOURCES, SOURCES.notice66],
+    related: [
+      { href: '/401k-calculator/', label: '401(k) Impact Calculator', badge: '401(k)', blurb: 'Compare a retirement deferral with HSA/FSA savings.' },
+      { href: '/', label: 'Texas Paycheck Calculator', badge: 'TX', blurb: 'See your take-home pay with pre-tax benefits.' },
+      { href: '/guides/what-is-fica-on-my-paycheck/', label: 'What Is FICA?', badge: 'GUIDE', blurb: 'Why health and HSA deductions lower FICA.' },
+    ],
+  },
+  {
+    slug: 'pay-frequency-converter',
+    path: '/pay-frequency-converter/',
+    title: 'Pay Frequency Converter 2027 – Weekly, Biweekly, Semimonthly & Monthly',
+    description:
+      'Convert an annual salary into weekly, biweekly, semimonthly and monthly gross and take-home pay for 2027, plus hourly and daily equivalents.',
+    h1: 'Pay Frequency Converter',
+    kicker: 'Pay schedule desk',
+    heroLead:
+      'The same salary looks different depending on how often you are paid. Enter an annual salary and state to see gross and take-home pay per week, every two weeks, twice a month and monthly.',
+    heroFact: {
+      value: '$60,000',
+      label: 'Annual salary converted into four pay schedules',
+      note: 'Biweekly gross is $2,307.69 and take-home is $1,940.69 (single, Texas). Monthly gross is $5,000 and take-home is $4,204.83.',
+    },
+    quickAnswer:
+      '<p><strong>A $60,000 salary is $1,153.85 gross per week, $2,307.69 every two weeks, $2,500 twice a month or $5,000 per month.</strong> For a single Texas worker with no deductions, take-home is about $970.35 weekly, $1,940.69 biweekly, $2,102.42 semimonthly or $4,204.83 monthly. The annual pay is identical — more frequent paychecks just mean smaller checks.</p>',
+    sections: [
+      {
+        id: 'pay-frequency-table',
+        title: 'Pay frequency comparison for a $60,000 salary',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Pay schedule</th><th>Checks per year</th><th>Gross per check</th><th>Take-home per check (TX, single)</th></tr></thead>
+            <tbody>
+              <tr><td>Weekly</td><td class="num">52</td><td class="num">$1,153.85</td><td class="num">$970.35</td></tr>
+              <tr><td>Every 2 weeks (biweekly)</td><td class="num">26</td><td class="num">$2,307.69</td><td class="num">$1,940.69</td></tr>
+              <tr><td>Twice a month (semimonthly)</td><td class="num">24</td><td class="num">$2,500.00</td><td class="num">$2,102.42</td></tr>
+              <tr><td>Monthly</td><td class="num">12</td><td class="num">$5,000.00</td><td class="num">$4,204.83</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Gross per check = annual salary ÷ checks per year. Take-home is the Texas single estimate with federal tax and FICA only, spread evenly across checks. The annual take-home is $50,458 in every column.</p>
+        `,
+      },
+      {
+        id: 'biweekly-vs-semimonthly',
+        title: 'Biweekly vs. semimonthly: which is right for you?',
+        html: `
+          <p><strong>Biweekly</strong> means every two weeks (26 checks a year, sometimes 27 in a calendar year). <strong>Semimonthly</strong> means twice a month (24 checks a year), usually on the 15th and the last day of the month.</p>
+          <ul class="check-list">
+            <li><strong>Biweekly:</strong> smaller checks that arrive on the same weekday; two months a year usually have a third paycheck, which is useful for extra savings or debt payments.</li>
+            <li><strong>Semimonthly:</strong> larger checks that line up with monthly bills; no three-check months.</li>
+            <li><strong>Monthly:</strong> one large check per month; requires careful budgeting for weekly expenses.</li>
+            <li><strong>Weekly:</strong> smallest and most frequent checks; sometimes preferred by hourly workers.</li>
+          </ul>
+        `,
+      },
+      {
+        id: 'gross-to-net-across-schedules',
+        title: 'Why the take-home per check is not exactly proportional',
+        html: `
+          <p>Annual taxes depend on your total annual wages, not on how often you are paid. This calculator divides the annual take-home estimate evenly across checks. Real payroll systems calculate withholding per period and round to the nearest cent, so a biweekly check times 26 may differ from the annual amount by a few cents.</p>
+          <p>If you have pre-tax deductions such as a 401(k) or health premiums, some benefits are deducted monthly (24 times) while others are deducted per paycheck. That can make a third paycheck in a biweekly month look larger. For a full estimate with deductions, use the <a href="/">paycheck calculator</a> for your state.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many paychecks are in a year?',
+        answer:
+          'Weekly pay gives 52 checks (53 in some years, including 2027 if you are paid every Friday), biweekly gives 26 or sometimes 27, semimonthly gives 24 and monthly gives 12.',
+      },
+      {
+        question: 'How much is $60,000 a year biweekly?',
+        answer:
+          '$60,000 divided by 26 is $2,307.69 gross per biweekly paycheck. A single Texas worker without pre-tax deductions takes home about $1,940.69 per check in 2027.',
+      },
+      {
+        question: 'Is biweekly better than monthly?',
+        answer:
+          'Neither changes your annual salary. More frequent paychecks make budgeting easier and can coincide with extra-paycheck months; monthly pay gives one larger check. Choose based on how you manage bills and savings.',
+      },
+      {
+        question: 'How do I convert a salary to an hourly rate?',
+        answer:
+          'Divide the annual salary by 2,080 full-time hours (40 hours × 52 weeks). A $60,000 salary is about $28.85 per hour. This calculator also shows a daily equivalent based on 260 workdays per year.',
+      },
+    ],
+    sources: COMMON_FEDERAL_SOURCES,
+    related: [
+      { href: '/hourly-to-salary-calculator/', label: 'Hourly to Salary Calculator', badge: 'HOURLY', blurb: 'Convert hourly rates with overtime.' },
+      { href: '/guides/how-many-paychecks-in-a-year/', label: 'How Many Paychecks in a Year?', badge: 'GUIDE', blurb: '2027 pay calendar and schedules.' },
+      { href: '/', label: 'Texas Paycheck Calculator', badge: 'TX', blurb: 'Add deductions and W-4 to your estimate.' },
+    ],
+  },
 ];
 
 export function getTool(slug: string): ToolPageData | undefined {

@@ -26,6 +26,11 @@ export const ES_TOOL_NAV = [
   { path: '/es/calculadora-de-impuestos-1099/', label: 'Impuestos 1099', badge: '1099' },
   { path: '/es/calculadora-de-costo-de-empleador/', label: 'Costo de empleador', badge: 'EMPLEADOR' },
   { path: '/es/calculadora-de-401k/', label: 'Calculadora de 401(k)', badge: '401(K)' },
+  { path: '/es/calculadora-de-retencion-w4/', label: 'Retención W-4', badge: 'W-4' },
+  { path: '/es/calculadora-de-horas-extra/', label: 'Horas extra', badge: 'EXTRA' },
+  { path: '/es/calculadora-de-finiquito/', label: 'Finiquito', badge: 'FINIQUITO' },
+  { path: '/es/calculadora-de-ahorro-hsa-fsa/', label: 'Ahorro HSA/FSA', badge: 'HSA/FSA' },
+  { path: '/es/conversor-de-frecuencia-de-pago/', label: 'Frecuencia de pago', badge: 'FRECUENCIA' },
 ];
 
 const FEDERAL: SourceLink[] = [
@@ -769,6 +774,475 @@ export const ES_TOOLS: EsToolData[] = [
       { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Agrega tu 401(k) y otras deducciones al cheque.' },
       { href: '/es/calculadora-de-aumento-de-sueldo/', label: 'Aumento de sueldo', badge: 'AUMENTO', blurb: 'Cuánto más recibes después de impuestos.' },
       { href: '/es/calculadora-de-impuestos-1099/', label: 'Impuestos 1099', badge: '1099', blurb: 'Alternativa de retiro para independientes.' },
+    ],
+  },
+  {
+    slug: 'calculadora-de-retencion-w4',
+    tool: 'w4-withholding-calculator',
+    path: '/es/calculadora-de-retencion-w4/',
+    title: 'Calculadora de retención W-4 2027 – Impuesto federal por cheque',
+    description:
+      'Escribe los pasos 2, 3 y 4 de tu Formulario W-4 de 2027 para estimar el impuesto federal retenido por cheque y tu pago neto con la Publicación 15-T del IRS.',
+    h1: 'Calculadora de retención W-4',
+    kicker: 'Mesa W-4',
+    heroLead:
+      'Cambiar tu W-4 cambia cada cheque. Escribe tu estado civil fiscal, salario y los pasos 2 a 4 del W-4 para ver el impuesto federal estimado por cheque y por año bajo reglas de 2027.',
+    heroFact: {
+      value: '$190.46',
+      label: 'Impuesto federal retenido por cheque quincenal con $60,000 (soltero, W-4 estándar)',
+      note: '$4,952 al año con las tablas del método porcentual de la Publicación 15-T (2027). Pago neto: $1,940.69 por cheque.',
+    },
+    quickAnswer:
+      '<p><strong>Un trabajador soltero que gana $60,000 con un W-4 estándar de 2027 tiene aproximadamente $190.46 de impuesto federal retenido cada cheque quincenal</strong> ($4,952 al año), y recibe unos $1,940.69 netos por cheque después de FICA. Marcar el Paso 2 (varios empleos) sube la retención federal a unos $332.49 por cheque. Un crédito de $2,000 en el Paso 3 la baja a unos $113.54 por cheque.</p>',
+    sections: [
+      {
+        id: 'como-cambia-w4-retencion',
+        title: 'Cómo cambia cada paso del W-4 tu cheque',
+        html: `
+          <p>Tu empleador calcula la retención federal con el Formulario W-4 que tiene archivado usando las tablas del método porcentual de la Publicación 15-T del IRS. Cada sección del formulario de 2027 hace algo distinto:</p>
+          <div class="check-grid">
+            <div class="check-card"><strong>Paso 1 — estado civil fiscal</strong>Soltero, casado en conjunto o jefe de familia elige la tabla de retención. Casado por separado usa la tabla de soltero.</div>
+            <div class="check-card"><strong>Paso 2 — varios empleos</strong>Marcar la casilla usa una tabla con menos crédito integrado, así que cada empleo retiene más. Es la solución habitual cuando dos ingresos generan un saldo a pagar en abril.</div>
+            <div class="check-card"><strong>Paso 3 — créditos</strong>Los dependientes y otros créditos reducen la retención anual dólar por dólar. Escribe el monto total del crédito, no un número de asignaciones.</div>
+            <div class="check-card"><strong>Paso 4 — ajustes</strong>4(a) otros ingresos se suman al salario gravable, 4(b) deducciones lo reducen y 4(c) pide un monto fijo adicional por cheque.</div>
+          </div>
+        `,
+      },
+      {
+        id: 'ejemplos-w4-2027',
+        title: 'Ejemplos de retención W-4 para 2027',
+        html: `
+          <p>Así cambia la retención federal de un trabajador soltero pagado cada dos semanas con $60,000 de salario según datos comunes del W-4:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Configuración del W-4</th><th>Impuesto federal al año</th><th>Por cheque quincenal</th></tr></thead>
+            <tbody>
+              <tr><td>W-4 estándar (sin pasos 2 a 4)</td><td class="num">$4,952.00</td><td class="num">$190.46</td></tr>
+              <tr><td>Paso 2 marcado (varios empleos)</td><td class="num">$8,644.64</td><td class="num">$332.49</td></tr>
+              <tr><td>Crédito de $2,000 en el Paso 3</td><td class="num">$2,952.00</td><td class="num">$113.54</td></tr>
+              <tr><td>$50 extra por cheque en el Paso 4(c)</td><td class="num">$6,252.00</td><td class="num">$240.46</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Soltero, salario de $60,000, Texas (sin impuesto estatal sobre salarios), pago quincenal, sin deducciones antes de impuestos, tablas de 2027 de la Publicación 15-T. Cada ejemplo cambia una sola cosa.</p>
+          <p>El Paso 2 casi duplica la retención de este trabajador porque la tabla estándar incluye la deducción estándar completa de soltero y los tramos bajos. El Paso 3 la reduce. Usa la calculadora de arriba para combinar varios pasos a la vez.</p>
+        `,
+      },
+      {
+        id: 'cuando-actualizar-w4',
+        title: 'Cuándo entregar un nuevo W-4 a tu empleador',
+        html: `
+          <ul class="check-list">
+            <li><strong>Cambios de vida:</strong> matrimonio, divorcio, un hijo, tu pareja empieza o deja de trabajar, o un segundo empleo.</li>
+            <li><strong>Cambios grandes de ingreso:</strong> aumento, bono, ingresos adicionales o una deducción detallada que esperas reclamar.</li>
+            <li><strong>Reembolso demasiado grande o saldo a pagar:</strong> compara el reembolso del año pasado con tu W-4 actual y ajusta créditos o retención extra.</li>
+            <li><strong>Cambio de empleo:</strong> cada empleador nuevo necesita un W-4 nuevo; el anterior no te sigue.</li>
+          </ul>
+          <p>Entrega el formulario completo a tu empleador, no al IRS. Los empleadores no envían los W-4 a la agencia; los guardan para nómina. Revisa después de unos cheques que la nueva retención coincida con tu estimación.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuánto impuesto federal se retiene con $60,000 y un W-4 estándar?',
+        answer:
+          'Un trabajador soltero pagado cada dos semanas tiene aproximadamente $4,952 al año retenidos con las tablas del método porcentual de 2027, o $190.46 por cheque. Eso es solo impuesto federal sobre la renta; FICA es aparte. Texas no tiene impuesto estatal sobre la renta.',
+      },
+      {
+        question: '¿Cuánto más se retiene si marco el Paso 2 de mi W-4?',
+        answer:
+          'Para un trabajador soltero con $60,000 pagado cada dos semanas en 2027, marcar el Paso 2 sube la retención federal de unos $190.46 a $332.49 por cheque. El Paso 2 está diseñado para dos empleos o una pareja que trabaja, para que cada empleo retenga más cerca de su parte del impuesto total.',
+      },
+      {
+        question: '¿Cómo escribo créditos en el Paso 3 del W-4?',
+        answer:
+          'Escribe el monto total en dólares de los créditos que esperas para el año —por ejemplo, $2,000 como total único por dos hijos con el crédito tributario por hijos— en lugar de un número de asignaciones. El crédito reduce la retención dólar por dólar.',
+      },
+      {
+        question: '¿Puedo pedir un monto fijo extra en mi W-4?',
+        answer:
+          'Sí. Usa el Paso 4(c) para pedir a tu empleador que retenga un monto fijo adicional de cada cheque. Es útil si tienes ingresos adicionales, una pareja con ingresos o un saldo a pagar predecible que el Paso 2 no cubre del todo.',
+      },
+    ],
+    sources: [
+      ...FEDERAL,
+      { label: 'IRS: Formulario W-4 (2027)', url: 'https://www.irs.gov/pub/irs-pdf/fw4.pdf' },
+    ],
+    related: [
+      { href: '/es/calculadora-de-bonos/', label: 'Calculadora de bonos', badge: 'BONO', blurb: 'Por qué un bono se retiene al 22%.' },
+      { href: '/es/guias/que-es-fit-en-mi-cheque-de-pago/', label: '¿Qué es FIT?', badge: 'GUÍA', blurb: 'La línea del impuesto federal explicada.' },
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Mira impuesto federal, FICA y pago neto juntos.' },
+    ],
+  },
+  {
+    slug: 'calculadora-de-horas-extra',
+    tool: 'overtime-pay-calculator',
+    path: '/es/calculadora-de-horas-extra/',
+    title: 'Calculadora de horas extra 2027 – Tiempo y medio y pago neto',
+    description:
+      'Calcula horas extra a 1.5× y tiempo doble a 2×, el sueldo bruto anual y el pago neto estimado después de impuestos federales, estatales y FICA de 2027.',
+    h1: 'Calculadora de horas extra',
+    kicker: 'Mesa de horas extra',
+    heroLead:
+      'Las horas extra agregan 1.5 veces tu tarifa regular por las horas después de 40 en una semana. Escribe tu tarifa, horas regulares, horas extra y semanas trabajadas para ver el pago bruto extra y el pago neto estimado.',
+    heroFact: {
+      value: '$9,750',
+      label: 'Pago de horas extra por 5 horas adicionales semanales a $25/hora durante 52 semanas',
+      note: 'El sueldo bruto sube de $52,000 a $61,750 antes de impuestos. El pago neto es de unos $51,864 al año en Texas, o $1,994.77 cada dos semanas.',
+    },
+    quickAnswer:
+      '<p><strong>A $25 por hora, 5 horas extra semanales agregan $9,750 al año</strong> (5 × $37.50 × 52 semanas). El sueldo bruto total es de $61,750 incluyendo 40 horas regulares. Un trabajador soltero en Texas sin deducciones recibe aproximadamente <strong>$51,864.12 netos al año</strong>, o $1,994.77 cada dos semanas. La prima de horas extra —el 0.5× adicional— es de $3,250 de ese aumento; el resto es pago por las horas trabajadas.</p>',
+    sections: [
+      {
+        id: 'como-se-calculan-horas-extra',
+        title: 'Cómo se calculan las horas extra',
+        html: `
+          <p>Según la Ley de Normas Justas de Trabajo (FLSA) federal, los trabajadores por hora cubiertos deben recibir <strong>1.5 veces su tarifa regular</strong> por las horas trabajadas más de 40 en una semana de trabajo. El tiempo doble a 2× no es un requisito federal; aplica cuando el empleador lo promete, un contrato sindical lo exige o una ley estatal lo ordena para ciertos turnos.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Componente</th><th>Fórmula</th><th>Ejemplo: $25/hora, 5 hrs extra, 52 semanas</th></tr></thead>
+            <tbody>
+              <tr><td>Pago regular</td><td>40 × $25 × 52</td><td class="num">$52,000</td></tr>
+              <tr><td>Pago de horas extra (1.5×)</td><td>5 × $37.50 × 52</td><td class="num">$9,750</td></tr>
+              <tr><td>Prima de horas extra</td><td>5 × $12.50 × 52</td><td class="num">$3,250</td></tr>
+              <tr><td>Pago de tiempo doble (2×)</td><td>Horas × $50 × 52</td><td class="num">$0</td></tr>
+              <tr><td>Sueldo bruto total</td><td>Regular + extra + doble</td><td class="num">$61,750</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">La prima de horas extra es la mitad adicional de la tarifa por las horas extra. El aumento total de horas extra incluye tanto el pago regular por esas horas como la prima.</p>
+        `,
+      },
+      {
+        id: 'impuestos-horas-extra',
+        title: 'Impuestos y pago neto de las horas extra',
+        html: `
+          <p>Las horas extra se gravan como salario ordinario para el impuesto federal sobre la renta, el impuesto estatal y FICA. No existe una tasa federal especial para horas extra, aunque un cheque más grande puede elevar la retención en ese período. Algunos estados ofrecen deducciones o exenciones limitadas para horas extra con reglas y requisitos propios.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Sin horas extra</th><th>Con 5 horas extra</th><th>Cambio</th></tr></thead>
+            <tbody>
+              <tr><td>Bruto: $52,000</td><td>Bruto: $61,750</td><td class="num">+$9,750</td></tr>
+              <tr><td>Pago neto (TX): $44,030</td><td>Pago neto (TX): $51,864.12</td><td class="num">+$7,834.12</td></tr>
+              <tr><td>Neto quincenal: $1,693.46</td><td>Neto quincenal: $1,994.77</td><td class="num">+$301.31</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Soltero, sin deducciones antes de impuestos, Texas (sin impuesto estatal sobre salarios), pago quincenal, reglas de 2027, 40 horas regulares más 5 horas extra a $25/hora durante 52 semanas.</p>
+          <p>Aproximadamente el 80% del bruto extra por horas extra llega al trabajador en este ejemplo de Texas; el resto va al impuesto federal sobre la renta y FICA. En estados con impuesto sobre la renta, el aumento neto es menor.</p>
+        `,
+      },
+      {
+        id: 'reglas-horas-extra',
+        title: 'Reglas federales, estatales y para asalariados',
+        html: `
+          <ul class="check-list">
+            <li><strong>Semana de trabajo, no período de pago:</strong> las horas extra se cuentan por semana laboral (168 horas, normalmente lunes a domingo). Trabajar 45 horas una semana y 35 la siguiente no promedia a 40.</li>
+            <li><strong>Tarifa regular:</strong> los bonos no discrecionales, diferenciales de turno y otros pagos pueden aumentar la tarifa regular usada para calcular las horas extra.</li>
+            <li><strong>Asalariado no siempre es exento:</strong> los empleados asalariados por debajo del umbral salarial o en ciertos puestos pueden tener derecho a horas extra. Las funciones del puesto también importan.</li>
+            <li><strong>Reglas estatales:</strong> algunos estados exigen horas extra diarias (después de 8 o 12 horas), tiempo doble en ciertos turnos o umbrales más altos. Consulta tu departamento estatal de trabajo.</li>
+          </ul>
+          <p>Esta calculadora es una estimación educativa. Confirma tu derecho legal a horas extra con tu oficina estatal de trabajo o un profesional calificado.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuánto es tiempo y medio a $25 por hora?',
+        answer:
+          '$25 × 1.5 = $37.50 por hora extra. Con 5 horas extra por semana durante 52 semanas, son $9,750 de pago de horas extra además de $52,000 de pago regular por 40 horas.',
+      },
+      {
+        question: '¿Cómo se gravan las horas extra?',
+        answer:
+          'Las horas extra se gravan como salario ordinario para el impuesto federal, estatal y FICA. No existe una tasa federal separada para horas extra. Un sueldo bruto más alto en una semana puede aumentar la retención de ese cheque, pero tu declaración anual reconcilia el impuesto total.',
+      },
+      {
+        question: '¿Cuándo aplica el tiempo doble?',
+        answer:
+          'El tiempo doble a 2× no es obligatorio por la FLSA federal. Aplica cuando una política del empleador, un contrato sindical o una ley estatal lo establecen. Puedes escribir esas horas por separado en la calculadora para ver el impacto bruto y neto.',
+      },
+      {
+        question: '¿Las horas extra cuentan para la base del Seguro Social?',
+        answer:
+          'Sí. El pago de horas extra son salarios para el Seguro Social y Medicare. Cuando los salarios acumulados superan $192,300 en 2027, se deja de retener el Seguro Social por el resto del año, mientras Medicare continúa.',
+      },
+    ],
+    sources: [
+      ...FEDERAL,
+      { label: 'Departamento de Trabajo de EE. UU.: horas extra bajo la FLSA', url: 'https://www.dol.gov/agencies/whd/overtime' },
+    ],
+    related: [
+      { href: '/es/calculadora-de-salario-por-hora/', label: 'Calculadora de salario por hora', badge: 'HORA', blurb: 'Convierte una tarifa por hora en pago anual.' },
+      { href: '/es/guias/tabla-de-salario-por-hora/', label: 'Tabla de salario por hora', badge: 'GUÍA', blurb: 'Tarifas comunes convertidas a pago anual.' },
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Cambia a modo por hora para estimar horas extra.' },
+    ],
+  },
+  {
+    slug: 'calculadora-de-finiquito',
+    tool: 'severance-pay-calculator',
+    path: '/es/calculadora-de-finiquito/',
+    title: 'Calculadora de finiquito 2027 – Impuestos y pago neto',
+    description:
+      'Estima cuánto de tu finiquito de 2027 conservas después de la retención federal suplementaria del 22%, Seguro Social, Medicare e impuestos estatales.',
+    h1: 'Calculadora de finiquito (severance)',
+    kicker: 'Mesa de finiquitos',
+    heroLead:
+      'El finiquito suele gravarse como salario suplementario. Escribe el monto y tus salarios acumulados del año para ver la retención federal estimada del 22%, FICA, impuestos estatales y locales, y lo que llega a tu cuenta.',
+    heroFact: {
+      value: '$7,035',
+      label: 'Finiquito neto estimado de un pago de $10,000 en Texas (soltero, $60,000 acumulados)',
+      note: 'Retención federal de $2,200 (22%), FICA de $765, sin impuesto estatal de Texas. El 22% es retención, no necesariamente el impuesto final.',
+    },
+    quickAnswer:
+      '<p><strong>Un finiquito de $10,000 en Texas deja aproximadamente $7,035</strong> para un trabajador soltero con $60,000 de salarios acumulados en el año. Eso asume $2,200 de retención federal suplementaria (22%), $620 de Seguro Social y $145 de Medicare, y ningún impuesto estatal sobre la renta. En un estado con impuesto sobre la renta, también aplica la retención estatal y local. El 22% es un pago anticipado: tu declaración anual reconcilia el impuesto real.</p>',
+    sections: [
+      {
+        id: 'como-se-grava-finiquito',
+        title: 'Cómo se grava el finiquito en 2027',
+        html: `
+          <div class="check-grid">
+            <div class="check-card"><strong>Retención federal</strong>El finiquito generalmente es salario suplementario. Si se paga por separado del salario regular, la mayoría de los empleadores retiene 22% fijo hasta $1 millón y 37% por encima de $1 millón.</div>
+            <div class="check-card"><strong>FICA</strong>El finiquito son salarios para el Seguro Social y Medicare. Espera 6.2% de Seguro Social hasta que los salarios acumulados lleguen a $192,300, más 1.45% de Medicare y 0.9% adicional sobre $200,000.</div>
+            <div class="check-card"><strong>Impuesto estatal y local</strong>La mayoría de los estados gravan el finiquito como ingreso ordinario. Algunos retienen a una tasa suplementaria fija; otros lo suman al salario regular. También pueden aplicar impuestos locales.</div>
+            <div class="check-card"><strong>Impuesto final al declarar</strong>Tu impuesto real sobre el finiquito depende del ingreso anual total, deducciones y créditos. Si tu tasa marginal es menor al 22%, parte de la retención puede volver como reembolso.</div>
+          </div>
+        `,
+      },
+      {
+        id: 'ejemplos-finiquito',
+        title: 'Ejemplos de finiquito neto',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Monto del finiquito</th><th>Federal 22%</th><th>FICA 7.65%</th><th>Impuesto estatal (TX)</th><th>Neto estimado</th></tr></thead>
+            <tbody>
+              <tr><td>$5,000</td><td class="num">$1,100.00</td><td class="num">$382.50</td><td class="num">$0.00</td><td class="num">$3,517.50</td></tr>
+              <tr><td>$10,000</td><td class="num">$2,200.00</td><td class="num">$765.00</td><td class="num">$0.00</td><td class="num">$7,035.00</td></tr>
+              <tr><td>$25,000</td><td class="num">$5,500.00</td><td class="num">$1,912.50</td><td class="num">$0.00</td><td class="num">$17,587.50</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Soltero, Texas, salarios acumulados de $60,000 (por debajo de la base del Seguro Social), sin deducciones antes de impuestos. FICA aplica al 7.65% hasta alcanzar el límite anual del Seguro Social.</p>
+        `,
+      },
+      {
+        id: 'planificar-finiquito',
+        title: 'Cómo planificar un pago de finiquito',
+        html: `
+          <ul class="check-list">
+            <li><strong>Revisa tu tasa marginal:</strong> si tu ingreso total te ubica en el tramo federal del 12% o 22%, la retención del 22% es cercana. En el tramo del 24% o más, podrías deber más en abril.</li>
+            <li><strong>Impuestos pagados por el empleador:</strong> si tu empleador paga tu parte de retención como beneficio adicional, el monto bruto sube y la retención también. Pide a nómina el detalle del gross-up.</li>
+            <li><strong>Seguro médico y 401(k):</strong> el finiquito puede aumentar los salarios anuales y afectar límites de aportación o elegibilidad de beneficios. Confirma el momento con recursos humanos.</li>
+            <li><strong>Reglas estatales:</strong> el trato estatal varía. Algunos estados tienen reglas especiales para finiquitos o pagos relacionados con jubilación.</li>
+            <li><strong>No es asesoría fiscal:</strong> para paquetes grandes, consulta a un profesional fiscal antes de elegir pago único o en cuotas.</li>
+          </ul>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuánto impuesto se retiene de un finiquito de $10,000?',
+        answer:
+          'En Texas, un trabajador soltero con $60,000 de salarios acumulados tiene aproximadamente $2,965 retenidos: $2,200 de impuesto federal suplementario (22%), $620 de Seguro Social y $145 de Medicare. El pago neto es de unos $7,035. El impuesto estatal sobre la renta lo reduce más en estados que gravan salarios.',
+      },
+      {
+        question: '¿El finiquito se grava al 22%?',
+        answer:
+          'Si se paga por separado del salario regular, los empleadores suelen retener una tasa federal fija del 22% sobre el primer $1 millón de salarios suplementarios y 37% por encima de $1 millón. Es retención, no un tramo de impuesto final; tu declaración anual determina el impuesto real.',
+      },
+      {
+        question: '¿El finiquito cuenta para la base del Seguro Social?',
+        answer:
+          'Sí. El finiquito son salarios para FICA y cuenta para la base del Seguro Social de $192,300 y el umbral de Medicare adicional de $200,000 en 2027. Si los salarios acumulados ya superaron $192,300, no se retiene Seguro Social adicional.',
+      },
+      {
+        question: '¿Mi empleador puede pagar los impuestos de mi finiquito?',
+        answer:
+          'Algunos empleadores hacen un gross-up del finiquito para cubrir la retención del empleado. Ese monto adicional suele ser salario gravable en sí mismo, así que el bruto y la retención aumentan. Pide a tu empleador que muestre el cálculo del gross-up.',
+      },
+    ],
+    sources: FEDERAL,
+    related: [
+      { href: '/es/calculadora-de-bonos/', label: 'Calculadora de bonos', badge: 'BONO', blurb: 'Las mismas reglas del 22% que un bono.' },
+      { href: '/es/calculadora-de-impuestos-1099/', label: 'Impuestos 1099', badge: '1099', blurb: 'Si tu próximo ingreso es por cuenta propia.' },
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Estima tus cheques regulares después de impuestos.' },
+    ],
+  },
+  {
+    slug: 'calculadora-de-ahorro-hsa-fsa',
+    tool: 'hsa-fsa-tax-savings-calculator',
+    path: '/es/calculadora-de-ahorro-hsa-fsa/',
+    title: 'Calculadora de ahorro fiscal HSA y FSA 2027 – Renta y FICA',
+    description:
+      'Estima el ahorro en impuesto federal sobre la renta, impuesto estatal y FICA de tus aportaciones HSA o FSA de salud de 2027, el costo neto y el impacto en tu pago neto.',
+    h1: 'Calculadora de ahorro fiscal HSA y FSA',
+    kicker: 'Mesa de beneficios',
+    heroLead:
+      'Las aportaciones a HSA y FSA por nómina reducen tanto el impuesto sobre la renta como FICA. Escribe tu aportación, salario y estado para ver el ahorro estimado, el costo neto y cuánto cambia tu pago neto.',
+    heroFact: {
+      value: '$884.25',
+      label: 'Ahorro estimado con una aportación de $4,500 a HSA solo titular ($60,000 de salario, Texas, soltero)',
+      note: '$540 de impuesto federal sobre la renta + $344.25 de FICA. Costo neto tras ahorro: $3,615.75; $173.08 por cheque quincenal.',
+    },
+    quickAnswer:
+      '<p><strong>Una aportación de $4,500 a un HSA solo titular con $60,000 de salario ahorra aproximadamente $884.25 en impuestos</strong> para un trabajador soltero en Texas en 2027: $540 de impuesto federal sobre la renta (tramo del 12%) y $344.25 de FICA (7.65%). El costo neto después del ahorro es de $3,615.75, o unos $173.08 por cheque quincenal. Las aportaciones a HSA y FSA de salud por nómina reducen tanto el impuesto sobre la renta como el Seguro Social y Medicare.</p>',
+    sections: [
+      {
+        id: 'como-ahorran-impuestos-hsa-fsa',
+        title: 'HSA vs. FSA: cómo funcionan los ahorros de impuestos',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Característica</th><th>HSA (2027)</th><th>FSA de salud (2027)</th></tr></thead>
+            <tbody>
+              <tr><td>Límite de aportación</td><td class="num">$4,500 solo titular; $9,000 familiar</td><td class="num">$3,500 por empleado</td></tr>
+              <tr><td>Reduce el impuesto federal sobre la renta</td><td>Sí, por nómina o deducción</td><td>Sí, por nómina</td></tr>
+              <tr><td>Reduce el Seguro Social y Medicare</td><td>Sí, por nómina</td><td>Sí, por nómina</td></tr>
+              <tr><td>Reduce el impuesto estatal sobre la renta</td><td>Generalmente; California y Nueva Jersey no siguen la deducción</td><td>Generalmente; revisa tu estado</td></tr>
+              <tr><td>Acumulación</td><td>El saldo no usado pasa al siguiente año y puede invertirse</td><td>Acumulación o período de gracia limitado si el plan lo ofrece</td></tr>
+              <tr><td>Elegibilidad</td><td>Requiere un plan de salud de deducible alto</td><td>Lo ofrece tu empleador</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Límites de 2027 del Aviso 2026-66 del IRS y el límite de FSA de salud de 2027. Las aportaciones adicionales por edad (55+ en HSA) no se incluyen en estas cifras. Los límites son por persona, no por cheque.</p>
+        `,
+      },
+      {
+        id: 'ejemplos-ahorro-hsa-fsa',
+        title: 'Ejemplos de ahorro con HSA y FSA',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Aportación (Texas, soltero, $60,000 de salario)</th><th>Impuesto federal ahorrado</th><th>FICA ahorrado</th><th>Ahorro total</th><th>Costo neto</th></tr></thead>
+            <tbody>
+              <tr><td>$2,000 HSA</td><td class="num">$240.00</td><td class="num">$153.00</td><td class="num">$393.00</td><td class="num">$1,607.00</td></tr>
+              <tr><td>$4,500 HSA (límite solo titular)</td><td class="num">$540.00</td><td class="num">$344.25</td><td class="num">$884.25</td><td class="num">$3,615.75</td></tr>
+              <tr><td>$3,500 FSA de salud (límite)</td><td class="num">$420.00</td><td class="num">$267.75</td><td class="num">$687.75</td><td class="num">$2,812.25</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Las estimaciones asumen que no hay otras deducciones antes de impuestos y Texas (sin impuesto estatal sobre salarios). El ahorro federal depende de tu tramo marginal; un contribuyente del tramo del 22% ahorra más impuesto federal, y un estado con impuesto sobre la renta agrega ahorro estatal.</p>
+        `,
+      },
+      {
+        id: 'elegir-hsa-fsa',
+        title: 'Cómo elegir entre HSA y FSA',
+        html: `
+          <ul class="check-list">
+            <li><strong>HSA si tienes un plan de salud de deducible alto que califica:</strong> límites más bajos que una FSA, pero el saldo pasa de un año a otro, puede invertirse después de cierto monto y los retiros para gastos médicos calificados están libres de impuestos.</li>
+            <li><strong>FSA si necesitas gastos médicos predecibles:</strong> disponible de inmediato para gastos elegibles y útil si no tienes un plan que califique para HSA, pero aplican reglas de “úsalo o piérdelo” con acumulación o gracia limitada.</li>
+            <li><strong>Coordina los límites:</strong> no puedes aportar a un HSA mientras estés cubierto por un FSA de salud de propósito general. Un FSA de propósito limitado para dental y visión puede convivir con un HSA.</li>
+            <li><strong>Por nómina es mejor:</strong> las aportaciones mediante un plan de cafetería evitan no solo el impuesto sobre la renta sino también FICA. Las aportaciones deducidas en tu declaración ahorran renta pero no FICA.</li>
+          </ul>
+          <p>Esta herramienta es una estimación educativa y no es asesoría fiscal ni de beneficios. Confirma la elegibilidad de la cuenta y las reglas del plan con tu empleador o administrador de beneficios.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuánto ahorra un HSA en impuestos?',
+        answer:
+          'Para un trabajador soltero en Texas que gana $60,000 en 2027, una aportación de $4,500 a un HSA solo titular por nómina ahorra unos $540 de impuesto federal sobre la renta y $344.25 de FICA, para $884.25 en total. En un estado con impuesto sobre la renta, el ahorro estatal se suma; California y Nueva Jersey no siguen la deducción de HSA.',
+      },
+      {
+        question: '¿Cuál es el límite de HSA y FSA para 2027?',
+        answer:
+          'Para 2027, el límite de HSA es de $4,500 para cobertura solo titular y $9,000 para cobertura familiar, más aportaciones adicionales para mayores de 55 años. El límite de reducción salarial del FSA de salud es de $3,500 por empleado.',
+      },
+      {
+        question: '¿Las aportaciones a FSA reducen el Seguro Social y Medicare?',
+        answer:
+          'Sí, si se hacen mediante una deducción de nómina de un plan de cafetería de la Sección 125. Las aportaciones al FSA de salud reducen el impuesto federal sobre la renta y FICA. Eso baja tus salarios del Seguro Social del año, lo que puede reducir ligeramente beneficios futuros pero aumenta el pago neto actual.',
+      },
+      {
+        question: '¿Puedo tener HSA y FSA al mismo tiempo?',
+        answer:
+          'No puedes aportar a un HSA si estás cubierto por un FSA de salud de propósito general. Puedes combinar un HSA con un FSA de propósito limitado que cubra solo dental, visión y atención preventiva, o con un FSA de cuidado de dependientes con límites distintos. Revisa los documentos de tu plan.',
+      },
+    ],
+    sources: [
+      ...FEDERAL,
+      { label: 'Aviso 2026-66 del IRS: límites de planes de retiro y salud 2027', url: 'https://www.irs.gov/pub/irs-drop/n-26-66.pdf' },
+    ],
+    related: [
+      { href: '/es/calculadora-de-401k/', label: 'Calculadora de 401(k)', badge: '401(K)', blurb: 'Compara una aportación de retiro con el ahorro HSA/FSA.' },
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Mira tu pago neto con beneficios antes de impuestos.' },
+      { href: '/es/guias/que-es-fica-en-mi-cheque-de-pago/', label: '¿Qué es FICA?', badge: 'GUÍA', blurb: 'Por qué salud y HSA reducen FICA.' },
+    ],
+  },
+  {
+    slug: 'conversor-de-frecuencia-de-pago',
+    tool: 'pay-frequency-converter',
+    path: '/es/conversor-de-frecuencia-de-pago/',
+    title: 'Conversor de frecuencia de pago 2027 – Semanal, quincenal y mensual',
+    description:
+      'Convierte un salario anual en pago semanal, quincenal, dos veces al mes y mensual, bruto y neto para 2027, además de equivalentes por hora y por día.',
+    h1: 'Conversor de frecuencia de pago',
+    kicker: 'Mesa de frecuencias',
+    heroLead:
+      'El mismo salario se ve distinto según cada cuánto te pagan. Escribe un salario anual y tu estado para ver el pago bruto y neto por semana, cada dos semanas, dos veces al mes y mensual.',
+    heroFact: {
+      value: '$60,000',
+      label: 'Salario anual convertido en cuatro frecuencias de pago',
+      note: 'El bruto quincenal es $2,307.69 y el neto $1,940.69 (soltero, Texas). El bruto mensual es $5,000 y el neto $4,204.83.',
+    },
+    quickAnswer:
+      '<p><strong>Un salario de $60,000 es $1,153.85 brutos por semana, $2,307.69 cada dos semanas, $2,500 dos veces al mes o $5,000 al mes.</strong> Para un trabajador soltero en Texas sin deducciones, el pago neto es de unos $970.35 semanales, $1,940.69 quincenales, $2,102.42 dos veces al mes o $4,204.83 mensuales. El pago anual es idéntico: cheques más frecuentes solo significan cheques más pequeños.</p>',
+    sections: [
+      {
+        id: 'tabla-frecuencia-pago',
+        title: 'Comparación de frecuencias para un salario de $60,000',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Frecuencia de pago</th><th>Cheques al año</th><th>Bruto por cheque</th><th>Neto por cheque (TX, soltero)</th></tr></thead>
+            <tbody>
+              <tr><td>Semanal</td><td class="num">52</td><td class="num">$1,153.85</td><td class="num">$970.35</td></tr>
+              <tr><td>Cada 2 semanas (quincenal)</td><td class="num">26</td><td class="num">$2,307.69</td><td class="num">$1,940.69</td></tr>
+              <tr><td>Dos veces al mes (semi-mensual)</td><td class="num">24</td><td class="num">$2,500.00</td><td class="num">$2,102.42</td></tr>
+              <tr><td>Mensual</td><td class="num">12</td><td class="num">$5,000.00</td><td class="num">$4,204.83</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Bruto por cheque = salario anual ÷ cheques al año. El neto es la estimación de Texas para soltero con solo impuesto federal y FICA, repartida de forma uniforme. El pago neto anual es de $50,458 en todas las columnas.</p>
+        `,
+      },
+      {
+        id: 'quincenal-vs-semi-mensual',
+        title: 'Quincenal vs. dos veces al mes: ¿cuál te conviene?',
+        html: `
+          <p><strong>Quincenal</strong> significa cada dos semanas (26 cheques al año, a veces 27 en un año calendario). <strong>Dos veces al mes</strong> significa semi-mensual (24 cheques al año), normalmente el día 15 y el último del mes.</p>
+          <ul class="check-list">
+            <li><strong>Quincenal:</strong> cheques más pequeños que llegan el mismo día de la semana; dos meses al año suelen tener un tercer cheque, útil para ahorro extra o pago de deudas.</li>
+            <li><strong>Semi-mensual:</strong> cheques más grandes que coinciden con las facturas mensuales; no hay meses con tres cheques.</li>
+            <li><strong>Mensual:</strong> un cheque grande al mes; requiere presupuestar con cuidado los gastos semanales.</li>
+            <li><strong>Semanal:</strong> cheques más pequeños y frecuentes; a veces preferido por trabajadores por hora.</li>
+          </ul>
+        `,
+      },
+      {
+        id: 'bruto-a-neto-frecuencias',
+        title: 'Por qué el neto por cheque no es exactamente proporcional',
+        html: `
+          <p>Los impuestos anuales dependen de tu salario anual total, no de cada cuánto te pagan. Esta calculadora divide el pago neto anual estimado de forma uniforme entre cheques. Los sistemas reales de nómina calculan la retención por período y redondean al centavo, así que un cheque quincenal multiplicado por 26 puede diferir del monto anual por unos centavos.</p>
+          <p>Si tienes deducciones antes de impuestos como un 401(k) o primas de salud, algunos beneficios se descuentan mensualmente (24 veces) y otros por cheque. Eso puede hacer que un tercer cheque en un mes quincenal se vea más grande. Para una estimación completa con deducciones, usa la <a href="/es/">calculadora de cheque de pago</a> de tu estado.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuántos cheques de pago hay en un año?',
+        answer:
+          'El pago semanal da 52 cheques (53 en algunos años, incluido 2027 si te pagan cada viernes), el quincenal da 26 o a veces 27, el semi-mensual da 24 y el mensual da 12.',
+      },
+      {
+        question: '¿Cuánto es $60,000 al año quincenal?',
+        answer:
+          '$60,000 dividido entre 26 son $2,307.69 brutos por cheque quincenal. Un trabajador soltero en Texas sin deducciones antes de impuestos recibe unos $1,940.69 netos por cheque en 2027.',
+      },
+      {
+        question: '¿Es mejor quincenal que mensual?',
+        answer:
+          'Ninguno cambia tu salario anual. Cheques más frecuentes facilitan el presupuesto y pueden coincidir con meses de cheque extra; el pago mensual da un cheque más grande. Elige según cómo manejes facturas y ahorro.',
+      },
+      {
+        question: '¿Cómo convierto un salario a tarifa por hora?',
+        answer:
+          'Divide el salario anual entre 2,080 horas de tiempo completo (40 horas × 52 semanas). Un salario de $60,000 equivale a unos $28.85 por hora. Esta calculadora también muestra un equivalente diario basado en 260 días laborables al año.',
+      },
+    ],
+    sources: FEDERAL,
+    related: [
+      { href: '/es/calculadora-de-salario-por-hora/', label: 'Calculadora de salario por hora', badge: 'HORA', blurb: 'Convierte tarifas por hora con horas extra.' },
+      { href: '/es/guias/cuantos-cheques-de-pago-en-un-ano/', label: '¿Cuántos cheques de pago al año?', badge: 'GUÍA', blurb: 'Calendario de pagos y frecuencias de 2027.' },
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Agrega deducciones y W-4 a tu estimación.' },
     ],
   },
 ];

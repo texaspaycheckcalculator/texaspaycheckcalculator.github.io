@@ -181,6 +181,16 @@ const EXPECTED_ROUTES = [
   'es/calculadora-de-bonos/index.html',
   'es/calculadora-de-impuestos-1099/index.html',
   'es/calculadora-de-401k/index.html',
+  'w4-withholding-calculator/index.html',
+  'overtime-pay-calculator/index.html',
+  'severance-pay-calculator/index.html',
+  'hsa-fsa-tax-savings-calculator/index.html',
+  'pay-frequency-converter/index.html',
+  'es/calculadora-de-retencion-w4/index.html',
+  'es/calculadora-de-horas-extra/index.html',
+  'es/calculadora-de-finiquito/index.html',
+  'es/calculadora-de-ahorro-hsa-fsa/index.html',
+  'es/conversor-de-frecuencia-de-pago/index.html',
   'es/embed/index.html',
   'es/privacidad/index.html',
   'es/metodologia/index.html',
@@ -213,7 +223,7 @@ for (const route of EXPECTED_ROUTES) {
 }
 
 // Sitemap count sanity
-if (sitemapPaths.size < 88) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
+if (sitemapPaths.size < 98) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
 
 // hreflang pairs: English home and Spanish home must point at each other, and Spanish pages must declare es-US
 const hreflangChecks = [

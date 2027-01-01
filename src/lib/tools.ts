@@ -392,6 +392,288 @@ export function calculateSelfEmployment(input: SelfEmploymentInput): SelfEmploym
 }
 
 /* ------------------------------------------------------------------ */
+/* W-4 withholding estimator                                           */
+/* ------------------------------------------------------------------ */
+
+export interface W4Input {
+  annualSalary: number;
+  payFrequency: PayFrequency;
+  filingStatus: FilingStatus;
+  step2: boolean;
+  credits: number;
+  otherIncome: number;
+  deductions: number;
+  extraPerPaycheck: number;
+  state: StateKey;
+  nyResidency?: NyResidency;
+}
+
+export interface W4Result {
+  result: PaycheckResult;
+  federalIncomeTax: number;
+  federalPerPaycheck: number;
+  federalPerYear: number;
+  taxableWages: number;
+  fica: number;
+  netAnnual: number;
+  netPerPaycheck: number;
+}
+
+export function calculateW4(input: W4Input): W4Result {
+  const base = stateBase(input.state, input.filingStatus, input.nyResidency ?? 'nyc');
+  const result = calculatePaycheck({
+    ...base,
+    annualSalary: safe(input.annualSalary),
+    payFrequency: input.payFrequency,
+    w4Step2: Boolean(input.step2),
+    w4Credits: safe(input.credits),
+    w4OtherIncome: safe(input.otherIncome),
+    w4Deductions: safe(input.deductions),
+    w4ExtraPerPaycheck: safe(input.extraPerPaycheck),
+  });
+  return {
+    result,
+    federalIncomeTax: result.federalIncomeTax,
+    federalPerPaycheck: round2(result.federalIncomeTax / result.periodsPerYear),
+    federalPerYear: result.federalIncomeTax,
+    taxableWages: result.federalTaxableWages,
+    fica: round2(result.socialSecurity + result.medicare + result.additionalMedicare),
+    netAnnual: result.netAnnual,
+    netPerPaycheck: result.netPerPeriod,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Overtime pay calculator                                             */
+/* ------------------------------------------------------------------ */
+
+export interface OvertimeInput {
+  hourlyRate: number;
+  regularHours: number;
+  overtimeHours: number;
+  doubleTimeHours: number;
+  weeksPerYear: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  payFrequency: PayFrequency;
+}
+
+export interface OvertimeResult {
+  hourlyRate: number;
+  regularHours: number;
+  overtimeHours: number;
+  doubleTimeHours: number;
+  weeksPerYear: number;
+  regularPay: number;
+  overtimePay: number;
+  doubleTimePay: number;
+  overtimePremium: number;
+  totalOvertimePay: number;
+  totalHours: number;
+  grossAnnual: number;
+  result: PaycheckResult;
+  netAnnual: number;
+  netPerPeriod: number;
+}
+
+export function calculateOvertime(input: OvertimeInput): OvertimeResult {
+  const rate = safe(input.hourlyRate);
+  const regularHours = Math.min(168, safe(input.regularHours));
+  const overtimeHours = Math.min(168, safe(input.overtimeHours));
+  const doubleTimeHours = Math.min(168, safe(input.doubleTimeHours));
+  const weeks = Math.max(1, Math.min(53, safe(input.weeksPerYear) || 52));
+  const regularPay = rate * regularHours * weeks;
+  const overtimePay = rate * 1.5 * overtimeHours * weeks;
+  const doubleTimePay = rate * 2 * doubleTimeHours * weeks;
+  const overtimePremium = rate * 0.5 * overtimeHours * weeks + rate * 1 * doubleTimeHours * weeks;
+  const totalOvertimePay = overtimePay + doubleTimePay;
+  const grossAnnual = regularPay + overtimePay + doubleTimePay;
+  const base = stateBase(input.state, input.filingStatus, 'nyc');
+  const result = calculatePaycheck({
+    ...base,
+    payMode: 'salary',
+    annualSalary: grossAnnual,
+    payFrequency: input.payFrequency,
+  });
+  return {
+    hourlyRate: rate,
+    regularHours,
+    overtimeHours,
+    doubleTimeHours,
+    weeksPerYear: weeks,
+    regularPay: round2(regularPay),
+    overtimePay: round2(overtimePay),
+    doubleTimePay: round2(doubleTimePay),
+    overtimePremium: round2(overtimePremium),
+    totalOvertimePay: round2(totalOvertimePay),
+    totalHours: round2((regularHours + overtimeHours + doubleTimeHours) * weeks),
+    grossAnnual: round2(grossAnnual),
+    result,
+    netAnnual: result.netAnnual,
+    netPerPeriod: result.netPerPeriod,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Severance pay calculator                                            */
+/* ------------------------------------------------------------------ */
+
+export interface SeveranceInput {
+  severance: number;
+  ytdWages: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  nyResidency?: NyResidency;
+}
+
+export interface SeveranceResult extends BonusResult {
+  severance: number;
+}
+
+export function calculateSeverance(input: SeveranceInput): SeveranceResult {
+  const base = calculateBonus({
+    bonus: input.severance,
+    ytdWages: input.ytdWages,
+    state: input.state,
+    filingStatus: input.filingStatus,
+    nyResidency: input.nyResidency,
+  });
+  return { ...base, severance: base.bonus };
+}
+
+/* ------------------------------------------------------------------ */
+/* HSA / FSA tax savings                                               */
+/* ------------------------------------------------------------------ */
+
+export interface HsaFsaInput {
+  contribution: number;
+  plan: 'hsa' | 'fsa';
+  coverage: 'self' | 'family';
+  salary: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  payFrequency: PayFrequency;
+}
+
+export interface HsaFsaResult {
+  plan: 'hsa' | 'fsa';
+  requested: number;
+  contribution: number;
+  limit: number;
+  capApplied: boolean;
+  federalTaxSavings: number;
+  stateTaxSavings: number;
+  ficaSavings: number;
+  totalTaxSavings: number;
+  netCost: number;
+  before: PaycheckResult;
+  after: PaycheckResult;
+  takeHomeReduction: number;
+  perPaycheck: number;
+}
+
+export function calculateHsaFsa(input: HsaFsaInput): HsaFsaResult {
+  const requested = safe(input.contribution);
+  const limit =
+    input.plan === 'hsa'
+      ? input.coverage === 'family'
+        ? FEDERAL.hsaLimitFamily
+        : FEDERAL.hsaLimitSelfOnly
+      : FEDERAL.healthFsaLimit;
+  const contribution = round2(Math.min(requested, limit));
+  const periods = PERIODS_PER_YEAR[input.payFrequency];
+  const base = stateBase(input.state, input.filingStatus, 'nyc');
+  const before = calculatePaycheck({
+    ...base,
+    annualSalary: safe(input.salary),
+    payFrequency: input.payFrequency,
+    hsaFsaPerPaycheck: 0,
+  });
+  const after = calculatePaycheck({
+    ...base,
+    annualSalary: safe(input.salary),
+    payFrequency: input.payFrequency,
+    hsaFsaPerPaycheck: contribution / periods,
+  });
+  const federalTaxSavings = Math.max(0, before.federalIncomeTax - after.federalIncomeTax);
+  const stateTaxSavings = Math.max(
+    0,
+    before.stateIncomeTax + before.localTax - (after.stateIncomeTax + after.localTax),
+  );
+  const ficaSavings = Math.max(
+    0,
+    before.socialSecurity + before.medicare + before.additionalMedicare -
+      (after.socialSecurity + after.medicare + after.additionalMedicare),
+  );
+  const totalTaxSavings = federalTaxSavings + stateTaxSavings + ficaSavings;
+  return {
+    plan: input.plan,
+    requested: round2(requested),
+    contribution,
+    limit,
+    capApplied: requested > limit + 0.005,
+    federalTaxSavings: round2(federalTaxSavings),
+    stateTaxSavings: round2(stateTaxSavings),
+    ficaSavings: round2(ficaSavings),
+    totalTaxSavings: round2(totalTaxSavings),
+    netCost: round2(Math.max(0, contribution - totalTaxSavings)),
+    before,
+    after,
+    takeHomeReduction: round2(before.netAnnual - after.netAnnual),
+    perPaycheck: round2(contribution / periods),
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Pay frequency converter                                             */
+/* ------------------------------------------------------------------ */
+
+export interface PayFrequencyConvertInput {
+  annualSalary: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+}
+
+export interface PayFrequencyRow {
+  frequency: PayFrequency;
+  periods: number;
+  grossPerPeriod: number;
+  netPerPeriod: number;
+}
+
+export interface PayFrequencyConvertResult {
+  annualSalary: number;
+  hourlyEquivalent: number;
+  dailyEquivalent: number;
+  netAnnual: number;
+  result: PaycheckResult;
+  rows: PayFrequencyRow[];
+}
+
+export function convertPayFrequency(input: PayFrequencyConvertInput): PayFrequencyConvertResult {
+  const salary = safe(input.annualSalary);
+  const base = stateBase(input.state, input.filingStatus, 'nyc');
+  const result = calculatePaycheck({ ...base, annualSalary: salary, payFrequency: 'biweekly' });
+  const rows: PayFrequencyRow[] = (Object.keys(PERIODS_PER_YEAR) as PayFrequency[]).map((frequency) => {
+    const periods = PERIODS_PER_YEAR[frequency];
+    return {
+      frequency,
+      periods,
+      grossPerPeriod: round2(salary / periods),
+      netPerPeriod: round2(result.netAnnual / periods),
+    };
+  });
+  return {
+    annualSalary: round2(salary),
+    hourlyEquivalent: round2(salary / 2080),
+    dailyEquivalent: round2(salary / 260),
+    netAnnual: result.netAnnual,
+    result,
+    rows,
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /* Employer payroll cost                                               */
 /* ------------------------------------------------------------------ */
 

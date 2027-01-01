@@ -180,7 +180,7 @@ try {
 
     // Spanish tools hub + all 8 tools render localized UI with expected defaults
     await page.goto(`${base}/es/herramientas/`, { waitUntil: 'domcontentloaded' });
-    check((await page.locator('.hub-card').count()) === 8, 'Spanish tools hub should list 8 tools');
+    check((await page.locator('.hub-card').count()) === 13, 'Spanish tools hub should list 13 tools');
     await page.goto(`${base}/es/calculadora-de-bonos/`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.tool-big');
     check((await page.locator('.tool-big').innerText()).trim() === '$7,035.00', 'Spanish bonus tool default mismatch');
@@ -198,6 +198,11 @@ try {
       ['calculadora-de-impuestos-1099', '$6,369.33'],
       ['calculadora-de-costo-de-empleador', '$81,022.50'],
       ['calculadora-de-401k', '$360.00'],
+      ['calculadora-de-retencion-w4', '$190.46'],
+      ['calculadora-de-horas-extra', '$61,750.00'],
+      ['calculadora-de-finiquito', '$7,035.00'],
+      ['calculadora-de-ahorro-hsa-fsa', '$884.25'],
+      ['conversor-de-frecuencia-de-pago', '$50,458.00'],
     ];
     for (const [slug, expected] of esTools) {
       await page.goto(`${base}/es/${slug}/`, { waitUntil: 'domcontentloaded' });
@@ -253,18 +258,29 @@ try {
       ['/employer-payroll-tax-calculator/', '$81,022.50', null],
       ['/401k-calculator/', '$360.00', null],
     ];
-    for (const [path, expected, replaceWith] of toolTests) {
+    const extraTools = [
+      ['w4-withholding-calculator', '$190.46'],
+      ['overtime-pay-calculator', '$61,750.00'],
+      ['severance-pay-calculator', '$7,035.00'],
+      ['hsa-fsa-tax-savings-calculator', '$884.25'],
+      ['pay-frequency-converter', '$50,458.00'],
+    ];
+    const allTools = [
+      ...toolTests.map(([path, expected, replaceWith]) => [path.replace(/^\/|\/$/g, ''), expected, replaceWith]),
+      ...extraTools,
+    ];
+    for (const [path, expected, inputNeedle] of allTools) {
       const { context, page } = await newPage();
-      await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${base}/${path}/`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.tool-big');
       await page.waitForTimeout(200);
       const value = (await page.locator('.tool-big').innerText()).trim();
-      check(value === expected, `${path}: expected ${expected}, got ${value}`);
-      if (replaceWith) {
+      check(value === expected, `/${path}/: expected ${expected}, got ${value}`);
+      if (inputNeedle) {
         const input = page.locator('.tool-panel input[type="number"]').first();
-        await input.fill(replaceWith.replace('%', ''));
+        await input.fill(inputNeedle.replace('%', ''));
         await page.waitForTimeout(200);
-        check((await page.locator('.tool-big').innerText()).trim() !== expected, `${path}: input change did not update output`);
+        check((await page.locator('.tool-big').innerText()).trim() !== expected, `/${path}/: input change did not update output`);
       }
       await context.close();
     }
@@ -369,9 +385,9 @@ try {
     );
 
     await page.goto(`${base}/calculators/`, { waitUntil: 'domcontentloaded' });
-    check((await page.locator('.idx-card').count()) >= 34, 'English calculator directory should list calculators, tools and guides');
+    check((await page.locator('.idx-card').count()) >= 39, 'English calculator directory should list calculators, tools and guides');
     await page.goto(`${base}/es/calculadoras/`, { waitUntil: 'domcontentloaded' });
-    check((await page.locator('.idx-card').count()) >= 34, 'Spanish calculator directory should list calculators, tools and guides');
+    check((await page.locator('.idx-card').count()) >= 39, 'Spanish calculator directory should list calculators, tools and guides');
 
     for (const [path, expected] of [
       ['/updates/', 'Site updates'],

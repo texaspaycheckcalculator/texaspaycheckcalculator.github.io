@@ -7,9 +7,14 @@ import {
   calculate401kImpact,
   calculateBonus,
   calculateEmployerCost,
+  calculateHsaFsa,
+  calculateOvertime,
   calculateRaise,
   calculateSelfEmployment,
+  calculateSeverance,
+  calculateW4,
   compareOffers,
+  convertPayFrequency,
   hourlyToSalary,
   targetGrossForNet,
 } from '../../lib/tools';
@@ -658,6 +663,312 @@ function K401Tool() {
   );
 }
 
+/* 9. Retención W-4 */
+function W4ToolEs() {
+  const [salary, setSalary] = useState(60000);
+  const [frequency, setFrequency] = useState<PayFrequency>('biweekly');
+  const [filing, setFiling] = useState<FilingStatus>('single');
+  const [state, setState] = useState<StateKey>('TX');
+  const [step2, setStep2] = useState(false);
+  const [credits, setCredits] = useState(0);
+  const [otherIncome, setOtherIncome] = useState(0);
+  const [deductions, setDeductions] = useState(0);
+  const [extra, setExtra] = useState(0);
+  const r = useMemo(
+    () => calculateW4({ annualSalary: salary, payFrequency: frequency, filingStatus: filing, step2, credits, otherIncome, deductions, extraPerPaycheck: extra, state }),
+    [salary, frequency, filing, state, step2, credits, otherIncome, deductions, extra],
+  );
+
+  return (
+    <div class="tool-root">
+      <div class="tool-workspace">
+        <div class="tool-panel">
+          <div class="tool-panel-title">Datos de retención del W-4</div>
+          <NumField label="Salario anual" value={salary} onChange={setSalary} prefix="$" step={1000} />
+          <div class="tool-grid-2">
+            <SelectField label="Estado civil fiscal" value={filing} onChange={(v) => setFiling(v as FilingStatus)} options={FILING_OPTIONS} />
+            <SelectField label="Frecuencia de pago" value={frequency} onChange={(v) => setFrequency(v as PayFrequency)} options={FREQUENCY_OPTIONS} />
+          </div>
+          <SelectField label="Estado para la estimación neta" value={state} onChange={(v) => setState(v as StateKey)} options={STATE_OPTIONS_LIST} />
+          <label class="tool-check">
+            <input type="checkbox" checked={step2} onChange={(e) => setStep2((e.currentTarget as HTMLInputElement).checked)} />
+            <span>W-4 Paso 2: varios empleos o tu pareja también trabaja</span>
+          </label>
+          <div class="tool-grid-2">
+            <NumField label="Créditos del Paso 3 ($/año)" value={credits} onChange={setCredits} prefix="$" step={100} />
+            <NumField label="Retención extra del Paso 4(c) ($/cheque)" value={extra} onChange={setExtra} prefix="$" step={10} />
+          </div>
+          <div class="tool-grid-2">
+            <NumField label="Otros ingresos del Paso 4(a) ($/año)" value={otherIncome} onChange={setOtherIncome} prefix="$" step={100} />
+            <NumField label="Deducciones del Paso 4(b) ($/año)" value={deductions} onChange={setDeductions} prefix="$" step={100} />
+          </div>
+          <p class="tool-footnote">Usa las tablas del método porcentual de la Publicación 15-T del IRS para 2027. Escribe los montos de tu W-4 real; déjalos en cero para un W-4 estándar.</p>
+        </div>
+        <div class="tool-result">
+          <Top label="Impuesto federal sobre la renta retenido" />
+          <div class="tool-big">{money(r.federalPerPaycheck)}</div>
+          <div class="tool-unit">
+            por cheque · <strong>{money(r.federalPerYear)}</strong> al año
+          </div>
+          <div class="tool-mini-grid">
+            <div class="tool-mini"><span>Salario gravable</span><strong>{money(r.taxableWages)}</strong></div>
+            <div class="tool-mini"><span>FICA</span><strong>{money(r.fica)}</strong></div>
+            <div class="tool-mini"><span>Pago neto / año</span><strong>{money(r.netAnnual)}</strong></div>
+          </div>
+          <table class="tool-table">
+            <thead><tr><th>Estimación anual</th><th>Monto</th></tr></thead>
+            <tbody>
+              <tr><td>Impuesto federal retenido</td><td class="neg">−{money(r.federalPerYear)}</td></tr>
+              <tr><td>Seguro Social y Medicare</td><td class="neg">−{money(r.fica)}</td></tr>
+              <tr><td>Pago neto por cheque</td><td>{money(r.netPerPaycheck)}</td></tr>
+              <tr class="is-total"><td>Pago neto anual</td><td>{money(r.netAnnual)}</td></tr>
+            </tbody>
+          </table>
+          <p class="tool-note">Entrega el nuevo W-4 a tu empleador, no al IRS. Esta es una estimación anualizada de retención, no tu impuesto final. El impuesto estatal y local depende del estado seleccionado.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* 10. Horas extra */
+function OvertimeToolEs() {
+  const [rate, setRate] = useState(25);
+  const [hours, setHours] = useState(40);
+  const [ot, setOt] = useState(5);
+  const [dt, setDt] = useState(0);
+  const [weeks, setWeeks] = useState(52);
+  const [state, setState] = useState<StateKey>('TX');
+  const [filing, setFiling] = useState<FilingStatus>('single');
+  const [frequency, setFrequency] = useState<PayFrequency>('biweekly');
+  const r = useMemo(
+    () => calculateOvertime({ hourlyRate: rate, regularHours: hours, overtimeHours: ot, doubleTimeHours: dt, weeksPerYear: weeks, state, filingStatus: filing, payFrequency: frequency }),
+    [rate, hours, ot, dt, weeks, state, filing, frequency],
+  );
+
+  return (
+    <div class="tool-root">
+      <div class="tool-workspace">
+        <div class="tool-panel">
+          <div class="tool-panel-title">Horas extra y tarifa</div>
+          <NumField label="Tarifa por hora" value={rate} onChange={setRate} prefix="$" suffix="/hr" step={0.5} />
+          <div class="tool-grid-2">
+            <NumField label="Horas regulares por semana" value={hours} onChange={setHours} suffix="hrs" step={1} />
+            <NumField label="Horas extra (1.5×)" value={ot} onChange={setOt} suffix="hrs" step={1} />
+          </div>
+          <div class="tool-grid-2">
+            <NumField label="Horas dobles (2×)" value={dt} onChange={setDt} suffix="hrs" step={1} />
+            <NumField label="Semanas trabajadas al año" value={weeks} onChange={setWeeks} suffix="sem." step={1} />
+          </div>
+          <div class="tool-grid-2">
+            <SelectField label="Estado" value={state} onChange={(v) => setState(v as StateKey)} options={STATE_OPTIONS_LIST} />
+            <SelectField label="Estado civil fiscal" value={filing} onChange={(v) => setFiling(v as FilingStatus)} options={FILING_OPTIONS} />
+          </div>
+          <SelectField label="Frecuencia de pago" value={frequency} onChange={(v) => setFrequency(v as PayFrequency)} options={FREQUENCY_OPTIONS} />
+          <p class="tool-footnote">La ley federal FLSA paga 1.5 veces la tarifa regular después de 40 horas en una semana. Algunos estados agregan reglas de horas extra diarias o tiempo doble. No se incluyen deducciones antes de impuestos.</p>
+        </div>
+        <div class="tool-result">
+          <Top label="Pago total con horas extra" />
+          <div class="tool-big">{money(r.grossAnnual)}</div>
+          <div class="tool-unit">
+            bruto al año · <strong>{money(r.totalOvertimePay)}</strong> por horas extra y dobles
+          </div>
+          <div class="tool-mini-grid">
+            <div class="tool-mini"><span>Pago regular</span><strong>{money(r.regularPay)}</strong></div>
+            <div class="tool-mini"><span>Horas extra (1.5×)</span><strong>{money(r.overtimePay)}</strong></div>
+            <div class="tool-mini"><span>Tiempo doble (2×)</span><strong>{money(r.doubleTimePay)}</strong></div>
+          </div>
+          <table class="tool-table">
+            <thead><tr><th>Estimación anual</th><th>Monto</th></tr></thead>
+            <tbody>
+              <tr><td>Pago bruto</td><td>{money(r.grossAnnual)}</td></tr>
+              <tr><td>Horas totales trabajadas</td><td>{r.totalHours.toLocaleString('en-US')} hrs</td></tr>
+              <tr><td>Impuestos totales</td><td class="neg">−{money(r.result.totalTaxes)}</td></tr>
+              <tr><td>Pago neto anual</td><td>{money(r.netAnnual)}</td></tr>
+              <tr class="is-total"><td>Pago neto por cheque</td><td>{money(r.netPerPeriod)}</td></tr>
+            </tbody>
+          </table>
+          <p class="tool-note">La prima de horas extra es 0.5× la tarifa por horas extra más 1× la tarifa por horas dobles. Los impuestos se estiman con las reglas de 2027 de tu estado; las horas extra se gravan como salario ordinario.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* 11. Finiquito / severance */
+function SeveranceToolEs() {
+  const [severance, setSeverance] = useState(10000);
+  const [ytd, setYtd] = useState(60000);
+  const [state, setState] = useState<StateKey>('TX');
+  const [filing, setFiling] = useState<FilingStatus>('single');
+  const r = useMemo(() => calculateSeverance({ severance, ytdWages: ytd, state, filingStatus: filing }), [severance, ytd, state, filing]);
+
+  return (
+    <div class="tool-root">
+      <div class="tool-workspace">
+        <div class="tool-panel">
+          <div class="tool-panel-title">Datos del finiquito</div>
+          <NumField label="Pago de finiquito antes de impuestos" value={severance} onChange={setSeverance} prefix="$" step={500} />
+          <div class="tool-grid-2">
+            <NumField label="Salarios ya pagados este año" value={ytd} onChange={setYtd} prefix="$" step={1000} />
+            <SelectField label="Estado" value={state} onChange={(v) => setState(v as StateKey)} options={STATE_OPTIONS_LIST} />
+          </div>
+          <SelectField label="Estado civil fiscal" value={filing} onChange={(v) => setFiling(v as FilingStatus)} options={FILING_OPTIONS} />
+          <p class="tool-footnote">Asume que el finiquito se paga por separado del salario regular, por lo que aplica la tasa federal fija del 22% para salarios suplementarios. Si tu empleador lo suma al salario regular, la retención puede variar.</p>
+        </div>
+        <div class="tool-result">
+          <Top label="Pago neto estimado del finiquito" />
+          <div class="tool-big">{money(r.net)}</div>
+          <div class="tool-unit">
+            Conservas el <strong>{percent(r.keepRate)}</strong> de un finiquito de {money0(r.severance)}
+          </div>
+          <table class="tool-table">
+            <thead><tr><th>Retención</th><th>Monto</th></tr></thead>
+            <tbody>
+              <tr><td>Impuesto federal suplementario (22% fijo)</td><td class="neg">−{money(r.federal)}</td></tr>
+              <tr><td>Seguro Social (6.2%)</td><td class="neg">−{money(r.socialSecurity)}</td></tr>
+              <tr><td>Medicare (1.45%)</td><td class="neg">−{money(r.medicare)}</td></tr>
+              {r.additionalMedicare > 0 && <tr><td>Medicare adicional (0.9%)</td><td class="neg">−{money(r.additionalMedicare)}</td></tr>}
+              <tr><td>Impuesto estatal y local</td><td class="neg">−{money(r.stateLocal)}</td></tr>
+              <tr class="is-total"><td>Finiquito neto</td><td>{money(r.net)}</td></tr>
+            </tbody>
+          </table>
+          <p class="tool-note">La tasa federal es 22% hasta $1 millón y 37% por encima de $1 millón. El finiquito suele ser salario suplementario; el 22% es retención, no tu impuesto final. No es asesoría fiscal.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* 12. Ahorro fiscal HSA / FSA */
+function HsaFsaToolEs() {
+  const [contribution, setContribution] = useState(4500);
+  const [plan, setPlan] = useState<'hsa' | 'fsa'>('hsa');
+  const [coverage, setCoverage] = useState<'self' | 'family'>('self');
+  const [salary, setSalary] = useState(60000);
+  const [state, setState] = useState<StateKey>('TX');
+  const [filing, setFiling] = useState<FilingStatus>('single');
+  const [frequency, setFrequency] = useState<PayFrequency>('biweekly');
+  const r = useMemo(
+    () => calculateHsaFsa({ contribution, plan, coverage, salary, state, filingStatus: filing, payFrequency: frequency }),
+    [contribution, plan, coverage, salary, state, filing, frequency],
+  );
+
+  return (
+    <div class="tool-root">
+      <div class="tool-workspace">
+        <div class="tool-panel">
+          <div class="tool-panel-title">Aportación a HSA o FSA</div>
+          <Seg
+            label="Tipo de cuenta"
+            value={plan}
+            onChange={(v) => setPlan(v as 'hsa' | 'fsa')}
+            options={[
+              { value: 'hsa', label: 'HSA' },
+              { value: 'fsa', label: 'FSA de salud' },
+            ]}
+          />
+          {plan === 'hsa' && (
+            <Seg
+              label="Cobertura de HSA"
+              value={coverage}
+              onChange={(v) => setCoverage(v as 'self' | 'family')}
+              options={[
+                { value: 'self', label: 'Solo titular' },
+                { value: 'family', label: 'Familiar' },
+              ]}
+            />
+          )}
+          <NumField label="Aportación anual" value={contribution} onChange={setContribution} prefix="$" step={250} />
+          <NumField label="Salario anual" value={salary} onChange={setSalary} prefix="$" step={1000} />
+          <div class="tool-grid-2">
+            <SelectField label="Estado" value={state} onChange={(v) => setState(v as StateKey)} options={STATE_OPTIONS_LIST} />
+            <SelectField label="Estado civil fiscal" value={filing} onChange={(v) => setFiling(v as FilingStatus)} options={FILING_OPTIONS} />
+          </div>
+          <SelectField label="Frecuencia de pago" value={frequency} onChange={(v) => setFrequency(v as PayFrequency)} options={FREQUENCY_OPTIONS} />
+          <p class="tool-footnote">Por nómina, las aportaciones a HSA y FSA de salud reducen el impuesto federal sobre la renta y FICA. Límites 2027: HSA $4,500 solo titular / $9,000 familiar; FSA de salud $3,500. No se incluyen otras deducciones.</p>
+        </div>
+        <div class="tool-result">
+          <Top label="Ahorro estimado de impuestos" />
+          <div class="tool-big">{money(r.totalTaxSavings)}</div>
+          <div class="tool-unit">
+            con una aportación de <strong>{money0(r.contribution)}</strong> · costo neto de {money(r.netCost)} tras el ahorro
+          </div>
+          <div class="tool-mini-grid">
+            <div class="tool-mini"><span>Impuesto federal ahorrado</span><strong>{money(r.federalTaxSavings)}</strong></div>
+            <div class="tool-mini"><span>Estatal / local ahorrado</span><strong>{money(r.stateTaxSavings)}</strong></div>
+            <div class="tool-mini"><span>FICA ahorrado</span><strong>{money(r.ficaSavings)}</strong></div>
+          </div>
+          <table class="tool-table">
+            <thead><tr><th>Impacto anual</th><th>Monto</th></tr></thead>
+            <tbody>
+              <tr><td>Aportación</td><td>−{money(r.contribution)}</td></tr>
+              <tr><td>Impuesto federal ahorrado</td><td class="pos">+{money(r.federalTaxSavings)}</td></tr>
+              <tr><td>Impuesto estatal y local ahorrado</td><td class="pos">+{money(r.stateTaxSavings)}</td></tr>
+              <tr><td>FICA ahorrado</td><td class="pos">+{money(r.ficaSavings)}</td></tr>
+              <tr class="is-total"><td>Costo neto tras ahorro fiscal</td><td>{money(r.netCost)}</td></tr>
+            </tbody>
+          </table>
+          {r.capApplied && (
+            <div class="tool-message">Tu aportación supera el límite de 2027, así que la calculadora la limitó a {money0(r.limit)}.</div>
+          )}
+          <p class="tool-note">Por cheque: {money(r.perPaycheck)}. El pago neto baja {money(r.takeHomeReduction)} al año. Los fondos de FSA generalmente son “úsalos o piérdelos”; el saldo de HSA se acumula. El trato estatal puede variar.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* 13. Conversor de frecuencia de pago */
+function PayFrequencyToolEs() {
+  const [salary, setSalary] = useState(60000);
+  const [state, setState] = useState<StateKey>('TX');
+  const [filing, setFiling] = useState<FilingStatus>('single');
+  const r = useMemo(() => convertPayFrequency({ annualSalary: salary, state, filingStatus: filing }), [salary, state, filing]);
+
+  return (
+    <div class="tool-root">
+      <div class="tool-workspace">
+        <div class="tool-panel">
+          <div class="tool-panel-title">Salario y estado</div>
+          <NumField label="Salario anual" value={salary} onChange={setSalary} prefix="$" step={1000} />
+          <div class="tool-grid-2">
+            <SelectField label="Estado" value={state} onChange={(v) => setState(v as StateKey)} options={STATE_OPTIONS_LIST} />
+            <SelectField label="Estado civil fiscal" value={filing} onChange={(v) => setFiling(v as FilingStatus)} options={FILING_OPTIONS} />
+          </div>
+          <p class="tool-footnote">Convierte un salario anual en pago semanal, quincenal, dos veces al mes y mensual, bruto y neto. Usa reglas de 2027, sin deducciones antes de impuestos y el mismo salario anual en todas las frecuencias.</p>
+        </div>
+        <div class="tool-result">
+          <Top label="Bruto y neto por frecuencia de pago" />
+          <div class="tool-big">{money(r.netAnnual)}</div>
+          <div class="tool-unit">
+            pago neto al año · equivalente a <strong>{money(r.hourlyEquivalent)}</strong>/hora
+          </div>
+          <div class="tool-mini-grid">
+            <div class="tool-mini"><span>Equivalente por hora</span><strong>{money(r.hourlyEquivalent)}</strong></div>
+            <div class="tool-mini"><span>Equivalente por día</span><strong>{money(r.dailyEquivalent)}</strong></div>
+            <div class="tool-mini"><span>Bruto anual</span><strong>{money(r.annualSalary)}</strong></div>
+          </div>
+          <table class="tool-table">
+            <thead><tr><th>Frecuencia</th><th>Cheques</th><th>Bruto</th><th>Pago neto</th></tr></thead>
+            <tbody>
+              {r.rows.map((row) => (
+                <tr key={row.frequency}>
+                  <td>{FREQUENCY_LABELS_ES[row.frequency]}</td>
+                  <td>{row.periods}</td>
+                  <td>{money(row.grossPerPeriod)}</td>
+                  <td>{money(row.netPerPeriod)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="tool-note">El equivalente por hora asume 2,080 horas al año; el equivalente por día asume 260 días laborables. El pago neto por cheque es el pago neto anual dividido entre el número de cheques; el redondeo real de nómina puede variar unos centavos.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ToolIslandEs({ tool }: Props) {
   const usedRef = useRef(false);
 
@@ -696,6 +1007,21 @@ export default function ToolIslandEs({ tool }: Props) {
       break;
     case '401k-calculator':
       content = <K401Tool />;
+      break;
+    case 'w4-withholding-calculator':
+      content = <W4ToolEs />;
+      break;
+    case 'overtime-pay-calculator':
+      content = <OvertimeToolEs />;
+      break;
+    case 'severance-pay-calculator':
+      content = <SeveranceToolEs />;
+      break;
+    case 'hsa-fsa-tax-savings-calculator':
+      content = <HsaFsaToolEs />;
+      break;
+    case 'pay-frequency-converter':
+      content = <PayFrequencyToolEs />;
       break;
     default:
       return null;
