@@ -4,6 +4,7 @@ import { TOOLS } from '../data/tools';
 import { GUIDES } from '../data/guides';
 import { ES_CALCULATOR_PAGES } from '../data/es';
 import { ES_GUIDES } from '../data/es/guides';
+import { ES_TOOLS } from '../data/es/tools';
 import { buildExamplesTable, buildStateComparisonTable } from './examples';
 
 function decodeEntities(value: string): string {
@@ -127,6 +128,7 @@ export function buildLlmsTxt(): string {
     (page) => `- [${page.h1}](${base}${page.path}): ${page.description}`,
   ).join('\n');
   const esGuides = ES_GUIDES.map((guide) => `- [${guide.h1}](${base}${guide.path}): ${guide.description}`).join('\n');
+  const esTools = ES_TOOLS.map((tool) => `- [${tool.h1}](${base}${tool.path}): ${tool.description}`).join('\n');
 
   return `# ${SITE.name}
 
@@ -158,13 +160,22 @@ ${guides}
 ## Español (Spanish edition)
 
 - [Inicio en español](${base}/es/): calculadora de cheque de pago de Texas y selector de 18 estados y ciudades, con reglas de 2027.
-- [Guías en español](${base}/es/guias/): FICA, OASDI, FIT, tabla de salario por hora y cheques de pago al año.
+- [Guías en español](${base}/es/guias/): FICA, OASDI, FIT, YTD, tabla de salario por hora, impuestos retenidos, cheques de pago al año y comparación Texas/Florida/NYC.
+- [Herramientas en español](${base}/es/herramientas/): bonos, comparar ofertas, pago neto deseado, salario por hora, aumentos, impuestos 1099, costo de empleador y 401(k).
 - [Metodología en español](${base}/es/metodologia/): supuestos, fuentes oficiales y límites de las estimaciones.
 - [Privacidad en español](${base}/es/privacidad/): datos locales, Consent Mode v2 y opciones de cookies.
 
+## Calculadoras en español (Spanish calculators)
+
 ${esCalculators}
 
+## Guías en español (Spanish guides)
+
 ${esGuides}
+
+## Herramientas en español (Spanish tools)
+
+${esTools}
 
 ## Methodology and trust pages
 

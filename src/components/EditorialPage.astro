@@ -218,8 +218,8 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
         </div>
         {
           heroFact && (
-            <aside class="hero-figure" aria-label="Key 2027 fact">
-              <span class="hero-figure-kicker">The number to know</span>
+            <aside class="hero-figure" aria-label={T.factsAria}>
+              <span class="hero-figure-kicker">{T.figureKicker}</span>
               <strong class="hero-figure-value">{heroFact.value}</strong>
               <span class="hero-figure-label">{heroFact.label}</span>
               <p class="hero-figure-note">{heroFact.note}</p>

@@ -5,6 +5,7 @@ import { TOOLS } from '../data/tools';
 import { SITE } from '../data/site';
 import { ES_CALCULATOR_PAGES } from '../data/es';
 import { ES_GUIDES } from '../data/es/guides';
+import { ES_TOOLS } from '../data/es/tools';
 import { ES_TRUST_PATHS } from '../lib/i18n';
 
 const TRUST_PATHS = ['/about/', '/contact/', '/privacy-policy/', '/terms/', '/disclaimer/'];
@@ -30,6 +31,8 @@ export const GET: APIRoute = ({ site }) => {
     })),
     { path: '/es/guias/', priority: '0.7', changefreq: 'monthly' },
     ...ES_GUIDES.map((guide) => ({ path: guide.path, priority: '0.7', changefreq: 'monthly' })),
+    { path: '/es/herramientas/', priority: '0.7', changefreq: 'monthly' },
+    ...ES_TOOLS.map((tool) => ({ path: tool.path, priority: '0.7', changefreq: 'monthly' })),
     ...ES_TRUST_PATHS.map((path) => ({ path, priority: '0.3', changefreq: 'yearly' })),
   ];
 

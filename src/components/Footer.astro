@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { CALCULATORS, FOOTER_RESOURCE_LINKS, GUIDE_NAV, SITE, TOOL_NAV } from '../data/site';
+import { ES_TOOL_NAV } from '../data/es/tools';
 import { ES_CALCULATORS, FOOTER_TEXT, type Locale } from '../lib/i18n';
 
 interface Props {
@@ -19,6 +20,9 @@ const ES_GUIDE_LINKS = [
   { path: '/es/guias/que-es-oasdi-en-mi-cheque-de-pago/', label: '¿Qué es OASDI?' },
   { path: '/es/guias/que-es-fit-en-mi-cheque-de-pago/', label: '¿Qué es FIT?' },
   { path: '/es/guias/cuantos-cheques-de-pago-en-un-ano/', label: 'Cheques por año' },
+  { path: '/es/guias/cuanto-impuesto-se-quita-de-mi-cheque-de-pago/', label: '¿Cuánto impuesto se quita?' },
+  { path: '/es/guias/que-significa-ytd-en-mi-cheque-de-pago/', label: '¿Qué significa YTD?' },
+  { path: '/es/guias/texas-vs-florida-vs-nyc-comparacion/', label: 'Texas vs. Florida vs. NYC' },
 ];
 
 const ES_RESOURCE_LINKS = [
@@ -27,7 +31,7 @@ const ES_RESOURCE_LINKS = [
   { href: '/es/privacidad/', label: 'Política de privacidad' },
   { href: '/terms/', label: 'Términos de uso (inglés)' },
   { href: '/disclaimer/', label: 'Aviso legal (inglés)' },
-  { href: '/embed/', label: 'Incrustar calculadora' },
+  { href: '/es/embed/', label: 'Incrustar calculadora' },
 ];
 
 const resourceLinks: { href: string; label: string }[] =
@@ -77,14 +81,14 @@ const resourceLinks: { href: string; label: string }[] =
         </ul>
       </div>
 
-      {locale === 'en' && (
-        <div class="footer-col">
-          <h2 class="footer-heading">{T.tools}</h2>
-          <ul class="footer-links">
-            {TOOL_NAV.map((item) => <li><a href={item.path}>{item.label}</a></li>)}
-          </ul>
-        </div>
-      )}
+      <div class="footer-col">
+        <h2 class="footer-heading">{T.tools}</h2>
+        <ul class="footer-links">
+          {locale === 'es'
+            ? ES_TOOL_NAV.map((item) => <li><a href={item.path}>{item.label}</a></li>)
+            : TOOL_NAV.map((item) => <li><a href={item.path}>{item.label}</a></li>)}
+        </ul>
+      </div>
 
       <div class="footer-col">
         <h2 class="footer-heading">{T.guides}</h2>
@@ -152,7 +156,7 @@ const resourceLinks: { href: string; label: string }[] =
   }
 
   .footer-grid--es {
-    grid-template-columns: 1.25fr 1.3fr 1.05fr 1.05fr;
+    grid-template-columns: 1.22fr 1.12fr 0.82fr 1.02fr 1.05fr;
   }
 
   .footer-brand :global(.brand) {

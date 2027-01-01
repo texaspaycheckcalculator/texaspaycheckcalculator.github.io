@@ -1,20 +1,22 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../data/site';
+import type { Locale } from '../lib/i18n';
 
 interface Props {
   title: string;
   description: string;
   path: string;
+  locale?: Locale;
 }
 
-const { title, description, path } = Astro.props;
+const { title, description, path, locale = 'en' } = Astro.props;
 const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
 const canonical = `${siteBase}${path}`;
 ---
 
 <!doctype html>
-<html lang="en-US">
+<html lang={locale === 'es' ? 'es-US' : 'en-US'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

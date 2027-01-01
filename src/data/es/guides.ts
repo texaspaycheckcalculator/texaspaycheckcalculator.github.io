@@ -496,6 +496,296 @@ export const ES_GUIDES: EsGuideData[] = [
       { href: '/es/guias/que-es-fica-en-mi-cheque-de-pago/', label: '¿Qué es FICA?', badge: 'GUÍA', blurb: 'Seguro Social y Medicare en tu recibo.' },
     ],
   },
+  {
+    slug: 'cuanto-impuesto-se-quita-de-mi-cheque-de-pago',
+    path: '/es/guias/cuanto-impuesto-se-quita-de-mi-cheque-de-pago/',
+    title: '¿Cuánto impuesto se quita de mi cheque de pago? Tasas efectivas 2027',
+    description:
+      'Mira cuánto impuesto se quita de un cheque de pago en 2027. Compara tasas efectivas de $40,000 a $100,000 en Texas y cómo cambian con impuestos estatales y locales.',
+    h1: '¿Cuánto impuesto se quita de mi cheque de pago?',
+    kicker: 'Guía / Tasas de impuestos',
+    heroLead:
+      'El porcentaje que se quita de tu cheque depende de tu salario, tu estado, tu estado civil fiscal y tus beneficios. Esto es lo que puede esperar un trabajador típico en 2027, con ejemplos claros.',
+    quickAnswer:
+      '<p><strong>Un trabajador soltero en Texas que gana $60,000 tiene aproximadamente 15.9% de retención sobre su sueldo bruto en 2027</strong> —unos $9,542— y recibe $50,458 al año. Eso incluye impuesto federal sobre la renta ($4,952) y Seguro Social y Medicare ($4,590); Texas no tiene impuesto estatal sobre la renta. En la ciudad de Nueva York, el mismo salario tiene una retención de aproximadamente 23.9% y deja $45,673.91.</p>',
+    sections: [
+      {
+        id: 'tres-capas-de-retencion',
+        title: 'Las tres capas de retención de un cheque de pago',
+        html: `
+          <div class="check-grid">
+            <div class="check-card"><strong>Impuesto federal sobre la renta</strong>Tramos progresivos de 10% a 37%. Tu empleador retiene según tu W-4 y las tablas de 2027 de la Publicación 15-T del IRS. Suele ser la parte más grande en ingresos medios.</div>
+            <div class="check-card"><strong>FICA</strong>Seguro Social 6.2% hasta $192,300 más Medicare 1.45% sobre todos los salarios (y 0.9% adicional sobre $200,000). La mayoría de los trabajadores paga 7.65%.</div>
+            <div class="check-card"><strong>Impuesto estatal y local</strong>Cero en Texas, Florida y Washington (aunque Washington retiene PFML y WA Cares). Iowa, Illinois y otros usan tasas fijas; Nueva York, Ohio, Míchigan, Colorado, Oregón, California, Nueva Jersey, Georgia, Arizona, Pensilvania, Carolina del Norte, Virginia, Massachusetts y Maryland tienen sus propias reglas y algunos agregan impuestos locales.</div>
+            <div class="check-card"><strong>Tus deducciones</strong>El seguro médico, HSA/FSA y el 401(k) tradicional reducen el salario gravable antes de la retención. Las partidas después de impuestos, como el Roth 401(k), no lo reducen.</div>
+          </div>
+        `,
+      },
+      {
+        id: 'tasa-efectiva-por-salario',
+        title: 'Tasa efectiva de impuestos por salario en Texas (2027)',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Salario</th><th>Impuesto federal</th><th>Seguro Social + Medicare</th><th>Impuesto total</th><th>Tasa efectiva</th><th>Sueldo neto anual</th></tr></thead>
+            <tbody>
+              <tr><td>$40,000</td><td class="num">$2,552.00</td><td class="num">$3,060.00</td><td class="num">$5,612.00</td><td class="num">14.0%</td><td class="num">$34,388.00</td></tr>
+              <tr><td>$60,000</td><td class="num">$4,952.00</td><td class="num">$4,590.00</td><td class="num">$9,542.00</td><td class="num">15.9%</td><td class="num">$50,458.00</td></tr>
+              <tr><td>$75,000</td><td class="num">$7,389.50</td><td class="num">$5,737.50</td><td class="num">$13,127.00</td><td class="num">17.5%</td><td class="num">$61,873.00</td></tr>
+              <tr><td>$100,000</td><td class="num">$12,889.50</td><td class="num">$7,650.00</td><td class="num">$20,539.50</td><td class="num">20.5%</td><td class="num">$79,460.50</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Soltero, sin deducciones antes de impuestos, Texas (sin impuesto estatal sobre la renta), reglas de 2027. Tasa efectiva = impuesto total ÷ salario bruto. Tu tramo marginal es más alto que tu tasa efectiva.</p>
+          <p>La tasa efectiva sube con el ingreso porque cada dólar adicional se grava a una tasa federal más alta y porque el Seguro Social toma una parte fija hasta la base salarial. No es porque la tasa más alta aplique a todos tus ingresos.</p>
+        `,
+      },
+      {
+        id: 'impuestos-estatales-con-60k',
+        title: 'Cómo cambian los impuestos estatales y locales con $60,000',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Estado (soltero, 2027)</th><th>Estatal y local</th><th>Impuestos totales</th><th>Tasa efectiva</th><th>Sueldo neto anual</th></tr></thead>
+            <tbody>
+              <tr><td>Texas, Florida o Washington (con PFML/WA Cares)</td><td class="num">$0 – $857</td><td class="num">$9,542 – $10,399</td><td class="num">15.9% – 17.3%</td><td class="num">$49,601 – $50,458</td></tr>
+              <tr><td>Arizona</td><td class="num">$1,085.00</td><td class="num">$10,627.00</td><td class="num">17.7%</td><td class="num">$49,373.00</td></tr>
+              <tr><td>Ohio (solo estatal)</td><td class="num">$1,412.47</td><td class="num">$10,954.47</td><td class="num">18.3%</td><td class="num">$49,045.53</td></tr>
+              <tr><td>Carolina del Norte</td><td class="num">$1,649.03</td><td class="num">$11,191.03</td><td class="num">18.7%</td><td class="num">$48,808.97</td></tr>
+              <tr><td>Georgia</td><td class="num">$2,245.50</td><td class="num">$11,787.50</td><td class="num">19.6%</td><td class="num">$48,212.50</td></tr>
+              <tr><td>Nueva Jersey (con TDI/FLI/UI)</td><td class="num">$2,252.45</td><td class="num">$11,794.45</td><td class="num">19.7%</td><td class="num">$48,205.55</td></tr>
+              <tr><td>Míchigan (solo estatal)</td><td class="num">$2,290.75</td><td class="num">$11,832.75</td><td class="num">19.7%</td><td class="num">$48,167.25</td></tr>
+              <tr><td>California (con SDI)</td><td class="num">$2,413.08</td><td class="num">$11,955.08</td><td class="num">19.9%</td><td class="num">$48,044.92</td></tr>
+              <tr><td>Colorado (con FAMLI)</td><td class="num">$2,422.00</td><td class="num">$11,964.00</td><td class="num">19.9%</td><td class="num">$48,036.00</td></tr>
+              <tr><td>Illinois</td><td class="num">$2,820.26</td><td class="num">$12,362.26</td><td class="num">20.6%</td><td class="num">$47,637.74</td></tr>
+              <tr><td>Virginia</td><td class="num">$2,610.03</td><td class="num">$12,152.03</td><td class="num">20.3%</td><td class="num">$47,847.97</td></tr>
+              <tr><td>Massachusetts (con PFML)</td><td class="num">$3,056.00</td><td class="num">$12,598.00</td><td class="num">21.0%</td><td class="num">$47,402.00</td></tr>
+              <tr><td>Maryland (condado 3% + FAMLI)</td><td class="num">$4,348.25</td><td class="num">$13,890.25</td><td class="num">23.2%</td><td class="num">$46,109.75</td></tr>
+              <tr><td>Oregón (estatal y licencia)</td><td class="num">$4,373.20</td><td class="num">$13,915.20</td><td class="num">23.2%</td><td class="num">$46,084.80</td></tr>
+              <tr><td>Nueva York (NYC)</td><td class="num">$4,784.09</td><td class="num">$14,326.09</td><td class="num">23.9%</td><td class="num">$45,673.91</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">La columna estatal y local incluye impuesto estatal sobre la renta y programas estatales de nómina (FAMLI de Colorado, Licencia Pagada de Oregón y su impuesto de tránsito, SDI de California, TDI/FLI/UI de Nueva Jersey, PFML y WA Cares de Washington, PFML de Massachusetts, FAMLI de Maryland y PFL/discapacidad de NY). Ohio, Míchigan y Pensilvania excluyen impuestos municipales; Maryland usa 3% de condado; NYC asume residencia en la ciudad. Cifras redondeadas.</p>
+        `,
+      },
+      {
+        id: 'cambiar-retencion',
+        title: 'Cómo cambiar cuánto impuesto se quita',
+        html: `
+          <p>No puedes cambiar FICA, pero sí influir en la retención del impuesto sobre la renta y en el salario gravable:</p>
+          <ul class="check-list">
+            <li><strong>Beneficios antes de impuestos:</strong> 401(k) tradicional, primas de salud de la Sección 125 y HSA/FSA reducen el impuesto sobre la renta; salud y HSA/FSA también reducen FICA.</li>
+            <li><strong>Formulario W-4:</strong> los créditos del Paso 3 reducen la retención; el Paso 4(c) agrega un monto extra; el Paso 2 aumenta la retención cuando hay dos empleos o dos ingresos en casa.</li>
+            <li><strong>Revisa tu reembolso:</strong> un reembolso grande significa que retuvieron demasiado durante el año. Ajusta en lugar de esperar a abril.</li>
+          </ul>
+          <p>Usa las <a href="/es/">calculadoras por estado</a> para tu caso exacto y lee <a href="/es/guias/que-es-fit-en-mi-cheque-de-pago/">¿Qué es FIT?</a> para la línea federal. Tu declaración anual sigue siendo el cálculo final.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuánto impuesto se quita de un cheque de pago de $60,000?',
+        answer:
+          'Para un trabajador soltero sin deducciones antes de impuestos en Texas en 2027, aproximadamente $9,542 al año (15.9%): $4,952 de impuesto federal sobre la renta y $4,590 de FICA. Texas no tiene impuesto estatal sobre la renta. En la ciudad de Nueva York la retención total es de unos $14,326 (23.9%) por impuesto estatal, de la ciudad y de licencias.',
+      },
+      {
+        question: '¿Qué porcentaje de mi cheque se va en impuestos?',
+        answer:
+          'Para un trabajador soltero en Texas sin deducciones, aproximadamente 14.0% con $40,000; 15.9% con $60,000; 17.5% con $75,000 y 20.5% con $100,000. Los impuestos estatales y locales pueden sumar varios puntos porcentuales.',
+      },
+      {
+        question: '¿Por qué mi tasa efectiva es menor que mi tramo de impuestos?',
+        answer:
+          'Los tramos son marginales: solo el ingreso por encima de cada umbral paga la tasa más alta. La deducción estándar también protege parte del ingreso. Tu tasa efectiva es el impuesto total dividido entre el sueldo bruto, así que es menor que tu tramo máximo.',
+      },
+      {
+        question: '¿Las aportaciones al 401(k) reducen los impuestos de mi cheque?',
+        answer:
+          'Las aportaciones al 401(k) tradicional reducen la retención del impuesto federal y de la mayoría de los estados, pero no el Seguro Social ni Medicare. Las primas de salud y HSA/FSA por nómina reducen tanto el impuesto sobre la renta como FICA.',
+      },
+    ],
+    sources: FEDERAL_ES,
+    related: [
+      { href: '/es/', label: 'Calculadora de cheque de pago de Texas', badge: 'TX', blurb: 'Mira tu desglose de impuestos de 2027.' },
+      { href: '/es/guias/que-es-fica-en-mi-cheque-de-pago/', label: '¿Qué es FICA?', badge: 'GUÍA', blurb: 'Seguro Social y Medicare explicados.' },
+      { href: '/es/guias/texas-vs-florida-vs-nyc-comparacion/', label: 'Texas vs. Florida vs. NYC', badge: 'GUÍA', blurb: 'El mismo salario en tres lugares.' },
+    ],
+  },
+  {
+    slug: 'que-significa-ytd-en-mi-cheque-de-pago',
+    path: '/es/guias/que-significa-ytd-en-mi-cheque-de-pago/',
+    title: '¿Qué significa YTD en mi cheque de pago? Guía del recibo anual',
+    description:
+      'YTD significa año hasta la fecha. Conoce qué son el bruto YTD, el neto YTD y los impuestos YTD en tu recibo, por qué importan para el 401(k) y el Seguro Social y cómo detectar errores.',
+    h1: '¿Qué significa YTD en mi cheque de pago?',
+    kicker: 'Guía / Recibos de pago',
+    heroLead:
+      'YTD muestra cuánto has ganado y pagado en lo que va del año. Así se leen las columnas año hasta la fecha de tu recibo y por qué conviene revisarlas cada pocos meses.',
+    quickAnswer:
+      '<p><strong>YTD significa “year to date” (año hasta la fecha)</strong>: el total desde el 1 de enero hasta tu día de pago actual. En un recibo, el bruto YTD, el impuesto federal YTD, el Seguro Social YTD y el 401(k) YTD muestran qué tan cerca estás de los límites anuales y si tu retención va por buen camino. YTD se reinicia en cero el 1 de enero.</p>',
+    sections: [
+      {
+        id: 'que-es-ytd',
+        title: '¿Qué significa YTD en un recibo de pago?',
+        html: `
+          <p>Los recibos suelen mostrar dos columnas: <strong>período actual</strong> y <strong>año hasta la fecha (YTD)</strong>. La columna actual cubre solo el cheque que estás viendo. La columna YTD suma todos los cheques desde el 1 de enero hasta hoy.</p>
+          <p>Si te pagan cada dos semanas y has recibido 13 cheques a principios de julio, tu bruto YTD es 13 × tu bruto por cheque (más bonos u horas extra). Tu impuesto federal sobre la renta YTD es la suma del FIT retenido en los 13 cheques.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Línea del recibo</th><th>Qué significa YTD</th></tr></thead>
+            <tbody>
+              <tr><td>Bruto YTD</td><td>Salarios totales antes de impuestos y deducciones desde el 1 de enero.</td></tr>
+              <tr><td>Impuesto federal YTD (FIT)</td><td>Impuesto federal sobre la renta retenido este año.</td></tr>
+              <tr><td>Seguro Social / Medicare YTD</td><td>FICA retenido; vigila el límite de $192,300 del Seguro Social en 2027.</td></tr>
+              <tr><td>401(k) YTD</td><td>Tus aportaciones hasta ahora; compáralas con el límite de $25,500 del empleado.</td></tr>
+              <tr><td>Neto YTD</td><td>Pago neto depositado en lo que va del año.</td></tr>
+            </tbody>
+          </table></div>
+        `,
+      },
+      {
+        id: 'por-que-importa-ytd',
+        title: 'Por qué importan las cifras YTD',
+        html: `
+          <ul class="check-list">
+            <li><strong>Límite del Seguro Social:</strong> cuando los salarios del Seguro Social YTD superan $192,300 en 2027, el 6.2% deja de retenerse por el resto del año y tu cheque sube un poco.</li>
+            <li><strong>Límite del 401(k):</strong> si aportas agresivamente, el 401(k) YTD muestra cuándo te acercas a $25,500 y tus aportaciones se detienen por el año.</li>
+            <li><strong>Revisión de impuestos:</strong> compara el impuesto federal YTD con tu impuesto anual esperado. Si vas muy atrasado, aumenta el Paso 4(c) del W-4; si vas muy adelantado, reduce la retención.</li>
+            <li><strong>Verificación de aumentos y bonos:</strong> el bruto YTD debe subir por el monto esperado después de un aumento. Un aumento faltante se detecta antes.</li>
+            <li><strong>Exactitud del W-2:</strong> las cifras finales de diciembre se convierten en los números de tu W-2. Revisarlas antes evita sorpresas en enero.</li>
+          </ul>
+        `,
+      },
+      {
+        id: 'errores-ytd',
+        title: 'Revisar tus cifras YTD en busca de errores',
+        html: `
+          <p>Al menos una vez por trimestre, abre tu recibo y verifica que el bruto YTD sea igual a la suma de tus cheques, que el 401(k) YTD coincida con tus registros y que tu estado civil fiscal y los datos del W-4 sigan siendo correctos. Si cambiaste de dirección, te casaste, tuviste un hijo o empezaste un segundo empleo, revisa con especial atención las líneas de impuestos estatales y locales YTD.</p>
+          <p>Si algo no cuadra, pregunta a nómina por escrito e incluye la fecha de pago y la línea que difiere. Causas comunes son el momento del descuento (una deducción mensual), un aumento de mitad de año registrado tarde o un W-4 antiguo. Usa nuestra <a href="/es/">calculadora de cheque de pago</a> para comparar el impuesto federal y FICA esperados con tu recibo.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Qué significa YTD en un recibo de pago?',
+        answer:
+          'YTD significa “year to date” (año hasta la fecha): el total desde el 1 de enero hasta el día de pago actual. El bruto YTD es el total de salarios antes de deducciones, el impuesto YTD es la retención acumulada y el neto YTD es el pago neto acumulado.',
+      },
+      {
+        question: '¿Cuándo se reinicia YTD?',
+        answer:
+          'YTD se reinicia el 1 de enero de cada año calendario. Tu primer cheque del año nuevo empieza las cifras YTD en cero, incluso si el período de pago abarca finales de diciembre y principios de enero (nómina lo asigna por fecha de pago).',
+      },
+      {
+        question: '¿Cuál es la diferencia entre bruto YTD y neto YTD?',
+        answer:
+          'El bruto YTD es todo lo que ganaste antes de impuestos y deducciones. El neto YTD es lo que realmente se depositó después de impuestos federales y estatales, FICA, seguro médico, 401(k) y otras deducciones. La diferencia es el total de deducciones YTD.',
+      },
+      {
+        question: '¿Por qué mi Seguro Social YTD difiere del 6.2% del bruto YTD?',
+        answer:
+          'Algunos tipos de pago pueden no ser salarios del Seguro Social, o ya superaste la base de $192,300 de 2027. Las deducciones antes de impuestos de salud y HSA/FSA también reducen los salarios del Seguro Social. Si nada de esto aplica, pide a nómina que revise la línea.',
+      },
+    ],
+    sources: FEDERAL_ES,
+    related: [
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Compara la retención esperada con tu recibo.' },
+      { href: '/es/guias/cuantos-cheques-de-pago-en-un-ano/', label: '¿Cuántos cheques al año?', badge: 'GUÍA', blurb: 'Calendarios de pago y montos por cheque.' },
+      { href: '/es/guias/que-es-fica-en-mi-cheque-de-pago/', label: '¿Qué es FICA?', badge: 'GUÍA', blurb: 'Límites de Seguro Social y Medicare.' },
+    ],
+  },
+  {
+    slug: 'texas-vs-florida-vs-nyc-comparacion',
+    path: '/es/guias/texas-vs-florida-vs-nyc-comparacion/',
+    title: 'Texas vs. Florida vs. NYC: comparación de cheque de pago 2027',
+    description:
+      'Compara el mismo salario en Texas, Florida y la ciudad de Nueva York para 2027. Mira el pago neto, los impuestos estatales y de la ciudad y el salario que necesita NYC para igualar a Texas.',
+    h1: 'Texas vs. Florida vs. NYC: comparación de cheque de pago (2027)',
+    kicker: 'Guía / Comparación de estados',
+    heroLead:
+      'El mismo salario no produce el mismo cheque en Texas, Florida y la ciudad de Nueva York. Mira las cifras lado a lado de 2027, los impuestos detrás de la diferencia y cuánto más tendrías que ganar en NYC para igualar.',
+    quickAnswer:
+      '<p><strong>Texas y Florida no tienen impuesto estatal sobre la renta, así que un salario de $60,000 deja a un trabajador soltero unos $50,458 en ambos estados.</strong> El mismo salario en la ciudad de Nueva York deja aproximadamente <strong>$45,673.91</strong> después del impuesto estatal de Nueva York, el impuesto de residente de NYC, licencia familiar pagada y discapacidad: unos $4,784 menos. Para igualar el pago neto de $60,000 en Texas, un trabajador en NYC necesitaría ganar aproximadamente $66,800.</p>',
+    sections: [
+      {
+        id: 'tres-sistemas',
+        title: 'Tres sistemas de cheque de pago comparados',
+        html: `
+          <div class="check-grid">
+            <div class="check-card"><strong>Texas</strong>Sin impuesto estatal sobre la renta personal ni impuesto local sobre salarios. Solo impuesto federal y FICA (7.65%). Los impuestos a la propiedad y al consumo aplican, pero no se retienen del cheque.</div>
+            <div class="check-card"><strong>Florida</strong>Sin impuesto estatal sobre la renta, sin impuesto local sobre salarios y sin formulario estatal de retención. Solo impuesto federal y FICA: la misma matemática que Texas.</div>
+            <div class="check-card"><strong>Ciudad de Nueva York</strong>Impuesto federal y FICA más impuesto estatal de Nueva York (3.8%–10.9% según el tramo), impuesto de residente de NYC (3.078%–3.876%), licencia familiar pagada (0.452%) y seguro de discapacidad (hasta $0.60/semana).</div>
+            <div class="check-card"><strong>Viajeros</strong>Si vives fuera de los cinco condados y trabajas en Manhattan, pagas impuesto estatal de Nueva York pero no el impuesto de residente de NYC. Eso deja unos $1,891 más con $60,000.</div>
+          </div>
+        `,
+      },
+      {
+        id: 'tabla-pago-neto',
+        title: 'Mismo salario, distinto pago neto en 2027',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Salario (soltero, sin deducciones)</th><th>Pago neto Texas o Florida</th><th>Pago neto NYC</th><th>Impuestos y licencias NYC</th><th>Diferencia NYC vs. Texas</th></tr></thead>
+            <tbody>
+              <tr><td>$40,000</td><td class="num">$34,388.00</td><td class="num">$31,519.25</td><td class="num">$2,868.75</td><td class="num">−$2,868.75</td></tr>
+              <tr><td>$60,000</td><td class="num">$50,458.00</td><td class="num">$45,673.91</td><td class="num">$4,784.09</td><td class="num">−$4,784.09</td></tr>
+              <tr><td>$75,000</td><td class="num">$61,873.00</td><td class="num">$55,644.71</td><td class="num">$6,228.29</td><td class="num">−$6,228.29</td></tr>
+              <tr><td>$100,000</td><td class="num">$79,460.50</td><td class="num">$70,768.65</td><td class="num">$8,691.85</td><td class="num">−$8,691.85</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Pago cada dos semanas, soltero, sin deducciones antes de impuestos, reglas de 2027. La columna de NYC incluye impuesto estatal de Nueva York, impuesto de residente de NYC, licencia familiar pagada y discapacidad. El impuesto federal y FICA son iguales en los tres lugares.</p>
+          <p>La brecha crece más rápido que el salario porque el impuesto estatal de Nueva York sube por tramos y la ciudad agrega su propio impuesto sobre el mismo ingreso. Con $100,000, las capas de Nueva York cuestan unos $8,692 al año, o aproximadamente $334 por cheque quincenal.</p>
+        `,
+      },
+      {
+        id: 'salario-nyc-para-igualar-texas',
+        title: '¿Cuánto salario necesita NYC para igualar el pago neto de Texas?',
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Salario bruto en Texas o Florida</th><th>Pago neto Texas/FL</th><th>Salario bruto en NYC para un pago neto similar</th><th>Bruto adicional necesario</th></tr></thead>
+            <tbody>
+              <tr><td>$60,000</td><td class="num">$50,458</td><td class="num">≈ $66,800</td><td class="num">+$6,800 (11%)</td></tr>
+              <tr><td>$100,000</td><td class="num">$79,460.50</td><td class="num">≈ $114,400</td><td class="num">+$14,400 (14%)</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Estimado con nuestra calculadora de pago neto deseado: soltero, pago quincenal, sin deducciones antes de impuestos, residente de NYC. Redondeado al siguiente $100 de salario.</p>
+          <p>Ese salario adicional es lo que necesitarías solo para mantener el mismo ingreso después de impuestos. La vivienda, el transporte, el impuesto a las ventas y el costo de vida en la ciudad de Nueva York suelen requerir más salario todavía. Nuestra herramienta para <a href="/compare-paycheck-offers/">comparar ofertas</a> (en inglés) puede comparar dos ofertas directamente.</p>
+        `,
+      },
+      {
+        id: 'mas-alla-del-impuesto',
+        title: 'Más allá del impuesto sobre la renta',
+        html: `
+          <p>El impuesto sobre la renta es solo una parte de la decisión. Texas y Florida dependen más de impuestos a la propiedad y al consumo, mientras Nueva York tiene su propia mezcla de impuestos sobre la renta, propiedad y ventas. La renta, el seguro de auto, los servicios, el transporte y el salario varían por ciudad.</p>
+          <p><strong>El trabajo remoto importa.</strong> Si vives en Texas y trabajas remoto para un empleador de Nueva York, Nueva York podría intentar gravar tus salarios bajo su regla de conveniencia, mientras tu estado de residencia también podría reclamar impuestos. Confirma tu lugar de trabajo y estado de retención con nómina antes de aceptar una oferta remota entre estados.</p>
+          <p>Si estás decidiendo entre ofertas, compara el presupuesto completo, no solo el pago neto. Usa las <a href="/es/">calculadoras de Texas</a>, <a href="/es/calculadora-de-cheque-florida/">Florida</a> y <a href="/es/calculadora-de-cheque-nyc/">NYC</a> con tus deducciones reales para una estimación más cercana.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Es mejor Texas o Florida para impuestos?',
+        answer:
+          'Ninguno de los dos grava salarios. Ambos estados no tienen impuesto personal sobre la renta ni impuesto local sobre salarios, así que un cheque en Texas y en Florida es igual antes de deducciones específicas. Los impuestos a la propiedad, las ventas y los seguros sí difieren y pueden importar más que el impuesto del cheque.',
+      },
+      {
+        question: '¿Cuánto pago neto menos recibe NYC que Texas con $60,000?',
+        answer:
+          'Aproximadamente $4,784 menos para un trabajador soltero sin deducciones antes de impuestos en 2027: $45,673.91 en NYC frente a $50,458 en Texas. La diferencia se debe al impuesto estatal de Nueva York, el impuesto de residente de NYC, la licencia familiar pagada y el seguro de discapacidad.',
+      },
+      {
+        question: '¿Cuánto salario necesito en NYC para igualar $60,000 en Texas?',
+        answer:
+          'Alrededor de $66,800 al año para un residente soltero de NYC sin deducciones, aproximadamente 11% más que $60,000. Para un salario de $100,000 en Texas, el bruto equivalente en NYC es de unos $114,400.',
+      },
+      {
+        question: '¿Los viajeros pagan el impuesto de la ciudad de Nueva York?',
+        answer:
+          'No. Quienes viven fuera de los cinco condados y viajan a Manhattan pagan impuesto estatal de Nueva York pero no el impuesto de residente de la ciudad. Con $60,000, evitar el impuesto de la ciudad deja aproximadamente $1,891 más que un residente de NYC.',
+      },
+    ],
+    sources: FEDERAL_ES,
+    related: [
+      { href: '/es/', label: 'Calculadora de Texas', badge: 'TX', blurb: 'Sin impuesto estatal: mira tu pago neto 2027.' },
+      { href: '/es/calculadora-de-cheque-florida/', label: 'Calculadora de Florida', badge: 'FL', blurb: 'Solo impuesto federal y FICA.' },
+      { href: '/es/calculadora-de-cheque-nyc/', label: 'Calculadora de NYC', badge: 'NYC', blurb: 'Estado, ciudad, licencia y discapacidad juntos.' },
+    ],
+  },
 ];
 
 export function getEsGuide(slug: string): EsGuideData | undefined {

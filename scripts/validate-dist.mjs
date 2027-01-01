@@ -91,7 +91,7 @@ let pageCount = 0;
 for (const file of htmlFiles) {
   const relative = path.relative(DIST, file).replaceAll('\\', '/');
   const html = await readFile(file, 'utf8');
-  const isEmbed = relative.startsWith('embed/');
+  const isEmbed = relative.startsWith('embed/') || relative.startsWith('es/embed/');
   const is404 = relative === '404.html';
 
   if (!/<title>[^<]{5,}<\/title>/.test(html)) fail(`${relative}: missing or empty <title>`);
@@ -175,6 +175,13 @@ const EXPECTED_ROUTES = [
   'es/calculadora-de-cheque-maryland/index.html',
   'es/guias/index.html',
   'es/guias/que-es-fica-en-mi-cheque-de-pago/index.html',
+  'es/guias/que-significa-ytd-en-mi-cheque-de-pago/index.html',
+  'es/guias/texas-vs-florida-vs-nyc-comparacion/index.html',
+  'es/herramientas/index.html',
+  'es/calculadora-de-bonos/index.html',
+  'es/calculadora-de-impuestos-1099/index.html',
+  'es/calculadora-de-401k/index.html',
+  'es/embed/index.html',
   'es/privacidad/index.html',
   'es/metodologia/index.html',
   'es/contacto/index.html',
@@ -196,7 +203,7 @@ for (const route of EXPECTED_ROUTES) {
 }
 
 // Sitemap count sanity
-if (sitemapPaths.size < 65) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
+if (sitemapPaths.size < 78) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
 
 // hreflang pairs: English home and Spanish home must point at each other, and Spanish pages must declare es-US
 const hreflangChecks = [
@@ -210,6 +217,10 @@ const hreflangChecks = [
   ['es/guias/que-es-fica-en-mi-cheque-de-pago/index.html', 'en-US', '/guides/what-is-fica-on-my-paycheck/'],
   ['privacy-policy/index.html', 'es-US', '/es/privacidad/'],
   ['es/privacidad/index.html', 'en-US', '/privacy-policy/'],
+  ['bonus-tax-calculator/index.html', 'es-US', '/es/calculadora-de-bonos/'],
+  ['es/calculadora-de-bonos/index.html', 'en-US', '/bonus-tax-calculator/'],
+  ['guides/how-much-tax-is-taken-out-of-my-paycheck/index.html', 'es-US', '/es/guias/cuanto-impuesto-se-quita-de-mi-cheque-de-pago/'],
+  ['es/guias/texas-vs-florida-vs-nyc-comparacion/index.html', 'en-US', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/'],
 ];
 for (const [file, hreflang, expectedPath] of hreflangChecks) {
   const full = path.join(DIST, file);

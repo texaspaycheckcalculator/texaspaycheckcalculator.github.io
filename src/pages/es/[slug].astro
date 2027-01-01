@@ -1,20 +1,59 @@
 ---
 import CalculatorPage from '../../components/CalculatorPage.astro';
+import EditorialPage from '../../components/EditorialPage.astro';
+import ToolIslandEs from '../../components/tools/ToolIslandEs.tsx';
 import { ES_CALCULATOR_PAGES } from '../../data/es';
+import { ES_TOOLS, type EsToolData } from '../../data/es/tools';
 import type { CalculatorPageData } from '../../data/types';
 
 export function getStaticPaths() {
-  return ES_CALCULATOR_PAGES.filter((page) => page.slug !== 'inicio').map((page) => ({
+  const calculators = ES_CALCULATOR_PAGES.filter((page) => page.slug !== 'inicio').map((page) => ({
     params: { slug: page.slug },
-    props: { page },
+    props: { kind: 'calculator' as const, page },
   }));
+  const tools = ES_TOOLS.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { kind: 'tool' as const, tool },
+  }));
+  return [...calculators, ...tools];
 }
 
-interface Props {
-  page: CalculatorPageData;
-}
+type Props =
+  | { kind: 'calculator'; page: CalculatorPageData; tool?: never }
+  | { kind: 'tool'; tool: EsToolData; page?: never };
 
-const { page } = Astro.props;
+const props = Astro.props;
 ---
 
-<CalculatorPage page={page} locale="es" />
+{
+  props.kind === 'calculator' ? (
+    <CalculatorPage page={props.page} locale="es" />
+  ) : (
+    <EditorialPage
+      title={props.tool.title}
+      description={props.tool.description}
+      path={props.tool.path}
+      ogImage={`/og/${props.tool.tool}.png`}
+      h1={props.tool.h1}
+      kicker={props.tool.kicker}
+      heroLead={props.tool.heroLead}
+      heroFact={props.tool.heroFact}
+      quickAnswer={props.tool.quickAnswer}
+      sections={props.tool.sections}
+      faqs={props.tool.faqs}
+      faqTitle="Preguntas frecuentes"
+      faqLead="Respuestas directas para 2027."
+      sources={props.tool.sources}
+      related={props.tool.related}
+      kind="tool"
+      locale="es"
+      breadcrumbs={[
+        { name: 'Inicio', path: '/es/' },
+        { name: 'Herramientas', path: '/es/herramientas/' },
+        { name: props.tool.h1, path: props.tool.path },
+      ]}
+    >
+      <ToolIslandEs slot="island" client:load tool={props.tool.tool} />
+    </EditorialPage>
+  )
+}

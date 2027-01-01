@@ -1,0 +1,149 @@
+---
+import EmbedLayout from '../../../layouts/EmbedLayout.astro';
+import EmbedWidgetEs from '../../../components/embed/EmbedWidgetEs.tsx';
+import { SITE } from '../../../data/site';
+
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const iframeCode = `<iframe src="${siteBase}/es/embed/" title="Calculadora de cheque de pago 2027 — The Paycheck Desk" width="100%" height="470" style="border:0;max-width:660px" loading="lazy"></iframe>`;
+---
+
+<EmbedLayout
+  title="Incrustar la calculadora de cheque de pago 2027 | Texas Paycheck Calculator"
+  description="Widget gratuito de pago neto para incrustar en cualquier sitio web. Calcula el pago neto de 2027 para Texas, Florida, NYC y otros estados con un solo iframe."
+  path="/es/embed/"
+  locale="es"
+>
+  <div class="embed-page">
+    <div class="embed-page-head">
+      <p class="embed-kicker">The Paycheck Desk / Incrustar</p>
+      <h1>Incrustar la calculadora de cheque de pago</h1>
+      <p>
+        Agrega una estimación gratuita de pago neto 2027 a tu sitio. El widget funciona completamente en el navegador
+        del visitante, no carga analítica y permite cambiar estado, salario, estado civil fiscal y frecuencia de pago.
+      </p>
+    </div>
+
+    <div class="embed-widget-wrap">
+      <EmbedWidgetEs client:load />
+    </div>
+
+    <div class="embed-help">
+      <h2>Código para incrustar</h2>
+      <pre><code>{iframeCode}</code></pre>
+      <ul>
+        <li>El iframe es adaptable hasta 660 px de ancho; una altura de 470 px ajusta el diseño predeterminado.</li>
+        <li>Los enlaces dentro del widget abren la calculadora completa del estado seleccionado en una pestaña nueva.</li>
+        <li>El widget no carga scripts de rastreo y ningún dato de salario sale del navegador.</li>
+        <li>Conserva el enlace de atribución a {siteBase.replace(/^https?:\/\//, '')}.</li>
+      </ul>
+      <p>
+        ¿Prefieres un enlace normal? Usa la <a href="/es/">calculadora de cheque de pago de Texas</a> o
+        <a href="/es/guias/">explora las guías en español</a>.
+      </p>
+    </div>
+  </div>
+</EmbedLayout>
+
+<script is:inline>
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('is-framed');
+  }
+</script>
+
+<style>
+  .embed-page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 26px 18px 34px;
+  }
+
+  .embed-page-head {
+    margin-bottom: 20px;
+  }
+
+  .embed-kicker {
+    margin: 0 0 8px;
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .embed-page-head h1 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .embed-page-head p {
+    margin: 0;
+    max-width: 640px;
+    color: var(--ink-2);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .embed-help {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .embed-help h2 {
+    margin-bottom: 10px;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+
+  .embed-help pre {
+    margin: 0 0 14px;
+    padding: 13px 14px;
+    overflow-x: auto;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .embed-help ul {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 14px;
+    padding-left: 18px;
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .embed-help p {
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .embed-help a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+
+  :global(html.is-framed) .embed-page {
+    padding: 8px;
+  }
+
+  :global(html.is-framed) .embed-page-head,
+  :global(html.is-framed) .embed-help {
+    display: none;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { CALCULATORS, GUIDE_NAV, TOOL_NAV } from '../data/site';
+import { ES_TOOL_NAV } from '../data/es/tools';
 import {
   ES_CALCULATORS,
   HEADER_TEXT,
@@ -91,6 +92,9 @@ const calcItems =
       {locale === 'en' && (
         <a href="/bonus-tax-calculator/" class:list={['nav-link', { active: currentPath.startsWith('/bonus') || currentPath.startsWith('/compare') || currentPath.startsWith('/target') || currentPath.startsWith('/hourly') || currentPath.startsWith('/pay-raise') || currentPath.startsWith('/1099') || currentPath.startsWith('/employer') || currentPath.startsWith('/401k') }]}>{T.tools}</a>
       )}
+      {locale === 'es' && (
+        <a href="/es/herramientas/" class:list={['nav-link', { active: currentPath.startsWith('/es/herramientas/') || ES_TOOL_NAV.some((tool) => tool.path === currentPath) }]} aria-current={currentPath.startsWith('/es/herramientas/') ? 'page' : undefined}>{T.tools}</a>
+      )}
       <a href={locale === 'es' ? '/es/guias/' : '/guides/'} class:list={['nav-link', { active: currentPath.startsWith(locale === 'es' ? '/es/guias/' : '/guides/') }]} aria-current={currentPath.startsWith(locale === 'es' ? '/es/guias/' : '/guides/') ? 'page' : undefined}>{T.guides}</a>
       <a href={locale === 'es' ? '/es/metodologia/' : '/about/'} class:list={['nav-link', { active: isActive(locale === 'es' ? '/es/metodologia/' : '/about/') }]} aria-current={isActive(locale === 'es' ? '/es/metodologia/' : '/about/') ? 'page' : undefined}>{T.methodology}</a>
       <a href={locale === 'es' ? '/es/contacto/' : '/contact/'} class:list={['nav-link', { active: isActive(locale === 'es' ? '/es/contacto/' : '/contact/') }]} aria-current={isActive(locale === 'es' ? '/es/contacto/' : '/contact/') ? 'page' : undefined}>{T.corrections}</a>
@@ -139,11 +143,27 @@ const calcItems =
           </div>
         )}
 
+        {locale === 'es' && (
+          <div class="mobile-nav-group">
+            <span class="mobile-nav-label">{T.toolsMobile}</span>
+            <div class="mobile-nav-sublist">
+              <a href="/es/herramientas/">Todas las herramientas</a>
+              {ES_TOOL_NAV.map((tool) => <a href={tool.path}>{tool.label}</a>)}
+            </div>
+          </div>
+        )}
+
         <div class="mobile-nav-group">
           <span class="mobile-nav-label">{T.guidesMobile}</span>
           <div class="mobile-nav-sublist">
             {locale === 'es' ? (
-              <a href="/es/guias/">{T.allGuidesMobile}</a>
+              <>
+                <a href="/es/guias/">{T.allGuidesMobile}</a>
+                <a href="/es/guias/tabla-de-salario-por-hora/">Tabla de salario por hora</a>
+                <a href="/es/guias/que-es-fica-en-mi-cheque-de-pago/">¿Qué es FICA?</a>
+                <a href="/es/guias/que-es-oasdi-en-mi-cheque-de-pago/">¿Qué es OASDI?</a>
+                <a href="/es/guias/que-es-fit-en-mi-cheque-de-pago/">¿Qué es FIT?</a>
+              </>
             ) : (
               GUIDE_NAV.map((guide) => <a href={guide.path}>{guide.label}</a>)
             )}

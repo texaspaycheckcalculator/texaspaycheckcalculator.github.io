@@ -166,13 +166,56 @@ try {
     }
 
     await page.goto(`${base}/es/guias/`, { waitUntil: 'domcontentloaded' });
-    check((await page.locator('.hub-card').count()) === 5, 'Spanish guides hub should list 5 guides');
+    check((await page.locator('.hub-card').count()) === 8, 'Spanish guides hub should list 8 guides');
     await page.goto(`${base}/es/guias/que-es-fica-en-mi-cheque-de-pago/`, { waitUntil: 'domcontentloaded' });
     check((await page.locator('h1').innerText()).includes('FICA'), 'Spanish FICA guide h1 mismatch');
     check((await page.locator('.faq-item').count()) >= 4, 'Spanish FICA guide missing FAQs');
     check((await page.locator('.related-card').count()) === 3, 'Spanish FICA guide missing related cards');
     const ficaHtml = await page.content();
     check(ficaHtml.includes('/es/guias/que-es-oasdi-en-mi-cheque-de-pago/'), 'Spanish guide cross-link missing');
+    await page.goto(`${base}/es/guias/texas-vs-florida-vs-nyc-comparacion/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('h1').innerText()).includes('Texas vs. Florida vs. NYC'), 'Spanish comparison guide h1 mismatch');
+    await page.goto(`${base}/es/guias/que-significa-ytd-en-mi-cheque-de-pago/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('h1').innerText()).includes('YTD'), 'Spanish YTD guide h1 mismatch');
+
+    // Spanish tools hub + all 8 tools render localized UI with expected defaults
+    await page.goto(`${base}/es/herramientas/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('.hub-card').count()) === 8, 'Spanish tools hub should list 8 tools');
+    await page.goto(`${base}/es/calculadora-de-bonos/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.tool-big');
+    check((await page.locator('.tool-big').innerText()).trim() === '$7,035.00', 'Spanish bonus tool default mismatch');
+    check((await page.locator('.tool-panel-title').innerText()).toLowerCase().includes('datos del bono'), 'Spanish bonus tool label missing');
+    await page.locator('.tool-panel input[type="number"]').first().fill('20000');
+    await page.waitForTimeout(150);
+    check((await page.locator('.tool-big').innerText()).trim() !== '$7,035.00', 'Spanish bonus tool did not recalculate');
+    check((await page.locator('.nav-lang').getAttribute('href')) === '/bonus-tax-calculator/', 'Spanish tool language switch should point to English tool');
+
+    const esTools = [
+      ['comparar-ofertas-de-trabajo', '$2,710.79'],
+      ['calculadora-de-pago-neto-deseado', '$62,000'],
+      ['calculadora-de-salario-por-hora', '$52,000.00'],
+      ['calculadora-de-aumento-de-sueldo', '$4,821.00'],
+      ['calculadora-de-impuestos-1099', '$6,369.33'],
+      ['calculadora-de-costo-de-empleador', '$81,022.50'],
+      ['calculadora-de-401k', '$360.00'],
+    ];
+    for (const [slug, expected] of esTools) {
+      await page.goto(`${base}/es/${slug}/`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('.tool-big');
+      const value = (await page.locator('.tool-big').innerText()).trim();
+      check(value === expected, `/es/${slug}/: expected ${expected}, got ${value}`);
+    }
+
+    // Spanish embed page
+    const esEmbedCtx = await newPage({ width: 700, height: 600 });
+    const esEmbedPage = esEmbedCtx.page;
+    await esEmbedPage.goto(`${base}/es/embed/`, { waitUntil: 'domcontentloaded' });
+    await esEmbedPage.waitForSelector('.embed-big');
+    check((await esEmbedPage.locator('html').getAttribute('lang')) === 'es-US', 'Spanish embed lang mismatch');
+    check((await esEmbedPage.locator('.embed-big').innerText()).trim() === '$1,940.69', 'Spanish embed default mismatch');
+    check((await esEmbedPage.locator('.embed-result-label').innerText()).toLowerCase().includes('pago neto'), 'Spanish embed label missing');
+    check((await esEmbedPage.locator('meta[name="robots"]').getAttribute('content'))?.includes('noindex'), 'Spanish embed should be noindex');
+    await esEmbedCtx.context.close();
 
     await page.goto(`${base}/es/privacidad/`, { waitUntil: 'domcontentloaded' });
     check((await page.locator('h1').innerText()) === 'Política de privacidad', 'Spanish privacy h1 mismatch');
@@ -287,7 +330,7 @@ try {
   /* 6. Mobile layout: no horizontal overflow, mobile nav works */
   {
     const { context, page } = await newPage({ width: 390, height: 844 });
-    for (const path of ['/', '/bonus-tax-calculator/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/privacy-policy/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/calculadora-de-cheque-maryland/', '/es/privacidad/']) {
+    for (const path of ['/', '/bonus-tax-calculator/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/privacy-policy/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/guias/texas-vs-florida-vs-nyc-comparacion/', '/es/herramientas/', '/es/calculadora-de-bonos/', '/es/calculadora-de-pago-neto-deseado/', '/es/calculadora-de-cheque-maryland/', '/es/privacidad/', '/es/embed/']) {
       await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(150);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);

@@ -1,6 +1,6 @@
 ﻿# Texas Paycheck Calculator
 
-Free, independent **2027 paycheck calculators** for 18 state and city tax systems, 8 pay planning tools and 8 plain-English paycheck guides — plus a full **Spanish edition** at `/es/` with 18 localized state/city calculators, 5 Spanish guides and Spanish trust pages. The site is fully static, privacy-first (all math runs in the browser) and built for GitHub Pages.
+Free, independent **2027 paycheck calculators** for 18 state and city tax systems, 8 pay planning tools and 8 plain-English paycheck guides — plus a full **Spanish edition** at `/es/` with 18 localized state/city calculators, 8 Spanish tools, 8 Spanish guides, Spanish trust pages and a Spanish embeddable widget. The site is fully static, privacy-first (all math runs in the browser) and built for GitHub Pages.
 
 - **Live site:** https://texaspaycheckcalculator.github.io/
 - **Repository:** https://github.com/texaspaycheckcalculator/texaspaycheckcalculator.github.io
@@ -58,11 +58,12 @@ Free, independent **2027 paycheck calculators** for 18 state and city tax system
 
 - Spanish home `/es/` = **Calculadora de cheque de pago de Texas**, with quick Texas / Florida / NYC tabs and a fully translated calculator UI (labels, state-specific fields, breakdown, result card, warnings, share summary and PNG result card).
 - 17 more Spanish state/city calculators at `/es/calculadora-de-cheque-{estado}/` (e.g. `/es/calculadora-de-cheque-california/`, `/es/calculadora-de-cheque-nueva-jersey/`, `/es/calculadora-de-cheque-maryland/`), built from `src/data/es/` with all dollar figures computed by the same 2027 tax engine.
-- Spanish guides hub `/es/guias/` and 5 translated/adapted guides: tabla de salario por hora, qué es FICA, qué es OASDI, qué es FIT and cuántos cheques de pago hay en un año.
+- Spanish tools hub `/es/herramientas/` and all 8 tools fully localized in UI + page content: bonos, comparar ofertas, pago neto deseado, salario por hora, aumento de sueldo, impuestos 1099, costo de empleador y 401(k) (`src/components/tools/ToolIslandEs.tsx`, `src/data/es/tools.ts`).
+- Spanish guides hub `/es/guias/` and all 8 guides translated/adapted: tabla de salario por hora, qué es FICA, qué es OASDI, qué es FIT, qué significa YTD, cuánto impuesto se quita, cuántos cheques de pago hay en un año y Texas vs. Florida vs. NYC.
 - Spanish trust pages: `/es/metodologia/`, `/es/privacidad/` and `/es/contacto/`.
-- Language switcher (`ES` / `EN`) in the header and mobile menu, `lang="es-US"`, `es_US` Open Graph locale and `hreflang` pairs (`en-US`, `es-US`, `x-default`) generated in `BaseLayout.astro` from the route map in `src/lib/i18n.ts`.
-- Spanish nav, footer, consent banner, privacy policy and cookie-settings button are localized. Spanish pages are listed in `sitemap.xml` and in a dedicated section of `llms.txt`.
-- Scope note: the 8 bonus/planning tools (`/bonus-tax-calculator/` etc.) and the `/embed/` page remain English-only for now and are not linked from the Spanish navigation (a few contextual links from Spanish content are marked “en inglés”).
+- Spanish embeddable widget at `/es/embed/` (`EmbedWidgetEs.tsx`, noindex, no analytics, iframe-friendly).
+- Language switcher (`ES` / `EN`) in the header and mobile menu, `lang="es-US"`, `es_US` Open Graph locale and `hreflang` pairs (`en-US`, `es-US`, `x-default`) generated in `BaseLayout.astro` from the route map in `src/lib/i18n.ts` — including all 8 tools and all 8 guides.
+- Spanish nav, footer, consent banner, privacy policy and cookie-settings button are localized. Spanish pages are listed in `sitemap.xml` (80 indexable URLs total) and in a dedicated section of `llms.txt`.
 
 ### Calculator features
 
@@ -130,9 +131,11 @@ src/
   components/
     calculator/Calculator.tsx      Preact calculator island
     calculator/calculator.css      Island styles and responsive rules
-    tools/ToolIsland.tsx           8 tool UIs in one Preact island
+    tools/ToolIsland.tsx           8 tool UIs in one Preact island (English)
+    tools/ToolIslandEs.tsx         Spanish tool island
     tools/tools.css                Tool styles
-    embed/EmbedWidget.tsx          Embeddable widget island
+    embed/EmbedWidget.tsx          Embeddable widget island (English)
+    embed/EmbedWidgetEs.tsx        Embeddable widget island (Spanish)
     CalculatorPage.astro           Calculator page shell, calculator island, guide, FAQ, schema
     EditorialPage.astro            Tool and guide page shell
     ConsentBanner.astro            Consent Mode v2 cookie banner + footer settings hook
@@ -147,7 +150,8 @@ src/
     es/
       statePageBuilderEs.ts        Spanish state page builder (shared 2027 engine)
       states-1.ts / -2.ts / -3.ts  18 Spanish state calculator configs
-      guides.ts                    5 Spanish guides
+      guides.ts                    8 Spanish guides
+      tools.ts                     8 Spanish tool pages
       index.ts                     Spanish page registry
   layouts/BaseLayout.astro         Meta, canonical, OG, hreflang, Consent Mode, GTM, JSON-LD
   layouts/EmbedLayout.astro        Minimal layout for /embed/
@@ -169,7 +173,7 @@ src/
     index.astro                    Home = Texas
     [slug].astro                   Calculator + tool dynamic route
     guides/                        Guide hub + guide pages
-    es/                            Spanish home, [slug] state calculators, guias/ hub + guides, metodologia, privacidad, contacto
+    es/                            Spanish home, [slug] state calculators + tools, guias/ hub + guides, herramientas/ hub, embed/, metodologia, privacidad, contacto
     embed/index.astro              Embed widget page + embed code
     about/contact/privacy/terms/disclaimer, 404.astro
     sitemap.xml.ts, robots.txt.ts, llms*.txt.ts
@@ -245,7 +249,7 @@ The workflow **never edits rates or publishes changes automatically**. A human r
 - internal links/assets (including guide, tool and state cross-links) and local OG images,
 - GTM presence, Consent Mode default appearing before GTM loads, and no direct GA4 `gtag/js` script.
 
-`npm run test:e2e` drives Chrome through the English and Spanish calculators (state switching, localized labels, consent banner, language switcher, Spanish guides and trust pages), all 8 tools, guide hub and guides, embed widget, new state calculators and mobile overflow/navigation.
+`npm run test:e2e` drives Chrome through the English and Spanish editions (state switching, localized calculator/tool labels, consent banner, language switcher, Spanish guides and trust pages, Spanish tools and embed), all 8 English tools, guide hub and guides, embed widget, new state calculators and mobile overflow/navigation.
 
 ## Deployment
 
