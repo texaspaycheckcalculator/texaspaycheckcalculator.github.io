@@ -69,12 +69,30 @@ const websiteId = `${siteBase}/#website`;
 const webPageId = `${pageUrl}#webpage`;
 const webAppId = `${pageUrl}#calculator`;
 
+const ORG_ALTERNATE_NAMES = ['The Paycheck Desk', 'Texas Paycheck Calculator 2027'];
+
+const APP_ALTERNATE_NAMES: Record<string, string[]> = {
+  TX: ['Texas Paycheck Tax Calculator', 'Texas Hourly Paycheck Calculator', 'Texas Salary Paycheck Calculator'],
+  FL: ['Paycheck Calculator Florida', 'Florida Paycheck Tax Calculator', 'Florida Hourly Paycheck Calculator'],
+  NYC: ['Paycheck Calculator NYC', 'NYC Paycheck Tax Calculator', 'Take Home Paycheck Calculator NYC', 'NYC Hourly Paycheck Calculator'],
+  IL: ['Illinois Paycheck Tax Calculator', 'Illinois Hourly Paycheck Calculator', 'Illinois Take-Home Pay Calculator'],
+  OH: ['Ohio Paycheck Tax Calculator', 'Ohio Hourly Paycheck Calculator', 'Ohio Take-Home Pay Calculator'],
+  MI: ['Michigan Paycheck Tax Calculator', 'Michigan Hourly Paycheck Calculator', 'Michigan Take-Home Pay Calculator'],
+  CO: ['Colorado Paycheck Tax Calculator', 'Colorado Hourly Paycheck Calculator', 'Colorado Take-Home Pay Calculator'],
+  OR: ['Oregon Paycheck Tax Calculator', 'Oregon Hourly Paycheck Calculator', 'Oregon Take-Home Pay Calculator'],
+  ADP: ['ADP Paycheck Calculator', 'ADP Salary Take-Home Pay Calculator', 'Salary Paycheck Calculator'],
+  OTHER: ['Salary Paycheck Calculator 2027'],
+};
+const appAlternateNames = APP_ALTERNATE_NAMES[navItem.stateKey] ?? [];
+
 const graph: Record<string, unknown>[] = [
   {
     '@type': 'Organization',
     '@id': orgId,
     name: SITE.name,
+    alternateName: ORG_ALTERNATE_NAMES,
     url: `${siteBase}/`,
+    sameAs: [SITE.repoUrl],
     logo: {
       '@type': 'ImageObject',
       url: `${siteBase}/icon-512.png`,
@@ -88,6 +106,7 @@ const graph: Record<string, unknown>[] = [
     '@id': websiteId,
     url: `${siteBase}/`,
     name: SITE.name,
+    alternateName: ORG_ALTERNATE_NAMES,
     description: SITE.description,
     publisher: { '@id': orgId },
     inLanguage: 'en-US',
@@ -96,6 +115,7 @@ const graph: Record<string, unknown>[] = [
     '@type': 'WebApplication',
     '@id': webAppId,
     name: page.h1,
+    alternateName: appAlternateNames,
     url: pageUrl,
     description: page.description,
     applicationCategory: 'FinanceApplication',

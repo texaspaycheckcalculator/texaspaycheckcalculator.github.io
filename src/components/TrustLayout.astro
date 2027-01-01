@@ -26,7 +26,9 @@ const schema = [
         '@type': 'Organization',
         '@id': orgId,
         name: SITE.name,
+        alternateName: ['The Paycheck Desk', 'Texas Paycheck Calculator 2027'],
         url: `${siteBase}/`,
+        sameAs: [SITE.repoUrl],
         logo: {
           '@type': 'ImageObject',
           url: `${siteBase}/icon-512.png`,
@@ -39,6 +41,7 @@ const schema = [
         '@id': websiteId,
         url: `${siteBase}/`,
         name: SITE.name,
+        alternateName: ['The Paycheck Desk', 'Texas Paycheck Calculator 2027'],
         publisher: { '@id': orgId },
         inLanguage: 'en-US',
       },
