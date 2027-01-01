@@ -1,0 +1,253 @@
+<div id="consent-banner" class="consent-banner" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+  <div class="consent-card">
+    <div class="consent-copy">
+      <p class="consent-kicker">Privacy choice</p>
+      <h2 id="consent-title">Analytics cookies</h2>
+      <p id="consent-text">
+        We use Google Tag Manager for anonymous traffic measurement. Your calculator inputs stay in your browser and
+        are never sent to us. Choose whether analytics storage is allowed. <a href="/privacy-policy/">Read the privacy policy</a>.
+      </p>
+    </div>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn consent-btn--ghost" data-consent-choice="denied">Reject non-essential</button>
+      <button type="button" class="consent-btn consent-btn--primary" data-consent-choice="granted">Accept analytics</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'tpc_consent_v1';
+    var banner = document.getElementById('consent-banner');
+    if (!banner) return;
+
+    function consentState(granted) {
+      var value = granted ? 'granted' : 'denied';
+      return {
+        ad_storage: value,
+        ad_user_data: value,
+        ad_personalization: value,
+        analytics_storage: value,
+        functionality_storage: 'granted',
+        personalization_storage: value,
+        security_storage: 'granted',
+      };
+    }
+
+    function updateConsent(granted) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', consentState(granted));
+      }
+      if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({
+          event: 'consent_update',
+          consent_state: granted ? 'granted' : 'denied',
+        });
+      }
+    }
+
+    function showBanner() {
+      banner.hidden = false;
+      window.requestAnimationFrame(function () {
+        banner.classList.add('is-visible');
+      });
+      var first = banner.querySelector('[data-consent-choice]');
+      if (first && typeof first.focus === 'function') {
+        first.focus({ preventScroll: true });
+      }
+    }
+
+    function hideBanner() {
+      banner.classList.remove('is-visible');
+      banner.hidden = true;
+    }
+
+    function choose(granted, persist) {
+      if (persist) {
+        try {
+          localStorage.setItem(KEY, granted ? 'granted' : 'denied');
+        } catch (error) {
+          /* Storage can be blocked; the choice still applies for this page view. */
+        }
+      }
+      updateConsent(granted);
+      hideBanner();
+    }
+
+    try {
+      if (localStorage.getItem(KEY)) {
+        hideBanner();
+      } else {
+        showBanner();
+      }
+    } catch (error) {
+      showBanner();
+    }
+
+    banner.addEventListener('click', function (event) {
+      var target = event.target && event.target.closest ? event.target.closest('[data-consent-choice]') : null;
+      if (!target) return;
+      choose(target.getAttribute('data-consent-choice') === 'granted', true);
+    });
+
+    document.addEventListener('click', function (event) {
+      var opener = event.target && event.target.closest ? event.target.closest('[data-cookie-settings]') : null;
+      if (!opener) return;
+      event.preventDefault();
+      showBanner();
+    });
+  })();
+</script>
+
+<style>
+  .consent-banner {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .consent-banner[hidden] {
+    display: none;
+  }
+
+  .consent-banner.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .consent-card {
+    pointer-events: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px 28px;
+    width: min(100%, 920px);
+    padding: 16px 18px;
+    border: 1.5px solid var(--ink);
+    border-left: 6px solid var(--accent);
+    border-radius: 2px;
+    background: var(--paper);
+    box-shadow: 5px 5px 0 var(--ink);
+    color: var(--ink);
+  }
+
+  .consent-kicker {
+    margin: 0 0 4px;
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .consent-copy h2 {
+    margin: 0 0 5px;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .consent-copy p:last-child {
+    margin: 0;
+    max-width: 610px;
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .consent-copy a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+
+  .consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .consent-btn {
+    padding: 10px 13px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+  }
+
+  .consent-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .consent-btn--ghost {
+    background: transparent;
+  }
+
+  .consent-btn--primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .consent-btn--primary:hover {
+    background: var(--accent);
+    color: var(--white);
+  }
+
+  .consent-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 760px) {
+    .consent-banner {
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+    }
+
+    .consent-card {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .consent-actions {
+      justify-content: stretch;
+    }
+
+    .consent-btn {
+      flex: 1 1 150px;
+      padding: 11px 10px;
+    }
+  }
+
+  @media print {
+    .consent-banner {
+      display: none !important;
+    }
+  }
+</style>

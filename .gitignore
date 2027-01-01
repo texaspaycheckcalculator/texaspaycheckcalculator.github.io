@@ -9,3 +9,7 @@ dist/
 playwright-report/
 test-results/
 dev-server.log
+
+tax-source-report.md
+tax-source-report.json
+

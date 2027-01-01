@@ -642,3 +642,8 @@
     border-color: #bbb !important;
   }
 }
+
+.tool-island-wrap {
+  display: contents;
+}
+

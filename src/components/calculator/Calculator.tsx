@@ -3,7 +3,9 @@ import type { ComponentChildren } from 'preact';
 import './calculator.css';
 import { createDefaultInput } from '../../lib/defaults';
 import { money, money0, percent } from '../../lib/format';
+import { downloadPaycheckImage } from '../../lib/imageCard';
 import { decodeShareState, encodeShareState } from '../../lib/shareState';
+import { trackEvent } from '../../lib/track';
 import {
   FILING_STATUS_LABELS,
   FREQUENCY_LABELS,
@@ -103,15 +105,17 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
   const [showMobileBar, setShowMobileBar] = useState(false);
   const toastTimer = useRef<number | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
+  const usedRef = useRef(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const shared = decodeShareState(params.get('d'), fallback);
     setInput(shared);
+    trackEvent('calculator_view', { calculator_state: defaultState });
     return () => {
       if (toastTimer.current) window.clearTimeout(toastTimer.current);
     };
-  }, [fallback]);
+  }, [fallback, defaultState]);
 
   // Show the mobile take-home bar once the main result card has scrolled away.
   useEffect(() => {
@@ -149,11 +153,20 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
     input.w4ExtraPerPaycheck > 0,
   ].filter(Boolean).length;
 
+  function markUsed() {
+    if (usedRef.current) return;
+    usedRef.current = true;
+    trackEvent('calculator_use', { calculator_state: fallback.state });
+  }
+
   function update<K extends keyof CalculatorInput>(key: K, value: CalculatorInput[K]) {
+    markUsed();
     setInput((prev) => ({ ...prev, [key]: value }));
   }
 
   function changeState(next: StateKey) {
+    markUsed();
+    trackEvent('calculator_state_change', { state: next });
     setInput((prev) => ({
       ...prev,
       state: next,
@@ -175,6 +188,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
     const url = buildShareUrl();
     const ok = await writeClipboard(url);
     if (ok) {
+      trackEvent('share_link_copy', { state: input.state });
       showToast('Share link copied');
     } else {
       window.prompt('Copy your share link:', url);
@@ -195,9 +209,35 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
     ];
     const ok = await writeClipboard(lines.join('\n'));
     if (ok) {
+      trackEvent('summary_copy', { state: input.state });
       showToast('Summary copied');
     } else {
       window.prompt('Copy your summary:', lines.join('\n'));
+    }
+  }
+
+  async function downloadImage() {
+    const rows = result.breakdown
+      .filter((row) => row.kind === 'tax' || row.kind === 'deduction')
+      .slice(0, 5)
+      .map((row) => ({ label: row.label, annual: row.annual, kind: row.kind as 'tax' | 'deduction' }));
+    const ok = await downloadPaycheckImage({
+      stateLabel: stateOption?.label ?? 'United States',
+      filingLabel: FILING_STATUS_LABELS[input.filingStatus],
+      frequencyLabel,
+      grossAnnual: result.grossAnnual,
+      netAnnual: result.netAnnual,
+      netPerPeriod: result.netPerPeriod,
+      totalTaxes: result.totalTaxes,
+      effectiveRate: result.effectiveTaxRate,
+      rows: [...rows, { label: 'Net take-home pay', annual: result.netAnnual, kind: 'net' }],
+      url: `${window.location.origin}${window.location.pathname}`,
+    });
+    if (ok) {
+      trackEvent('result_image_download', { state: input.state });
+      showToast('Result image saved');
+    } else {
+      showToast('Could not create image');
     }
   }
 
@@ -845,13 +885,27 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
             <button
               type="button"
               class="calc-action calc-action--icon"
-              onClick={() => window.print()}
+              onClick={() => {
+                trackEvent('print_estimate', { state: input.state });
+                window.print();
+              }}
               aria-label="Print estimate"
               title="Print estimate"
             >
               <Icon size={16}>
                 <path d="M5 6.5V3h8v3.5M5 12.5H3.5V8.5A1.5 1.5 0 015 7h8a1.5 1.5 0 011.5 1.5v4H13" />
                 <rect x="5" y="10.5" width="8" height="4.5" rx="1" />
+              </Icon>
+            </button>
+            <button
+              type="button"
+              class="calc-action calc-action--icon"
+              onClick={downloadImage}
+              aria-label="Download result image"
+              title="Download result image"
+            >
+              <Icon size={16}>
+                <path d="M9 3v8.5M5.8 8.3L9 11.5l3.2-3.2M4 14.5h10" />
               </Icon>
             </button>
           </div>

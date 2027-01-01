@@ -38,6 +38,19 @@ jobs:
         env:
           SITE_URL: https://texaspaycheckcalculator.github.io
 
+      - name: Set up Chrome for smoke tests
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
+      - name: Validate built site (links, schema, consent, sitemap)
+        run: npm run validate
+
+      - name: Run browser smoke tests
+        run: npm run test:e2e
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:

@@ -1,0 +1,188 @@
+import { readFile, readdir, stat } from 'node:fs/promises';
+import path from 'node:path';
+import process from 'node:process';
+
+const DIST = path.resolve(process.argv[2] ?? 'dist');
+const errors = [];
+const warnings = [];
+const fail = (message) => errors.push(message);
+
+async function exists(filePath) {
+  try {
+    await stat(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function walk(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await walk(full)));
+    else out.push(full);
+  }
+  return out;
+}
+
+function distFileForUrl(urlPath) {
+  const clean = decodeURIComponent(urlPath.split('#')[0].split('?')[0]);
+  if (!clean || clean === '/') return path.join(DIST, 'index.html');
+  if (clean.endsWith('/')) return path.join(DIST, clean, 'index.html');
+  const asFile = path.join(DIST, clean);
+  return asFile;
+}
+
+const REQUIRED = [
+  'index.html',
+  '404.html',
+  'robots.txt',
+  'sitemap.xml',
+  'llms.txt',
+  'llms-full.txt',
+  'favicon.svg',
+  'icon-512.png',
+  'og/default.png',
+  'embed/index.html',
+];
+
+for (const relative of REQUIRED) {
+  if (!(await exists(path.join(DIST, relative)))) fail(`Missing required file: ${relative}`);
+}
+
+const sitemapPath = path.join(DIST, 'sitemap.xml');
+let sitemapPaths = new Set();
+if (await exists(sitemapPath)) {
+  const xml = await readFile(sitemapPath, 'utf8');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  if (locs.length === 0) fail('sitemap.xml has no <loc> entries');
+  for (const loc of locs) {
+    let url;
+    try {
+      url = new URL(loc);
+    } catch {
+      fail(`sitemap.xml has invalid URL: ${loc}`);
+      continue;
+    }
+    const urlPath = url.pathname;
+    sitemapPaths.add(urlPath);
+    if (!(await exists(distFileForUrl(urlPath)))) fail(`sitemap.xml URL has no built page: ${urlPath}`);
+  }
+}
+
+const htmlFiles = (await walk(DIST)).filter((file) => file.endsWith('.html'));
+if (htmlFiles.length < 25) fail(`Only ${htmlFiles.length} HTML pages built; expected the full site`);
+
+const allFiles = new Set((await walk(DIST)).map((file) => path.relative(DIST, file).replaceAll('\\', '/')));
+const assetCache = new Map();
+async function internalTargetExists(urlPath) {
+  if (assetCache.has(urlPath)) return assetCache.get(urlPath);
+  const file = distFileForUrl(urlPath);
+  let ok = await exists(file);
+  if (!ok && !urlPath.endsWith('/') && !path.extname(urlPath)) {
+    ok = await exists(`${file}/index.html`);
+  }
+  assetCache.set(urlPath, ok);
+  return ok;
+}
+
+let pageCount = 0;
+for (const file of htmlFiles) {
+  const relative = path.relative(DIST, file).replaceAll('\\', '/');
+  const html = await readFile(file, 'utf8');
+  const isEmbed = relative.startsWith('embed/');
+  const is404 = relative === '404.html';
+
+  if (!/<title>[^<]{5,}<\/title>/.test(html)) fail(`${relative}: missing or empty <title>`);
+  if (!/<meta name="description" content="[^"]{20,}"/.test(html)) fail(`${relative}: missing meta description`);
+  if (!/<link rel="canonical" href="https:\/\/[^"]+"/.test(html) && !is404) fail(`${relative}: missing canonical link`);
+
+  const h1Count = (html.match(/<h1[\s>]/g) ?? []).length;
+  if (h1Count !== 1) fail(`${relative}: expected exactly one <h1>, found ${h1Count}`);
+
+  if (!isEmbed) {
+    if (!html.includes('GTM-T4V92LRX')) fail(`${relative}: GTM container missing`);
+    const consentIndex = html.indexOf("'consent', 'default'");
+    const gtmIndex = html.indexOf('gtm.js?id=GTM-T4V92LRX');
+    if (consentIndex === -1) fail(`${relative}: Consent Mode default missing`);
+    if (gtmIndex === -1) fail(`${relative}: GTM loader missing`);
+    if (consentIndex > gtmIndex && gtmIndex !== -1) {
+      fail(`${relative}: Consent Mode default must appear before GTM loads`);
+    }
+    if (/googletagmanager\.com\/gtag\/js\?id=G-/.test(html)) {
+      fail(`${relative}: direct GA4 gtag script found (would double count with GTM)`);
+    }
+  }
+
+  // JSON-LD must parse
+  for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const parsed = JSON.parse(match[1]);
+      if (!parsed?.['@context']) fail(`${relative}: JSON-LD missing @context`);
+    } catch (error) {
+      fail(`${relative}: invalid JSON-LD (${error.message})`);
+    }
+  }
+
+  // Internal links and assets
+  const refs = new Set();
+  for (const match of html.matchAll(/(?:href|src)="(\/[^"#]*)(?:#[^"]*)?"/g)) {
+    refs.add(match[1].replace(/&amp;/g, '&'));
+  }
+  for (const ref of refs) {
+    if (ref.startsWith('//')) continue;
+    if (!(await internalTargetExists(ref))) fail(`${relative}: broken internal link or asset ${ref}`);
+  }
+
+  // og:image should exist in dist
+  const ogMatch = html.match(/<meta property="og:image" content="https:\/\/[^/]+\/([^"]+)"/);
+  if (ogMatch) {
+    const rel = ogMatch[1].replace(/&amp;/g, '&');
+    if (!allFiles.has(rel)) fail(`${relative}: og:image not found in dist: ${rel}`);
+  }
+
+  if (!isEmbed && !is404) {
+    pageCount += 1;
+    const relUrl = relative === 'index.html' ? '/' : `/${relative.replace(/index\.html$/, '')}`;
+    if (!sitemapPaths.has(relUrl)) fail(`${relative}: indexable page missing from sitemap.xml (${relUrl})`);
+  }
+}
+
+// Ensure expected calculator/tool/guide routes exist
+const EXPECTED_ROUTES = [
+  'index.html',
+  'florida-paycheck-calculator/index.html',
+  'nyc-paycheck-calculator/index.html',
+  'illinois-paycheck-calculator/index.html',
+  'ohio-paycheck-calculator/index.html',
+  'michigan-paycheck-calculator/index.html',
+  'colorado-paycheck-calculator/index.html',
+  'oregon-paycheck-calculator/index.html',
+  'adp-salary-paycheck-calculator/index.html',
+  'bonus-tax-calculator/index.html',
+  'compare-paycheck-offers/index.html',
+  'target-take-home-pay-calculator/index.html',
+  'hourly-to-salary-calculator/index.html',
+  'pay-raise-calculator/index.html',
+  '1099-tax-calculator/index.html',
+  'employer-payroll-tax-calculator/index.html',
+  '401k-calculator/index.html',
+  'guides/index.html',
+  'guides/what-is-fica-on-my-paycheck/index.html',
+  'guides/texas-vs-florida-vs-nyc-paycheck-comparison/index.html',
+];
+for (const route of EXPECTED_ROUTES) {
+  if (!allFiles.has(route)) fail(`Expected route not built: ${route}`);
+}
+
+// Sitemap count sanity
+if (sitemapPaths.size < 30) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
+
+for (const warning of warnings) console.warn(`WARN ${warning}`);
+if (errors.length) {
+  console.error(`\nStatic validation failed with ${errors.length} error(s):`);
+  for (const error of errors) console.error(` - ${error}`);
+  process.exit(1);
+}
+console.log(`Static validation passed: ${pageCount} indexable pages, ${sitemapPaths.size} sitemap URLs, ${htmlFiles.length} HTML files.`);

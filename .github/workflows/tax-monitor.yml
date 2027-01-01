@@ -1,0 +1,77 @@
+name: Tax source monitor
+
+on:
+  schedule:
+    # Every Monday at 09:00 UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check official tax sources for changes
+        id: check
+        run: node scripts/check-tax-sources.mjs
+
+      - name: Add report to workflow summary
+        if: always()
+        run: |
+          if [ -f tax-source-report.md ]; then
+            cat tax-source-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Open or update review issue
+        if: steps.check.outputs.reviews == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHANGED: ${{ steps.check.outputs.changed }}
+          NEW: ${{ steps.check.outputs.new }}
+          FETCH_ERRORS: ${{ steps.check.outputs.fetch_errors }}
+        run: |
+          set -euo pipefail
+          EXISTING=$(gh issue list --state open --search "Tax source monitor in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            {
+              echo "Another monitor run found changes ($(date -u +%Y-%m-%dT%H:%MZ)): ${CHANGED} changed, ${NEW} new, ${FETCH_ERRORS} fetch errors."
+              echo ""
+              cat tax-source-report.md
+            } | gh issue comment "$EXISTING" --body-file -
+            echo "Updated existing issue #$EXISTING"
+          else
+            gh label create tax-source-change --color "D84A24" --description "Official tax source changed — manual review required" 2>/dev/null || true
+            gh issue create \
+              --title "Tax source monitor: official source change needs review" \
+              --label tax-source-change \
+              --body-file tax-source-report.md
+          fi
+
+      - name: Warn on fetch errors without hash changes
+        if: steps.check.outputs.reviews != 'true' && steps.check.outputs.fetch_errors != '0'
+        env:
+          FETCH_ERRORS: ${{ steps.check.outputs.fetch_errors }}
+        run: |
+          echo "::warning::${FETCH_ERRORS:-Some} tax source(s) could not be fetched; see the workflow summary or tax-source-report.md artifact."
+
+      - name: Upload monitor report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tax-source-report
+          path: |
+            tax-source-report.md
+            tax-source-report.json
+          if-no-files-found: ignore
+          retention-days: 30

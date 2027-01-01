@@ -173,4 +173,5 @@ export const FOOTER_RESOURCE_LINKS = [
   { label: 'Privacy policy', href: '/privacy-policy/' },
   { label: 'Terms of use', href: '/terms/' },
   { label: 'Disclaimer', href: '/disclaimer/' },
+  { label: 'Embed calculator', href: '/embed/' },
 ];

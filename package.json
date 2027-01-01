@@ -11,7 +11,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "og": "node scripts/generate-assets.mjs",
-    "check": "astro check"
+    "check": "astro check",
+    "validate": "node scripts/validate-dist.mjs",
+    "test:e2e": "node scripts/e2e-smoke.mjs",
+    "check:sources": "node scripts/check-tax-sources.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",

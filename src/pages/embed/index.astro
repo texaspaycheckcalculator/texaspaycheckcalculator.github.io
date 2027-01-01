@@ -1,0 +1,148 @@
+---
+import EmbedLayout from '../../layouts/EmbedLayout.astro';
+import EmbedWidget from '../../components/embed/EmbedWidget.tsx';
+import { SITE } from '../../data/site';
+
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const iframeCode = `<iframe src="${siteBase}/embed/" title="2027 Paycheck Calculator — The Paycheck Desk" width="100%" height="470" style="border:0;max-width:660px" loading="lazy"></iframe>`;
+---
+
+<EmbedLayout
+  title="Embed the 2027 Paycheck Calculator | Texas Paycheck Calculator"
+  description="Free embeddable 2027 take-home pay widget. Add a paycheck calculator for Texas, Florida, NYC and other states to any website with one iframe."
+  path="/embed/"
+>
+  <div class="embed-page">
+    <div class="embed-page-head">
+      <p class="embed-kicker">The Paycheck Desk / Embed</p>
+      <h1>Embed the paycheck calculator</h1>
+      <p>
+        Add a free 2027 take-home pay estimate to your site. The widget runs entirely in the visitor's browser, loads
+        no analytics, and lets readers switch states, salary, filing status and pay frequency.
+      </p>
+    </div>
+
+    <div class="embed-widget-wrap">
+      <EmbedWidget client:load />
+    </div>
+
+    <div class="embed-help">
+      <h2>Copy the embed code</h2>
+      <pre><code>{iframeCode}</code></pre>
+      <ul>
+        <li>The iframe is responsive up to 660px wide; height 470px fits the default layout.</li>
+        <li>Links inside the widget open the full calculator for the selected state in a new tab.</li>
+        <li>No tracking scripts are loaded inside the embed, and no salary data leaves the browser.</li>
+        <li>Please keep the attribution link back to {siteBase.replace(/^https?:\/\//, '')}.</li>
+      </ul>
+      <p>
+        Prefer a plain link? Use the <a href="/">Texas paycheck calculator</a> or
+        <a href="/guides/">browse the 2027 paycheck guides</a>.
+      </p>
+    </div>
+  </div>
+</EmbedLayout>
+
+<script is:inline>
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('is-framed');
+  }
+</script>
+
+<style>
+  .embed-page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 26px 18px 34px;
+  }
+
+  .embed-page-head {
+    margin-bottom: 20px;
+  }
+
+  .embed-kicker {
+    margin: 0 0 8px;
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .embed-page-head h1 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .embed-page-head p {
+    margin: 0;
+    max-width: 640px;
+    color: var(--ink-2);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .embed-help {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .embed-help h2 {
+    margin-bottom: 10px;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+
+  .embed-help pre {
+    margin: 0 0 14px;
+    padding: 13px 14px;
+    overflow-x: auto;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .embed-help ul {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 14px;
+    padding-left: 18px;
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .embed-help p {
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .embed-help a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+
+  :global(html.is-framed) .embed-page {
+    padding: 8px;
+  }
+
+  :global(html.is-framed) .embed-page-head,
+  :global(html.is-framed) .embed-help {
+    display: none;
+  }
+</style>

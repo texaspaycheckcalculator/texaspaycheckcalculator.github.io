@@ -1,0 +1,165 @@
+{
+  "description": "Official tax sources monitored for 2027 rate changes. Review any hash change manually before updating calculator data.",
+  "sources": [
+    {
+      "id": "irs-pub-15t",
+      "label": "IRS Publication 15-T (2027) — Federal Income Tax Withholding Methods",
+      "url": "https://www.irs.gov/publications/p15t",
+      "type": "html",
+      "keywords": [
+        "wage base",
+        "withholding",
+        "2027",
+        "standard deduction"
+      ],
+      "sha256": "3a0ad13428f6a7a47d09c34e070ce47700eda6e21ebb546ee313b6342a36241b",
+      "baselineAt": "2027-01-01T08:30:06.712Z"
+    },
+    {
+      "id": "irs-pub-15",
+      "label": "IRS Publication 15 (2027) — Employer's Tax Guide",
+      "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "e7c28836faf33d732b88f5467ac689d9a3dbf0a14f75c7470c6d96902e7c6ff8",
+      "baselineAt": "2027-01-01T08:30:08.468Z"
+    },
+    {
+      "id": "ssa-wage-base",
+      "label": "SSA — Contribution and Benefit Base (2027)",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html",
+      "type": "html",
+      "keywords": [
+        "192,300",
+        "contribution and benefit base",
+        "2027"
+      ],
+      "sha256": "1ada93f10c237b57258ca70605ca6b9dd1316756dc05d1ca981057cfd543ce50",
+      "baselineAt": "2027-01-01T08:30:11.280Z"
+    },
+    {
+      "id": "irs-notice-2026-66",
+      "label": "IRS Notice 2026-66 — 2027 retirement plan limits",
+      "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "d36060fae77e49760073db883f048abb3076ac5d9cf73772977b4cd4aca46aba",
+      "baselineAt": "2027-01-01T08:30:12.112Z"
+    },
+    {
+      "id": "irs-topic-751",
+      "label": "IRS Topic No. 751 — Social Security and Medicare withholding rates",
+      "url": "https://www.irs.gov/taxtopics/tc751",
+      "type": "html",
+      "keywords": [
+        "6.2%",
+        "1.45%",
+        "192,300",
+        "wage base"
+      ],
+      "sha256": "dbf009b51dbda255744e45290eaf44deed25af8cb54c96889d1a2cc1919b4aa7",
+      "baselineAt": "2027-01-01T08:30:12.418Z"
+    },
+    {
+      "id": "irs-topic-560",
+      "label": "IRS Topic No. 560 — Additional Medicare Tax",
+      "url": "https://www.irs.gov/taxtopics/tc560",
+      "type": "html",
+      "keywords": [
+        "0.9%",
+        "200,000",
+        "Additional Medicare"
+      ],
+      "sha256": "5ee8b67438b9cfdf1f7bc02ef2856164e5d8d9b3137c66a28583a6d5908f7689",
+      "baselineAt": "2027-01-01T08:30:12.689Z"
+    },
+    {
+      "id": "irs-w4",
+      "label": "IRS Form W-4 (2027)",
+      "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "46313fcddfb5c3f0d842c79f9a511e1aa61f5c561f02f7f29ed8e55aa43c269f",
+      "baselineAt": "2027-01-01T08:30:12.948Z"
+    },
+    {
+      "id": "ny-nys50-t-nys",
+      "label": "New York State Withholding Tax Tables and Methods (NYS-50-T-NYS, 2027)",
+      "url": "https://www.tax.ny.gov/forms/publications/2027/wt/nys50-t-nys-127.htm",
+      "type": "html",
+      "keywords": [
+        "2027",
+        "withholding",
+        "rate",
+        "standard deduction"
+      ],
+      "sha256": "1fcf23906f78a6bde9fb159bcf039313c566455aebf4ffc97a0a1fba79c4b20e",
+      "baselineAt": "2027-01-01T08:30:13.270Z"
+    },
+    {
+      "id": "ny-nys50-t-nyc",
+      "label": "New York City Withholding Tax Tables and Methods (2027)",
+      "url": "https://www.tax.ny.gov/forms/publications/wt/nys50-t-nyc.htm",
+      "type": "html",
+      "keywords": [
+        "2027",
+        "New York City",
+        "rate"
+      ],
+      "sha256": "a6bf0b575172044b1a46d4566da50029dadc285086a5a634bdc755b163ea0fce",
+      "baselineAt": "2027-01-01T08:30:14.741Z"
+    },
+    {
+      "id": "il-700-t",
+      "label": "Illinois 2027 Withholding Tax Tables (IL-700-T)",
+      "url": "https://tax.illinois.gov/forms/withholding/currentyear/il-700-t-withholding-guide-tables.html",
+      "type": "html",
+      "keywords": [
+        "4.95",
+        "withholding",
+        "allowance",
+        "2027"
+      ],
+      "sha256": "0581056aa8098de3cfc1df82713f63285d6f6d8d73311d3c7b9ff0c275cad675",
+      "baselineAt": "2027-01-01T08:30:15.376Z"
+    },
+    {
+      "id": "mi-2027-withholding",
+      "label": "Michigan 2027 Withholding Tax Forms",
+      "url": "https://michigan.gov/taxes/biz-forms/withholding/2027-withholding-tax-forms",
+      "type": "html",
+      "keywords": [
+        "4.25",
+        "6,100",
+        "exemption",
+        "2027"
+      ],
+      "sha256": "e85f64a697fed92a9076172b6e9d90eb91d0d48c8b8c252ab0b853adce571ddd",
+      "baselineAt": "2027-01-01T08:30:15.938Z"
+    },
+    {
+      "id": "or-2027-formulas",
+      "label": "Oregon 2027 Withholding Tax Formulas (150-206-436)",
+      "url": "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2027.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "9b609f85ce74abd8e33b9dd572360857a516961cb948605152164c780dcfbea1",
+      "baselineAt": "2027-01-01T08:30:18.272Z"
+    },
+    {
+      "id": "oh-employer-withholding",
+      "label": "Ohio Employer Withholding Tax",
+      "url": "https://tax.ohio.gov/business/employer-withholding",
+      "type": "html",
+      "keywords": [
+        "withholding",
+        "rate",
+        "2027",
+        "exemption"
+      ],
+      "sha256": "5264e7ead0642d776cc8f927edd53fbe11248025b2a272b181e230df1088d721",
+      "baselineAt": "2027-01-01T08:30:18.965Z"
+    }
+  ],
+  "lastBaselineUpdate": "2027-01-01T08:30:20.828Z"
+}

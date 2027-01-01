@@ -334,6 +334,24 @@ ol {
   text-decoration-color: currentColor;
 }
 
+.privacy-link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.privacy-link-btn:hover {
+  color: var(--accent-dark);
+}
+
 /* Buttons placed inside article copy must keep their own colours and no underline. */
 .prose a.btn {
   text-decoration: none;

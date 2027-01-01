@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+
+const { title, description, path } = Astro.props;
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const canonical = `${siteBase}${path}`;
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light" />
+  </head>
+  <body class="embed-body">
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  .embed-body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+</style>

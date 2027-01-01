@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import './tools.css';
+import { trackEvent } from '../../lib/track';
 import { money, money0, percent } from '../../lib/format';
 import {
   calculate401kImpact,
@@ -689,24 +690,51 @@ function K401Tool() {
 }
 
 export default function ToolIsland({ tool }: Props) {
+  const usedRef = useRef(false);
+
+  useEffect(() => {
+    trackEvent('tool_view', { tool });
+  }, [tool]);
+
+  const markUsed = () => {
+    if (usedRef.current) return;
+    usedRef.current = true;
+    trackEvent('tool_use', { tool });
+  };
+
+  let content: ComponentChildren = null;
   switch (tool) {
     case 'bonus-tax-calculator':
-      return <BonusTool />;
+      content = <BonusTool />;
+      break;
     case 'compare-paycheck-offers':
-      return <CompareTool />;
+      content = <CompareTool />;
+      break;
     case 'target-take-home-pay-calculator':
-      return <TargetNetTool />;
+      content = <TargetNetTool />;
+      break;
     case 'hourly-to-salary-calculator':
-      return <HourlySalaryTool />;
+      content = <HourlySalaryTool />;
+      break;
     case 'pay-raise-calculator':
-      return <RaiseTool />;
+      content = <RaiseTool />;
+      break;
     case '1099-tax-calculator':
-      return <SelfEmployedTool />;
+      content = <SelfEmployedTool />;
+      break;
     case 'employer-payroll-tax-calculator':
-      return <EmployerCostTool />;
+      content = <EmployerCostTool />;
+      break;
     case '401k-calculator':
-      return <K401Tool />;
+      content = <K401Tool />;
+      break;
     default:
       return null;
   }
+
+  return (
+    <div class="tool-island-wrap" onInputCapture={markUsed} onClickCapture={markUsed}>
+      {content}
+    </div>
+  );
 }
