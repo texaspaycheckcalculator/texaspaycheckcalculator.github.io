@@ -4,6 +4,20 @@ import './calculator.css';
 import { createDefaultInput } from '../../lib/defaults';
 import { money, money0, percent } from '../../lib/format';
 import { downloadPaycheckImage } from '../../lib/imageCard';
+import {
+  CALC_TEXT,
+  FILING_LABELS_ES,
+  FREQUENCY_LABELS_ES,
+  FREQUENCY_SHORT_ES,
+  MICHIGAN_CITY_LABELS_ES,
+  NY_RESIDENCY_LABELS_ES,
+  OHIO_CITY_LABELS_ES,
+  OREGON_AREA_LABELS_ES,
+  STATE_LABELS_ES,
+  localizeBreakdownLabel,
+  localizeWarning,
+  type Locale,
+} from '../../lib/i18n';
 import { decodeShareState, encodeShareState } from '../../lib/shareState';
 import { trackEvent } from '../../lib/track';
 import {
@@ -24,6 +38,7 @@ import {
 
 interface Props {
   defaultState?: StateKey;
+  locale?: Locale;
 }
 
 const QUICK_STATES: { value: StateKey; label: string }[] = [
@@ -32,14 +47,7 @@ const QUICK_STATES: { value: StateKey; label: string }[] = [
   { value: 'NYC', label: 'NYC' },
 ];
 
-const BUCKETS: { key: PayBucket; label: string }[] = [
-  { key: 'net', label: 'Take-home' },
-  { key: 'federal', label: 'Federal income tax' },
-  { key: 'fica', label: 'Social Security & Medicare' },
-  { key: 'state', label: 'State & leave' },
-  { key: 'local', label: 'Local tax' },
-  { key: 'deductions', label: '401(k) & benefits' },
-];
+const BUCKET_KEYS: PayBucket[] = ['net', 'federal', 'fica', 'state', 'local', 'deductions'];
 
 const SALARY_PRESETS = [50000, 60000, 75000, 100000];
 
@@ -98,7 +106,12 @@ function Icon({ children, size = 16 }: { children: ComponentChildren; size?: num
   );
 }
 
-export default function Calculator({ defaultState = 'TX' }: Props) {
+export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props) {
+  const T = CALC_TEXT[locale];
+  const BUCKETS = BUCKET_KEYS.map((key) => ({ key, label: T.buckets[key] }));
+  const filingLabels = locale === 'es' ? FILING_LABELS_ES : FILING_STATUS_LABELS;
+  const frequencyLabels = locale === 'es' ? FREQUENCY_LABELS_ES : FREQUENCY_LABELS;
+  const frequencyShortLabels = locale === 'es' ? FREQUENCY_SHORT_ES : FREQUENCY_SHORT_LABELS;
   const fallback = useMemo(() => createDefaultInput(defaultState), [defaultState]);
   const [input, setInput] = useState<CalculatorInput>(fallback);
   const [toast, setToast] = useState('');
@@ -137,9 +150,11 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
 
   const result = useMemo(() => calculatePaycheck(input), [input]);
   const periods = PERIODS_PER_YEAR[input.payFrequency];
-  const frequencyLabel = FREQUENCY_LABELS[input.payFrequency];
-  const freqShort = FREQUENCY_SHORT_LABELS[input.payFrequency];
+  const frequencyLabel = frequencyLabels[input.payFrequency];
+  const freqShort = frequencyShortLabels[input.payFrequency];
   const stateOption = STATE_OPTIONS.find((option) => option.value === input.state);
+  const stateLabelText = locale === 'es' ? STATE_LABELS_ES[input.state] : (stateOption?.label ?? 'United States');
+  const filingLabelText = filingLabels[input.filingStatus];
 
   const advancedActive = [
     input.k401Percent > 0,
@@ -189,30 +204,29 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
     const ok = await writeClipboard(url);
     if (ok) {
       trackEvent('share_link_copy', { state: input.state });
-      showToast('Share link copied');
+      showToast(T.toastShare);
     } else {
-      window.prompt('Copy your share link:', url);
+      window.prompt(T.promptShare, url);
     }
   }
 
   async function copySummary() {
-    const stateLabel = stateOption?.label ?? 'United States';
     const lines = [
-      `2027 paycheck estimate — ${stateLabel}`,
-      `Gross pay: ${money(result.grossPerPeriod)} per paycheck (${money(result.grossAnnual)} per year)`,
-      `Estimated take-home: ${money(result.netPerPeriod)} per paycheck (${money(result.netAnnual)} per year)`,
-      `Total taxes: ${money(result.totalTaxes)} (${percent(result.effectiveTaxRate)} effective rate)`,
+      `${T.summaryTitle} — ${stateLabelText}`,
+      `${T.summaryGross}: ${money(result.grossPerPeriod)} ${T.perPaycheck} (${money(result.grossAnnual)} ${T.summaryPerYear})`,
+      `${T.summaryNet}: ${money(result.netPerPeriod)} ${T.perPaycheck} (${money(result.netAnnual)} ${T.summaryPerYear})`,
+      `${T.summaryTotal}: ${money(result.totalTaxes)} (${percent(result.effectiveTaxRate)} ${T.summaryEffective})`,
       ...result.breakdown
         .filter((row) => row.kind === 'tax' || row.kind === 'deduction')
-        .map((row) => `${row.label}: ${money(row.annual)} per year`),
-      `Calculated with the 2027 calculator at ${window.location.origin}/`,
+        .map((row) => `${localizeBreakdownLabel(row.label, locale)}: ${money(row.annual)} ${T.summaryPerYear}`),
+      `${T.summaryCalculated} ${window.location.origin}${window.location.pathname}`,
     ];
     const ok = await writeClipboard(lines.join('\n'));
     if (ok) {
       trackEvent('summary_copy', { state: input.state });
-      showToast('Summary copied');
+      showToast(T.toastSummary);
     } else {
-      window.prompt('Copy your summary:', lines.join('\n'));
+      window.prompt(T.promptSummary, lines.join('\n'));
     }
   }
 
@@ -220,24 +234,28 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
     const rows = result.breakdown
       .filter((row) => row.kind === 'tax' || row.kind === 'deduction')
       .slice(0, 5)
-      .map((row) => ({ label: row.label, annual: row.annual, kind: row.kind as 'tax' | 'deduction' }));
+      .map((row) => ({
+        label: localizeBreakdownLabel(row.label, locale),
+        annual: row.annual,
+        kind: row.kind as 'tax' | 'deduction',
+      }));
     const ok = await downloadPaycheckImage({
-      stateLabel: stateOption?.label ?? 'United States',
-      filingLabel: FILING_STATUS_LABELS[input.filingStatus],
+      stateLabel: stateLabelText,
+      filingLabel: filingLabelText,
       frequencyLabel,
       grossAnnual: result.grossAnnual,
       netAnnual: result.netAnnual,
       netPerPeriod: result.netPerPeriod,
       totalTaxes: result.totalTaxes,
       effectiveRate: result.effectiveTaxRate,
-      rows: [...rows, { label: 'Net take-home pay', annual: result.netAnnual, kind: 'net' }],
+      rows: [...rows, { label: T.buckets.net, annual: result.netAnnual, kind: 'net' }],
       url: `${window.location.origin}${window.location.pathname}`,
     });
     if (ok) {
       trackEvent('result_image_download', { state: input.state });
-      showToast('Result image saved');
+      showToast(T.toastImageSaved);
     } else {
-      showToast('Could not create image');
+      showToast(T.toastImageFailed);
     }
   }
 
@@ -259,7 +277,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
         {/* ------------------------------ Inputs ------------------------------ */}
         <div class="calc-panel">
           <div class="calc-state-row">
-            <div class="calc-tabs" role="group" aria-label="Quick state selection">
+            <div class="calc-tabs" role="group" aria-label={T.quickStateAria}>
               {QUICK_STATES.map((item) => (
                 <button
                   key={item.value}
@@ -268,20 +286,20 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   aria-pressed={input.state === item.value}
                   onClick={() => changeState(item.value)}
                 >
-                  {item.label}
+                  {locale === 'es' && item.value === 'NYC' ? 'NYC' : item.label}
                 </button>
               ))}
             </div>
             <label class="calc-select-plain calc-state-select">
-              <span class="sr-only">State or calculator type</span>
+              <span class="sr-only">{T.stateSelectAria}</span>
               <select
                 value={input.state}
                 onChange={(event) => changeState((event.currentTarget as HTMLSelectElement).value as StateKey)}
-                aria-label="Choose a state"
+                aria-label={T.stateSelectAria}
               >
                 {STATE_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
-                    {option.label}
+                    {locale === 'es' ? STATE_LABELS_ES[option.value] : option.label}
                   </option>
                 ))}
               </select>
@@ -290,15 +308,15 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
 
           <div class="calc-field">
             <div class="calc-field-head">
-              <span class="calc-label">How are you paid?</span>
-              <div class="calc-seg" role="group" aria-label="Pay type">
+              <span class="calc-label">{T.howPaid}</span>
+              <div class="calc-seg" role="group" aria-label={T.howPaid}>
                 <button
                   type="button"
                   class={input.payMode === 'salary' ? 'is-active' : ''}
                   aria-pressed={input.payMode === 'salary'}
                   onClick={() => update('payMode', 'salary')}
                 >
-                  Salary
+                  {T.salary}
                 </button>
                 <button
                   type="button"
@@ -306,7 +324,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   aria-pressed={input.payMode === 'hourly'}
                   onClick={() => update('payMode', 'hourly')}
                 >
-                  Hourly
+                  {T.hourly}
                 </button>
               </div>
             </div>
@@ -315,7 +333,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
               <>
                 <label class="calc-money">
                   <span class="calc-money-symbol" aria-hidden="true">$</span>
-                  <span class="sr-only">Annual salary before taxes</span>
+                  <span class="sr-only">{T.annualSalarySr}</span>
                   <input
                     type="number"
                     inputMode="decimal"
@@ -324,12 +342,12 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                     placeholder="60,000"
                     value={input.annualSalary === 0 ? '' : input.annualSalary}
                     onInput={(event) => update('annualSalary', Math.max(0, toNumber(event)))}
-                    aria-label="Annual salary before taxes"
+                    aria-label={T.annualSalaryAria}
                   />
-                  <span class="calc-money-suffix">per year</span>
+                  <span class="calc-money-suffix">{T.perYear}</span>
                 </label>
-                <div class="calc-presets" aria-label="Salary presets">
-                  <span class="calc-presets-label">Try</span>
+                <div class="calc-presets" aria-label={T.try}>
+                  <span class="calc-presets-label">{T.try}</span>
                   {SALARY_PRESETS.map((value) => (
                     <button
                       key={value}
@@ -345,7 +363,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
             ) : (
               <div class="calc-hourly-grid">
                 <label class="calc-mini-field calc-mini-field--rate">
-                  <span>Hourly rate</span>
+                  <span>{T.hourlyRate}</span>
                   <span class="calc-input-affix">
                     <span aria-hidden="true">$</span>
                     <input
@@ -361,7 +379,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   </span>
                 </label>
                 <label class="calc-mini-field">
-                  <span>Regular hrs / week</span>
+                  <span>{T.regularHours}</span>
                   <span class="calc-input-affix">
                     <input
                       type="number"
@@ -377,7 +395,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   </span>
                 </label>
                 <label class="calc-mini-field">
-                  <span>Overtime hrs / week</span>
+                  <span>{T.overtimeHours}</span>
                   <span class="calc-input-affix">
                     <input
                       type="number"
@@ -393,7 +411,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   </span>
                 </label>
                 <label class="calc-mini-field">
-                  <span>Double-time hrs / week</span>
+                  <span>{T.doubleHours}</span>
                   <span class="calc-input-affix">
                     <input
                       type="number"
@@ -414,7 +432,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
 
           <div class="calc-grid-2">
             <label class="calc-mini-field">
-              <span>Pay schedule</span>
+              <span>{T.paySchedule}</span>
               <span class="calc-select-wrap">
                 <select
                   value={input.payFrequency}
@@ -424,14 +442,14 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                 >
                   {(Object.keys(PERIODS_PER_YEAR) as CalculatorInput['payFrequency'][]).map((value) => (
                     <option key={value} value={value}>
-                      {FREQUENCY_LABELS[value]} ({PERIODS_PER_YEAR[value]})
+                      {frequencyLabels[value]} ({PERIODS_PER_YEAR[value]})
                     </option>
                   ))}
                 </select>
               </span>
             </label>
             <label class="calc-mini-field">
-              <span>Filing status</span>
+              <span>{T.filingStatus}</span>
               <span class="calc-select-wrap">
                 <select
                   value={input.filingStatus}
@@ -441,7 +459,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                 >
                   {(Object.keys(FILING_STATUS_LABELS) as CalculatorInput['filingStatus'][]).map((value) => (
                     <option key={value} value={value}>
-                      {FILING_STATUS_LABELS[value]}
+                      {filingLabels[value]}
                     </option>
                   ))}
                 </select>
@@ -453,7 +471,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
           {input.state === 'NYC' && (
             <div class="calc-local-grid">
               <label class="calc-mini-field calc-col-span-2">
-                <span>Where do you live?</span>
+                <span>{T.whereLive}</span>
                 <span class="calc-select-wrap">
                   <select
                     value={input.nyResidency}
@@ -463,7 +481,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   >
                     {NY_RESIDENCY_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
-                        {option.label}
+                        {locale === 'es' ? NY_RESIDENCY_LABELS_ES[option.value] : option.label}
                       </option>
                     ))}
                   </select>
@@ -475,7 +493,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
           {input.state === 'OH' && (
             <div class="calc-local-grid">
               <label class="calc-mini-field">
-                <span>Ohio city income tax</span>
+                <span>{T.ohioCity}</span>
                 <span class="calc-select-wrap">
                   <select
                     value={input.ohioCity}
@@ -485,7 +503,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   >
                     {OHIO_CITY_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
-                        {option.label}
+                        {locale === 'es' ? OHIO_CITY_LABELS_ES[option.value] : option.label}
                       </option>
                     ))}
                   </select>
@@ -493,7 +511,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
               </label>
               {input.ohioCity === 'custom' ? (
                 <label class="calc-mini-field">
-                  <span>City rate (%)</span>
+                  <span>{T.cityRate}</span>
                   <span class="calc-input-affix">
                     <input
                       type="number"
@@ -510,7 +528,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                 </label>
               ) : (
                 <label class="calc-mini-field">
-                  <span>School district rate (%)</span>
+                  <span>{T.schoolRate}</span>
                   <span class="calc-input-affix">
                     <input
                       type="number"
@@ -528,7 +546,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
               )}
               {input.ohioCity === 'custom' && (
                 <label class="calc-mini-field calc-col-span-2">
-                  <span>School district rate (%) — optional</span>
+                  <span>{T.schoolRateOptional}</span>
                   <span class="calc-input-affix">
                     <input
                       type="number"
@@ -550,7 +568,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
           {input.state === 'MI' && (
             <div class="calc-local-grid">
               <label class={`calc-mini-field${input.michiganCity === 'custom' ? '' : ' calc-col-span-2'}`}>
-                <span>Michigan city income tax</span>
+                <span>{T.michiganCity}</span>
                 <span class="calc-select-wrap">
                   <select
                     value={input.michiganCity}
@@ -560,7 +578,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   >
                     {MICHIGAN_CITY_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
-                        {option.label}
+                        {locale === 'es' ? MICHIGAN_CITY_LABELS_ES[option.value] : option.label}
                       </option>
                     ))}
                   </select>
@@ -568,7 +586,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
               </label>
               {input.michiganCity === 'custom' && (
                 <label class="calc-mini-field">
-                  <span>City rate (%)</span>
+                  <span>{T.cityRate}</span>
                   <span class="calc-input-affix">
                     <input
                       type="number"
@@ -590,7 +608,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
           {input.state === 'OR' && (
             <div class="calc-local-grid">
               <label class="calc-mini-field calc-col-span-2">
-                <span>Portland-area local taxes</span>
+                <span>{T.oregonLocal}</span>
                 <span class="calc-select-wrap">
                   <select
                     value={input.oregonArea}
@@ -600,7 +618,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   >
                     {OREGON_AREA_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
-                        {option.label}
+                        {locale === 'es' ? OREGON_AREA_LABELS_ES[option.value] : option.label}
                       </option>
                     ))}
                   </select>
@@ -612,7 +630,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
           {input.state === 'PA' && (
             <div class="calc-local-grid">
               <label class="calc-mini-field calc-col-span-2">
-                <span>Local earned income tax rate (%) — most PA places are 1%</span>
+                <span>{T.paLocal}</span>
                 <span class="calc-input-affix">
                   <input
                     type="number"
@@ -633,7 +651,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
           {input.state === 'MD' && (
             <div class="calc-local-grid">
               <label class="calc-mini-field calc-col-span-2">
-                <span>Maryland county income tax rate (%) — 2.25% to 3.3%</span>
+                <span>{T.mdCounty}</span>
                 <span class="calc-input-affix">
                   <input
                     type="number"
@@ -660,10 +678,10 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                     <path d="M3 4.5h12M3 9h12M3 13.5h7" />
                   </Icon>
                 </span>
-                Deductions &amp; W-4 details
+                {T.deductionsTitle}
               </span>
               <span class={`calc-adv-badge${advancedActive > 0 ? ' has-items' : ''}`}>
-                {advancedActive > 0 ? `${advancedActive} added` : 'Optional'}
+                {advancedActive > 0 ? T.added(advancedActive) : T.optional}
               </span>
               <span class="calc-adv-chevron" aria-hidden="true">
                 <Icon size={14}>
@@ -674,7 +692,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
             <div class="calc-adv-body">
               <div class="calc-adv-grid">
                 <label class="calc-mini-field">
-                  <span>401(k) deferral (%)</span>
+                  <span>{T.k401}</span>
                   <span class="calc-input-affix">
                     <input
                       type="number"
@@ -690,7 +708,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   </span>
                 </label>
                 <label class="calc-mini-field">
-                  <span>Health insurance ($/paycheck)</span>
+                  <span>{T.health}</span>
                   <span class="calc-input-affix">
                     <span class="calc-affix-start" aria-hidden="true">$</span>
                     <input
@@ -705,7 +723,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   </span>
                 </label>
                 <label class="calc-mini-field">
-                  <span>HSA / FSA ($/paycheck)</span>
+                  <span>{T.hsa}</span>
                   <span class="calc-input-affix">
                     <span class="calc-affix-start" aria-hidden="true">$</span>
                     <input
@@ -720,7 +738,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   </span>
                 </label>
                 <label class="calc-mini-field">
-                  <span>Other post-tax ($/paycheck)</span>
+                  <span>{T.postTax}</span>
                   <span class="calc-input-affix">
                     <span class="calc-affix-start" aria-hidden="true">$</span>
                     <input
@@ -735,7 +753,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   </span>
                 </label>
                 <label class="calc-mini-field">
-                  <span>W-4 Step 3 credits ($/year)</span>
+                  <span>{T.w4Credits}</span>
                   <span class="calc-input-affix">
                     <span class="calc-affix-start" aria-hidden="true">$</span>
                     <input
@@ -750,7 +768,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   </span>
                 </label>
                 <label class="calc-mini-field">
-                  <span>W-4 Step 4(a) other income ($/yr)</span>
+                  <span>{T.w4OtherIncome}</span>
                   <span class="calc-input-affix">
                     <span class="calc-affix-start" aria-hidden="true">$</span>
                     <input
@@ -765,7 +783,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   </span>
                 </label>
                 <label class="calc-mini-field">
-                  <span>W-4 Step 4(b) deductions ($/yr)</span>
+                  <span>{T.w4Deductions}</span>
                   <span class="calc-input-affix">
                     <span class="calc-affix-start" aria-hidden="true">$</span>
                     <input
@@ -780,7 +798,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   </span>
                 </label>
                 <label class="calc-mini-field">
-                  <span>W-4 Step 4(c) extra ($/paycheck)</span>
+                  <span>{T.w4Extra}</span>
                   <span class="calc-input-affix">
                     <span class="calc-affix-start" aria-hidden="true">$</span>
                     <input
@@ -803,9 +821,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                     checked={input.w4Step2}
                     onChange={(event) => update('w4Step2', (event.currentTarget as HTMLInputElement).checked)}
                   />
-                  <span>
-                    <strong>W-4 Step 2:</strong> multiple jobs or spouse also works
-                  </span>
+                  <span>{T.w4Step2}</span>
                 </label>
                 {input.state === 'NYC' && (
                   <>
@@ -816,7 +832,8 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                         onChange={(event) => update('nyPfl', (event.currentTarget as HTMLInputElement).checked)}
                       />
                       <span>
-                        <strong>NY Paid Family Leave</strong> (0.452%, max $451.81)
+                        <strong>{locale === 'es' ? 'Licencia familiar pagada de NY' : 'NY Paid Family Leave'}</strong>{' '}
+                        (0.452%, {locale === 'es' ? 'máx.' : 'max'} $451.81)
                       </span>
                     </label>
                     <label class="calc-check">
@@ -826,17 +843,17 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                         onChange={(event) => update('nyDisability', (event.currentTarget as HTMLInputElement).checked)}
                       />
                       <span>
-                        <strong>NY disability insurance</strong> (up to $0.60/week)
+                        <strong>
+                          {locale === 'es' ? 'Seguro de discapacidad de NY' : 'NY disability insurance'}
+                        </strong>{' '}
+                        ({locale === 'es' ? 'hasta' : 'up to'} $0.60/{locale === 'es' ? 'semana' : 'week'})
                       </span>
                     </label>
                   </>
                 )}
               </div>
 
-              <p class="calc-adv-note">
-                Traditional 401(k) lowers income tax but not Social Security or Medicare. Health insurance and
-                HSA/FSA lower both. The calculator applies the 2027 employee 401(k) limit of $25,500.
-              </p>
+              <p class="calc-adv-note">{T.advNote}</p>
             </div>
           </details>
 
@@ -845,14 +862,14 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
               <path d="M9 2.5l5 2v4.2c0 3.1-2 5.5-5 6.8-3-1.3-5-3.7-5-6.8V4.5l5-2z" />
               <path d="M6.8 8.8l1.6 1.6 2.9-3.2" />
             </Icon>
-            Free to use. No signup, no salary data stored.
+            {T.privacy}
           </p>
         </div>
 
         {/* ------------------------------ Result ------------------------------ */}
         <div class="calc-result" ref={resultRef}>
           <div class="calc-result-top">
-            <span class="calc-result-label">Estimated take-home pay</span>
+            <span class="calc-result-label">{T.resultLabel}</span>
             <span class="calc-year-pill">2027</span>
           </div>
 
@@ -860,13 +877,13 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
             <span class="calc-net-amount" aria-live="polite" aria-atomic="true">
               {money(result.netPerPeriod)}
             </span>
-            <span class="calc-net-unit">per paycheck · {frequencyLabel}</span>
+            <span class="calc-net-unit">{T.perPaycheck} · {frequencyLabel}</span>
           </div>
 
           <div class="calc-net-annual">
-            <strong>{money(result.netAnnual)}</strong> per year after taxes
+            <strong>{money(result.netAnnual)}</strong> {T.perYearAfter}
             <span class="calc-net-dot" aria-hidden="true">·</span>
-            <span>{periods} paychecks a year</span>
+            <span>{T.paychecksAYear(periods)}</span>
           </div>
 
           <div class="calc-bar" role="img" aria-label={barAria}>
@@ -896,15 +913,15 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
 
           <div class="calc-metrics">
             <div class="calc-metric">
-              <span class="calc-metric-label">You keep</span>
+              <span class="calc-metric-label">{T.youKeep}</span>
               <strong class="calc-metric-value">{percent(result.keepRate)}</strong>
             </div>
             <div class="calc-metric">
-              <span class="calc-metric-label">Total taxes</span>
+              <span class="calc-metric-label">{T.totalTaxes}</span>
               <strong class="calc-metric-value">{money0(result.totalTaxes)}</strong>
             </div>
             <div class="calc-metric">
-              <span class="calc-metric-label">Tax on next $100</span>
+              <span class="calc-metric-label">{T.taxNext100}</span>
               <strong class="calc-metric-value">{money(result.marginalNext100)}</strong>
             </div>
           </div>
@@ -915,14 +932,14 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                 <path d="M7.2 10.8a3 3 0 004.2 0l2.2-2.2a3 3 0 10-4.2-4.2l-1 1" />
                 <path d="M10.8 7.2a3 3 0 00-4.2 0L4.4 9.4a3 3 0 104.2 4.2l1-1" />
               </Icon>
-              Copy link
+              {T.copyLink}
             </button>
             <button type="button" class="calc-action" onClick={copySummary}>
               <Icon size={15}>
                 <rect x="5" y="4" width="9" height="11" rx="1.8" />
                 <path d="M7 7h5M7 10h5M7 13h3" />
               </Icon>
-              Copy summary
+              {T.copySummary}
             </button>
             <button
               type="button"
@@ -931,8 +948,8 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                 trackEvent('print_estimate', { state: input.state });
                 window.print();
               }}
-              aria-label="Print estimate"
-              title="Print estimate"
+              aria-label={T.print}
+              title={T.print}
             >
               <Icon size={16}>
                 <path d="M5 6.5V3h8v3.5M5 12.5H3.5V8.5A1.5 1.5 0 015 7h8a1.5 1.5 0 011.5 1.5v4H13" />
@@ -943,8 +960,8 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
               type="button"
               class="calc-action calc-action--icon"
               onClick={downloadImage}
-              aria-label="Download result image"
-              title="Download result image"
+              aria-label={T.downloadImage}
+              title={T.downloadImage}
             >
               <Icon size={16}>
                 <path d="M9 3v8.5M5.8 8.3L9 11.5l3.2-3.2M4 14.5h10" />
@@ -953,10 +970,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
           </div>
 
           <p class="calc-result-note">
-            {result.state === 'OTHER'
-              ? 'Federal taxes only — add a supported state for state and local withholding.'
-              : `Includes ${stateOption?.label ?? 'federal'} rules for 2027.`}{' '}
-            Employer payroll may differ slightly.
+            {result.state === 'OTHER' ? T.federalOnlyNote : T.includeRules(stateLabelText)}
           </p>
 
           {toast && (
@@ -973,24 +987,24 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
       {/* Mobile sticky summary */}
       <div class={`calc-mobile-sticky no-print${showMobileBar ? ' is-visible' : ''}`}>
         <div class="calc-mobile-sticky-copy">
-          <span class="calc-mobile-sticky-label">Estimated take-home</span>
+          <span class="calc-mobile-sticky-label">{T.mobileEstimated}</span>
           <span class="calc-mobile-sticky-value">
             {money(result.netPerPeriod)} <span>/ {freqShort}</span>
           </span>
         </div>
-        <a href="#pay-breakdown">See breakdown</a>
+        <a href="#pay-breakdown">{T.mobileBreakdown}</a>
       </div>
 
       {/* ------------------------------ Breakdown ------------------------------ */}
       <div class="calc-breakdown" id="pay-breakdown">
         <div class="calc-breakdown-head">
           <div>
-            <h2>Your pay breakdown</h2>
-            <p>Every dollar of your {money(result.grossAnnual)} gross pay, itemized.</p>
+            <h2>{T.yourBreakdown}</h2>
+            <p>{T.everyDollar(money(result.grossAnnual))}</p>
           </div>
           <div class="calc-breakdown-tags">
-            <span>{FILING_STATUS_LABELS[input.filingStatus]}</span>
-            <span>{frequencyLabel} · {periods}/yr</span>
+            <span>{filingLabelText}</span>
+            <span>{frequencyLabel} · {periods}/{locale === 'es' ? 'año' : 'yr'}</span>
           </div>
         </div>
 
@@ -998,9 +1012,9 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
           <table class="calc-table">
             <thead>
               <tr>
-                <th scope="col">Item</th>
-                <th scope="col">Per paycheck</th>
-                <th scope="col">Per year</th>
+                <th scope="col">{T.colItem}</th>
+                <th scope="col">{T.colPerPaycheck}</th>
+                <th scope="col">{T.colPerYear}</th>
               </tr>
             </thead>
             <tbody>
@@ -1010,7 +1024,7 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
                   <tr key={row.id} class={`calc-row calc-row--${row.kind}`}>
                     <th scope="row">
                       <span class={`calc-row-dot${row.bucket ? ` seg--${row.bucket}` : ''}`} aria-hidden="true" />
-                      {row.label}
+                      {localizeBreakdownLabel(row.label, locale)}
                     </th>
                     <td>{isNegative ? '−' : ''}{money(row.perPeriod)}</td>
                     <td>{isNegative ? '−' : ''}{money(row.annual)}</td>
@@ -1023,16 +1037,17 @@ export default function Calculator({ defaultState = 'TX' }: Props) {
 
         {result.warnings.length > 0 && (
           <ul class="calc-notes">
-            {result.warnings.map((warning) => (
-              <li key={warning}>{warning}</li>
-            ))}
+            {result.warnings
+              .map((warning) => localizeWarning(warning, locale))
+              .filter((warning): warning is string => Boolean(warning))
+              .map((warning) => (
+                <li key={warning}>{warning}</li>
+              ))}
           </ul>
         )}
 
         <p class="calc-footnote">
-          Per-paycheck amounts are rounded to the nearest cent; yearly amounts use unrounded totals. Estimates use
-          2027 federal and state rules, assume one job and no other income unless you add W-4 details, and are not
-          tax advice. <a href="/about/#methodology">See methodology</a>.
+          {T.footnote} <a href={locale === 'es' ? '/es/metodologia/#metodologia' : '/about/#methodology'}>{T.seeMethodology}</a>.
         </p>
       </div>
     </div>

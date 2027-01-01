@@ -4,22 +4,29 @@ import Calculator from './calculator/Calculator.tsx';
 import { CALCULATORS, SITE, getCalculator } from '../data/site';
 import type { CalculatorPageData } from '../data/types';
 import { buildExamplesTable, buildStateComparisonTable } from '../lib/examples';
+import { PAGE_TEXT, getEsCalculator, type Locale } from '../lib/i18n';
 
 interface Props {
   page: CalculatorPageData;
+  locale?: Locale;
 }
 
-const { page } = Astro.props;
-const navItem = getCalculator(page.slug);
+const { page, locale = 'en' } = Astro.props;
+const T = PAGE_TEXT[locale];
+const navItem = locale === 'es' ? getEsCalculator(page.slug) : getCalculator(page.slug);
 if (!navItem) {
   throw new Error(`Unknown calculator slug: ${page.slug}`);
 }
+const esNav = locale === 'es' ? getEsCalculator(page.slug) : undefined;
 
 const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
 const pageUrl = `${siteBase}${navItem.path}`;
-const isHome = page.slug === '';
-const ogImage = `/og/${isHome ? 'home' : page.slug}.png`;
+const isHome = page.slug === '' || page.slug === 'inicio';
+const ogImage =
+  locale === 'es' ? `/og/${esNav?.ogSlug ?? 'default'}.png` : `/og/${isHome ? 'home' : page.slug}.png`;
 const ogImageUrl = `${siteBase}${ogImage}`;
+const homeHref = locale === 'es' ? '/es/' : '/';
+const reviewedLabel = locale === 'es' ? '1 de enero de 2027' : SITE.updatedLabel;
 
 // Build example tables and inject them into section HTML.
 const examplesHtml = page.examples ? buildExamplesTable(page.examples) : '';
@@ -37,17 +44,35 @@ const tocItems = [
   { id: 'faq', label: 'FAQs' },
 ];
 
-const faqTitle = page.faqTitle ?? `${navItem.navLabel} paycheck FAQs`;
-const related = page.related
-  .map((slug) => getCalculator(slug) ?? CALCULATORS.find((item) => item.slug === slug))
-  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+const faqTitle = page.faqTitle ?? `${navItem.navLabel} ${T.faqTitleSuffix}`;
+const related = page.relatedLinks
+  ? page.relatedLinks.map((link) => ({
+      path: link.href,
+      badge: link.badge,
+      title: link.label,
+      blurb: link.blurb,
+    }))
+  : page.related
+      .map((slug) => getCalculator(slug) ?? CALCULATORS.find((item) => item.slug === slug))
+      .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
 const stripHtml = (value: string) => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
-const h1Parts = page.h1.match(/^(.*?)\s+(Calculator)$/);
-const h1Lead = h1Parts ? h1Parts[1] : page.h1;
-const h1Italic = h1Parts ? h1Parts[2] : '';
-const eyebrowLabel = isHome ? 'Texas' : navItem.navLabel === 'ADP Salary' ? 'Salary' : navItem.navLabel;
+let h1Lead = page.h1;
+let h1Italic = '';
+const h1Em = page.h1Em ?? (page.h1.endsWith(' Calculator') ? 'Calculator' : '');
+if (h1Em && page.h1.endsWith(h1Em)) {
+  h1Lead = page.h1.slice(0, -h1Em.length).trimEnd();
+  h1Italic = h1Em;
+}
+const eyebrowLabel =
+  locale === 'es'
+    ? navItem.navLabel
+    : isHome
+      ? 'Texas'
+      : navItem.navLabel === 'ADP Salary'
+        ? 'Salary'
+        : navItem.navLabel;
 
 const HERO_FACTS: Record<string, { value: string; label: string; note: string }> = {
   TX: { value: '0.00%', label: 'Texas state wage income tax', note: 'No state or local wage tax. Federal income tax and FICA only.' },
@@ -71,7 +96,7 @@ const HERO_FACTS: Record<string, { value: string; label: string; note: string }>
   ADP: { value: '19 + 1', label: 'State calculators plus federal-only mode', note: 'Every supported state, with a federal fallback for other states.' },
   OTHER: { value: '2027', label: 'Tax year', note: 'Updated for federal and state withholding tables.' },
 };
-const fact = HERO_FACTS[navItem.stateKey] ?? HERO_FACTS.OTHER;
+const fact = page.heroFact ?? HERO_FACTS[navItem.stateKey] ?? HERO_FACTS.OTHER;
 
 /* ------------------------------ Structured data ------------------------------ */
 const orgId = `${siteBase}/#organization`;
@@ -169,15 +194,26 @@ const graph: Record<string, unknown>[] = [
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript',
     isAccessibleForFree: true,
+    inLanguage: T.inLanguage,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    featureList: [
-      'Salary and hourly paycheck estimates',
-      'Federal income tax withholding (IRS Publication 15-T, 2027)',
-      'Social Security and Medicare taxes',
-      'State and local income tax estimates for 2027',
-      'Pre-tax 401(k), health insurance and HSA/FSA deductions',
-      'W-4 adjustments and shareable results',
-    ],
+    featureList:
+      locale === 'es'
+        ? [
+            'Estimaciones de cheque de pago por salario o por hora',
+            'Retención federal de impuestos (Publicación 15-T del IRS, 2027)',
+            'Impuestos del Seguro Social y Medicare',
+            'Estimaciones de impuestos estatales y locales para 2027',
+            'Deducciones antes de impuestos: 401(k), seguro médico y HSA/FSA',
+            'Ajustes del W-4 y resultados para compartir',
+          ]
+        : [
+            'Salary and hourly paycheck estimates',
+            'Federal income tax withholding (IRS Publication 15-T, 2027)',
+            'Social Security and Medicare taxes',
+            'State and local income tax estimates for 2027',
+            'Pre-tax 401(k), health insurance and HSA/FSA deductions',
+            'W-4 adjustments and shareable results',
+          ],
     publisher: { '@id': orgId },
   },
   {
@@ -188,7 +224,7 @@ const graph: Record<string, unknown>[] = [
     description: page.description,
     isPartOf: { '@id': websiteId },
     about: { '@id': webAppId },
-    inLanguage: 'en-US',
+    inLanguage: T.inLanguage,
     datePublished: SITE.updatedIso,
     dateModified: SITE.updatedIso,
     primaryImageOfPage: {
@@ -224,8 +260,8 @@ if (!isHome) {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Home',
-        item: `${siteBase}/`,
+        name: T.homeLabel,
+        item: `${siteBase}${homeHref}`,
       },
       {
         '@type': 'ListItem',
@@ -246,6 +282,7 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
   path={navItem.path}
   ogImage={ogImage}
   schema={schema}
+  locale={locale}
 >
   <!-- Hero + calculator -->
   <section class="hero">
@@ -253,7 +290,7 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
       {
         !isHome && (
           <nav class="crumbs" aria-label="Breadcrumb">
-            <a href="/">Home</a>
+            <a href={homeHref}>{T.homeLabel}</a>
             <span class="crumb-sep" aria-hidden="true">/</span>
             <span aria-current="page">{page.h1}</span>
           </nav>
@@ -265,7 +302,7 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
           <p class="eyebrow">
             <span class="eyebrow-mark" aria-hidden="true"></span>
             Paycheck Desk <span class="eyebrow-sep" aria-hidden="true">/</span> {eyebrowLabel}
-            <span class="eyebrow-sep" aria-hidden="true">/</span> Tax year 2027
+            <span class="eyebrow-sep" aria-hidden="true">/</span> {T.taxYearLabel}
           </p>
           <h1>
             {h1Lead}{h1Italic && <em> {h1Italic}</em>}
@@ -273,8 +310,8 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
           <p class="hero-lead">{page.heroLead}</p>
         </div>
 
-        <aside class="hero-figure" aria-label="Key 2027 tax fact">
-          <span class="hero-figure-kicker">The number to know</span>
+        <aside class="hero-figure" aria-label={T.factsAria}>
+          <span class="hero-figure-kicker">{T.figureKicker}</span>
           <strong class="hero-figure-value">{fact.value}</strong>
           <span class="hero-figure-label">{fact.label}</span>
           <p class="hero-figure-note">{fact.note}</p>
@@ -282,20 +319,20 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
       </div>
 
       <div id="calculator" class="hero-calc">
-        <Calculator client:load defaultState={navItem.stateKey} />
+        <Calculator client:load defaultState={navItem.stateKey} locale={locale} />
       </div>
     </div>
   </section>
 
   <!-- Quick answer -->
-  <section class="quick-wrap" aria-label="Quick answer">
+  <section class="quick-wrap" aria-label={T.quickLabel}>
     <div class="container">
       <div class="quick-answer">
         <span class="quick-label">
           <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M7 1.5l1.45 3.5 3.75.3-2.85 2.45.85 3.65L7 9.45l-3.2 1.95.85-3.65L1.8 5.3l3.75-.3L7 1.5z" fill="currentColor" />
           </svg>
-          The short answer
+          {T.quickLabel}
         </span>
         <div class="quick-body" set:html={page.quickAnswer} />
       </div>
@@ -312,9 +349,9 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M2.5 4h11M2.5 8h11M2.5 12h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" />
               </svg>
-              On this page
+              {T.onThisPage}
             </span>
-            <span class="mobile-toc-count">{tocItems.length} sections</span>
+            <span class="mobile-toc-count">{tocItems.length} {T.sectionsLabel}</span>
           </summary>
           <ol>
             {tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
@@ -333,7 +370,11 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
         <section id="faq" class="guide-block faq-block">
           <h2>{faqTitle}</h2>
           <p class="section-lead">
-            Short, direct answers about {page.h1.replace(' Calculator', '').toLowerCase()} and 2027 take-home pay.
+            {
+              locale === 'es'
+                ? `${T.faqLeadPrefix} ${navItem.navLabel} ${T.faqLeadSuffix}`
+                : `${T.faqLeadPrefix} ${page.h1.replace(' Calculator', '').toLowerCase()} ${T.faqLeadSuffix}`
+            }
           </p>
           <div class="faq-list">
             {
@@ -355,12 +396,23 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
         </section>
 
         <section id="sources" class="sources-block">
-          <h2>Sources and methodology</h2>
-          <p class="sources-intro">
-            Every estimate combines the 2027 federal withholding method from IRS Publication 15-T with the
-            published 2027 state rules for {navItem.navLabel}. Rates and thresholds were reviewed on {SITE.updatedLabel}.
-            Read our <a href="/about/#methodology">methodology</a> for the assumptions behind each figure.
-          </p>
+          <h2>{T.sourcesTitle}</h2>
+          {
+            locale === 'es' ? (
+              <p class="sources-intro">
+                Cada estimación combina el método federal de retención de 2027 de la Publicación 15-T del IRS con
+                las reglas estatales publicadas para {navItem.navLabel}. Las tasas y umbrales se revisaron el
+                {' '}{reviewedLabel}. Lee nuestra <a href="/es/metodologia/#metodologia">metodología</a> para ver
+                los supuestos detrás de cada cifra.
+              </p>
+            ) : (
+              <p class="sources-intro">
+                Every estimate combines the 2027 federal withholding method from IRS Publication 15-T with the
+                published 2027 state rules for {navItem.navLabel}. Rates and thresholds were reviewed on {reviewedLabel}.
+                Read our <a href="/about/#methodology">methodology</a> for the assumptions behind each figure.
+              </p>
+            )
+          }
           <ul class="source-list">
             {
               page.sources.map((source) => (
@@ -386,26 +438,24 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
               </svg>
             </span>
             <div>
-              <strong>Texas Paycheck Calculator Editorial Team</strong>
+              <strong>{T.authorName}</strong>
               <p>
-                We build independent personal-finance tools and check every rate against IRS and state revenue
-                department publications. No payroll provider or government agency sponsors this calculator.
-                <a href="/about/">Learn more about us</a>.
+                {T.authorText}
+                <a href={locale === 'es' ? '/es/metodologia/' : '/about/'}>{T.authorLink}</a>.
               </p>
             </div>
           </div>
 
           <p class="small-disclaimer">
-            This calculator provides educational estimates only and is not tax, legal, financial or payroll advice.
-            Your actual withholding depends on your employer's payroll system, elections and personal circumstances.
-            Last reviewed {SITE.updatedLabel}.
+            {T.disclaimer}
+            {locale === 'es' ? 'Última revisión: ' : ' Last reviewed '}{reviewedLabel}.
           </p>
         </section>
 
         {
           related.length > 0 && (
             <section class="related-block" aria-labelledby="related-title">
-              <h2 id="related-title">More from the Paycheck Desk</h2>
+              <h2 id="related-title">{T.relatedTitle}</h2>
               <div class="related-grid">
                 {related.map((item) => (
                   <a href={item.path} class="related-card">
@@ -427,41 +477,41 @@ const schema = [{ '@context': 'https://schema.org', '@graph': graph }];
         }
       </article>
 
-      <aside class="guide-aside" aria-label="On this page">
+      <aside class="guide-aside" aria-label={T.asideAria}>
         <div class="aside-card toc-card">
-          <h2>Index</h2>
+          <h2>{T.indexTitle}</h2>
           <ol>
             {tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
           </ol>
         </div>
 
         <div class="aside-card facts-card">
-          <h2>2027 quick facts</h2>
+          <h2>{T.quickFactsTitle}</h2>
           <dl>
             <div>
-              <dt>Social Security wage base</dt>
+              <dt>{T.factWageBase}</dt>
               <dd>$192,300</dd>
             </div>
             <div>
-              <dt>401(k) employee limit</dt>
+              <dt>{T.fact401k}</dt>
               <dd>$25,500</dd>
             </div>
             <div>
-              <dt>Standard deduction (single)</dt>
+              <dt>{T.factStdDeduction}</dt>
               <dd>$16,600</dd>
             </div>
             <div>
-              <dt>Top federal rate</dt>
+              <dt>{T.factTopRate}</dt>
               <dd>37%</dd>
             </div>
           </dl>
-          <p class="facts-note">Federal figures from IRS Publication 15-T (2027), IRS Notice 2026-66 and SSA.</p>
+          <p class="facts-note">{T.factsNote}</p>
         </div>
 
         <div class="aside-card help-card">
-          <h2>Found an error?</h2>
-          <p>We review rates every tax year. If something looks off, tell us and we will check it against the official source.</p>
-          <a href="/contact/">Contact the editors <span aria-hidden="true">→</span></a>
+          <h2>{T.helpTitle}</h2>
+          <p>{T.helpText}</p>
+          <a href={locale === 'es' ? '/es/contacto/' : '/contact/'}>{T.helpLink} <span aria-hidden="true">→</span></a>
         </div>
       </aside>
     </div>

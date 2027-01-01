@@ -1,0 +1,497 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ES_GUIDES } from '../../../data/es/guides';
+import { ES_CALCULATORS } from '../../../lib/i18n';
+import { SITE } from '../../../data/site';
+
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const path = '/es/guias/';
+const pageUrl = `${siteBase}${path}`;
+
+const groups = [
+  {
+    label: 'Conceptos básicos del recibo',
+    slugs: ['que-es-fica-en-mi-cheque-de-pago', 'que-es-oasdi-en-mi-cheque-de-pago', 'que-es-fit-en-mi-cheque-de-pago'],
+  },
+  {
+    label: 'Pago y planificación',
+    slugs: ['tabla-de-salario-por-hora', 'cuantos-cheques-de-pago-en-un-ano'],
+  },
+];
+
+let counter = 0;
+const groupsWithGuides = groups.map((group) => ({
+  ...group,
+  guides: group.slugs
+    .map((slug) => ES_GUIDES.find((guide) => guide.slug === slug))
+    .filter((guide): guide is (typeof ES_GUIDES)[number] => Boolean(guide))
+    .map((guide) => ({ ...guide, number: String(++counter).padStart(2, '0') })),
+}));
+
+const featured = ES_CALCULATORS.slice(0, 6);
+
+const excerpt = (html: string) => {
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return text.length > 150 ? `${text.slice(0, 147).trimEnd()}…` : text;
+};
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Guías de cheque de pago 2027',
+        description:
+          'Guías claras en español sobre FICA, OASDI, FIT, salario por hora y cheques de pago al año para 2027.',
+        inLanguage: 'es-US',
+        isPartOf: { '@id': `${siteBase}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        hasPart: ES_GUIDES.map((guide) => ({
+          '@type': 'Article',
+          headline: guide.h1,
+          url: `${siteBase}${guide.path}`,
+          inLanguage: 'es-US',
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteBase}/es/` },
+          { '@type': 'ListItem', position: 2, name: 'Guías', item: pageUrl },
+        ],
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Guías de cheque de pago 2027 en español | The Paycheck Desk"
+  description="Guías claras en español sobre FICA, OASDI, FIT, salario por hora y cuántos cheques de pago hay en 2027, con ejemplos y calculadoras gratuitas."
+  path={path}
+  ogImage="/og/guides.png"
+  schema={schema}
+  locale="es"
+>
+  <section class="hub-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Miga de pan">
+        <a href="/es/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Guías</span>
+      </nav>
+      <p class="eyebrow"><span aria-hidden="true"></span>Mesa de investigación <i>/</i> Año fiscal 2027</p>
+      <h1>Guías de cheque de pago, <em>en español claro.</em></h1>
+      <p class="lead">
+        ¿Qué es FICA? ¿Por qué tu recibo dice OASDI? ¿Cuántos cheques recibes en 2027? Estas guías explican
+        las líneas de tu recibo en español y te llevan a la calculadora que hace la matemática.
+      </p>
+      <div class="hero-meta">
+        <span>{ES_GUIDES.length} guías</span>
+        <span>Reglas 2027</span>
+        <span>Fuentes revisadas el 1 de enero de 2027</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="container">
+      {
+        groupsWithGuides.map((group) => (
+          <div class="hub-group">
+            <div class="group-head">
+              <h2>{group.label}</h2>
+              <span>{String(group.guides.length).padStart(2, '0')} guías</span>
+            </div>
+            <div class="hub-grid">
+              {group.guides.map((guide) => (
+                <a href={guide.path} class="hub-card">
+                  <div class="card-top">
+                    <span class="card-no">N.º {guide.number}</span>
+                    <span class="card-kicker">{guide.kicker}</span>
+                  </div>
+                  <h3>{guide.h1}</h3>
+                  <p>{excerpt(guide.quickAnswer)}</p>
+                  <span class="card-link">Leer la guía <span aria-hidden="true">→</span></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+
+      <div class="hub-calc">
+        <div class="calc-head">
+          <div>
+            <span class="calc-kicker">Pon la guía en práctica</span>
+            <h2>Calcula tu cheque de pago de 2027.</h2>
+            <p>Calculadoras gratuitas para 18 estados y ciudades, sin registro y con el cálculo en tu navegador.</p>
+          </div>
+          <a class="btn btn--primary" href="/es/#calculator">Abrir la calculadora</a>
+        </div>
+        <div class="calc-links">
+          {featured.map((item) => (
+            <a href={item.path}>
+              <span class="calc-badge">{item.badge}</span>
+              {item.navLabel}
+            </a>
+          ))}
+          <a href="/es/calculadora-de-cheque-california/"><span class="calc-badge">CA</span>California</a>
+          <a href="/es/calculadora-de-cheque-nueva-jersey/"><span class="calc-badge">NJ</span>Nueva Jersey</a>
+        </div>
+      </div>
+
+      <p class="hub-note">
+        Las guías están escritas originalmente en español y usan las mismas reglas federales y estatales de 2027
+        que nuestras calculadoras. Solo son información educativa, no asesoría fiscal.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-hero {
+    position: relative;
+    padding: 24px 0 14px;
+    overflow-x: clip;
+  }
+
+  .hub-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(20, 24, 28, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 24, 28, 0.045) 1px, transparent 1px);
+    background-size: 100% 32px, 48px 100%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 65%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 65%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  .crumbs span[aria-hidden] {
+    color: var(--accent-dark);
+  }
+
+  .crumbs [aria-current='page'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow > span {
+    width: 9px;
+    height: 9px;
+    margin-right: 2px;
+    background: var(--accent);
+  }
+
+  .eyebrow i {
+    color: var(--muted-2);
+    font-style: normal;
+  }
+
+  .hub-hero h1 {
+    max-width: 900px;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 0.99;
+    letter-spacing: -0.045em;
+  }
+
+  .hub-hero h1 em {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .lead {
+    max-width: 740px;
+    margin: 16px 0 20px;
+    color: var(--ink-2);
+    font-size: clamp(1rem, 1.25vw, 1.08rem);
+    line-height: 1.66;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    padding-top: 11px;
+    border-top: 1.5px solid var(--ink);
+    max-width: 740px;
+  }
+
+  .hero-meta span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .hero-meta span::before {
+    content: '■';
+    margin-right: 7px;
+    color: var(--accent);
+    font-size: 0.5rem;
+    vertical-align: 1px;
+  }
+
+  .hub-section {
+    padding: 22px 0 20px;
+  }
+
+  .hub-group + .hub-group {
+    margin-top: 36px;
+  }
+
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .group-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .group-head span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 34px;
+  }
+
+  .hub-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 18px 2px 20px;
+    border-bottom: 1px solid var(--line-strong);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .hub-card:hover {
+    background: rgba(235, 228, 213, 0.5);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .card-no {
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .card-kicker {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.57rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  .hub-card h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .hub-card:hover h3 {
+    color: var(--accent-dark);
+  }
+
+  .hub-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .card-link {
+    margin-top: 4px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.065em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .hub-calc {
+    margin-top: 44px;
+    padding: 22px 24px;
+    border: 1.5px solid var(--ink);
+    background: var(--card);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .calc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 28px;
+    flex-wrap: wrap;
+  }
+
+  .calc-kicker {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .calc-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+  }
+
+  .calc-head p {
+    max-width: 520px;
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .calc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .calc-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px 6px 6px;
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .calc-links a:hover {
+    border-color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .calc-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 22px;
+    padding: 0 4px;
+    background: var(--paper-2);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    font-weight: 700;
+  }
+
+  .hub-note {
+    margin: 26px 0 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 760px) {
+    .hub-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .hub-calc {
+      padding: 18px 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+  }
+</style>

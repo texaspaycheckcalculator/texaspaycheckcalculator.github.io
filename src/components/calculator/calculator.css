@@ -980,9 +980,6 @@
 }
 
 .calc-table tbody th {
-  display: flex;
-  align-items: center;
-  gap: 9px;
   padding: 9px 10px;
   border-bottom: 1px solid var(--line);
   color: var(--ink-2);
@@ -990,6 +987,7 @@
   font-weight: 500;
   line-height: 1.35;
   text-align: left;
+  vertical-align: middle;
 }
 
 .calc-table tbody td {
@@ -1004,11 +1002,14 @@
 }
 
 .calc-row-dot {
-  flex-shrink: 0;
+  display: inline-block;
   width: 8px;
   height: 8px;
+  margin-right: 7px;
   border-radius: 1px;
   background: var(--ink);
+  vertical-align: middle;
+  transform: translateY(-1px);
 }
 
 .calc-row--gross th,

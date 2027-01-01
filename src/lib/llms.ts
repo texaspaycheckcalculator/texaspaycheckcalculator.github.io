@@ -2,6 +2,8 @@ import { CALCULATOR_PAGES } from '../data/calculator-pages';
 import { CALCULATORS, SITE } from '../data/site';
 import { TOOLS } from '../data/tools';
 import { GUIDES } from '../data/guides';
+import { ES_CALCULATOR_PAGES } from '../data/es';
+import { ES_GUIDES } from '../data/es/guides';
 import { buildExamplesTable, buildStateComparisonTable } from './examples';
 
 function decodeEntities(value: string): string {
@@ -121,6 +123,10 @@ export function buildLlmsTxt(): string {
 
   const tools = TOOLS.map((tool) => `- [${tool.h1}](${base}${tool.path}): ${tool.description}`).join('\n');
   const guides = GUIDES.map((guide) => `- [${guide.h1}](${base}${guide.path}): ${guide.description}`).join('\n');
+  const esCalculators = ES_CALCULATOR_PAGES.map(
+    (page) => `- [${page.h1}](${base}${page.path}): ${page.description}`,
+  ).join('\n');
+  const esGuides = ES_GUIDES.map((guide) => `- [${guide.h1}](${base}${guide.path}): ${guide.description}`).join('\n');
 
   return `# ${SITE.name}
 
@@ -148,6 +154,17 @@ ${tools}
 ## Guides
 
 ${guides}
+
+## Español (Spanish edition)
+
+- [Inicio en español](${base}/es/): calculadora de cheque de pago de Texas y selector de 18 estados y ciudades, con reglas de 2027.
+- [Guías en español](${base}/es/guias/): FICA, OASDI, FIT, tabla de salario por hora y cheques de pago al año.
+- [Metodología en español](${base}/es/metodologia/): supuestos, fuentes oficiales y límites de las estimaciones.
+- [Privacidad en español](${base}/es/privacidad/): datos locales, Consent Mode v2 y opciones de cookies.
+
+${esCalculators}
+
+${esGuides}
 
 ## Methodology and trust pages
 

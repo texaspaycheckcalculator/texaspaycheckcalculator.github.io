@@ -1,73 +1,122 @@
 ---
 import Logo from './Logo.astro';
 import { CALCULATORS, FOOTER_RESOURCE_LINKS, GUIDE_NAV, SITE, TOOL_NAV } from '../data/site';
+import { ES_CALCULATORS, FOOTER_TEXT, type Locale } from '../lib/i18n';
 
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const T = FOOTER_TEXT[locale];
 const year = SITE.taxYear;
+const reviewedLabel = locale === 'es' ? '1 de enero de 2027' : SITE.updatedLabel;
+
+const ES_GUIDE_LINKS = [
+  { path: '/es/guias/', label: T.allGuides },
+  { path: '/es/guias/tabla-de-salario-por-hora/', label: 'Tabla de salario por hora' },
+  { path: '/es/guias/que-es-fica-en-mi-cheque-de-pago/', label: '¿Qué es FICA?' },
+  { path: '/es/guias/que-es-oasdi-en-mi-cheque-de-pago/', label: '¿Qué es OASDI?' },
+  { path: '/es/guias/que-es-fit-en-mi-cheque-de-pago/', label: '¿Qué es FIT?' },
+  { path: '/es/guias/cuantos-cheques-de-pago-en-un-ano/', label: 'Cheques por año' },
+];
+
+const ES_RESOURCE_LINKS = [
+  { href: '/es/metodologia/', label: 'Sobre y metodología' },
+  { href: '/es/contacto/', label: 'Contacto y correcciones' },
+  { href: '/es/privacidad/', label: 'Política de privacidad' },
+  { href: '/terms/', label: 'Términos de uso (inglés)' },
+  { href: '/disclaimer/', label: 'Aviso legal (inglés)' },
+  { href: '/embed/', label: 'Incrustar calculadora' },
+];
+
+const resourceLinks: { href: string; label: string }[] =
+  locale === 'es'
+    ? ES_RESOURCE_LINKS
+    : FOOTER_RESOURCE_LINKS.map((item) => ({ href: item.href, label: item.label }));
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div class="footer-grid">
+    <div class:list={['footer-grid', { 'footer-grid--es': locale === 'es' }]}>
       <div class="footer-brand">
-        <Logo light />
-        <p class="footer-tagline">
-          Clear, independent paycheck estimates for 2027. Every calculation runs in your browser — no signup, no salary data stored.
-        </p>
+        <Logo light locale={locale} />
+        <p class="footer-tagline">{T.tagline}</p>
         <div class="footer-trust">
           <span class="footer-trust-item">
             <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.2l2.8 2.8 6.2-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter" /></svg>
-            Official 2027 sources
+            {T.trustSources}
           </span>
           <span class="footer-trust-item">
             <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.2l2.8 2.8 6.2-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter" /></svg>
-            No signup required
+            {T.trustSignup}
           </span>
         </div>
       </div>
 
       <div class="footer-col footer-col--calculators">
-        <h2 class="footer-heading">Calculators</h2>
+        <h2 class="footer-heading">{T.calculators}</h2>
         <ul class="footer-links footer-links--two">
           {
-            CALCULATORS.map((item) => (
-              <li><a href={item.path}>{item.title.replace(' Paycheck Calculator', '')} <span>{item.slug === '' ? '' : 'calculator'}</span></a></li>
-            ))
+            locale === 'es'
+              ? ES_CALCULATORS.map((item) => (
+                  <li>
+                    <a href={item.path}>
+                      {item.navLabel} <span>{item.stateKey === 'TX' ? '' : 'calculadora'}</span>
+                    </a>
+                  </li>
+                ))
+              : CALCULATORS.map((item) => (
+                  <li>
+                    <a href={item.path}>
+                      {item.title.replace(' Paycheck Calculator', '')} <span>{item.slug === '' ? '' : 'calculator'}</span>
+                    </a>
+                  </li>
+                ))
           }
         </ul>
       </div>
 
+      {locale === 'en' && (
+        <div class="footer-col">
+          <h2 class="footer-heading">{T.tools}</h2>
+          <ul class="footer-links">
+            {TOOL_NAV.map((item) => <li><a href={item.path}>{item.label}</a></li>)}
+          </ul>
+        </div>
+      )}
+
       <div class="footer-col">
-        <h2 class="footer-heading">Tools</h2>
+        <h2 class="footer-heading">{T.guides}</h2>
         <ul class="footer-links">
-          {TOOL_NAV.map((item) => <li><a href={item.path}>{item.label}</a></li>)}
+          {locale === 'es' ? (
+            ES_GUIDE_LINKS.map((item) => <li><a href={item.path}>{item.label}</a></li>)
+          ) : (
+            <>
+              <li><a href="/guides/">{T.allGuides}</a></li>
+              {GUIDE_NAV.map((item) => <li><a href={item.path}>{item.label}</a></li>)}
+            </>
+          )}
         </ul>
       </div>
 
       <div class="footer-col">
-        <h2 class="footer-heading">Guides</h2>
+        <h2 class="footer-heading">{T.resources}</h2>
         <ul class="footer-links">
-          <li><a href="/guides/">All guides</a></li>
-          {GUIDE_NAV.map((item) => <li><a href={item.path}>{item.label}</a></li>)}
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h2 class="footer-heading">Resources</h2>
-        <ul class="footer-links">
-          {FOOTER_RESOURCE_LINKS.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-          <li><button type="button" class="footer-link-btn" data-cookie-settings>Cookie settings</button></li>
+          {resourceLinks.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li><button type="button" class="footer-link-btn" data-cookie-settings>{T.cookieSettings}</button></li>
         </ul>
         <ul class="footer-source-links">
-          <li><a href="https://www.irs.gov/publications/p15t" target="_blank" rel="noopener noreferrer">IRS Publication 15-T (2027)</a></li>
-          <li><a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener noreferrer">SSA wage base (2027)</a></li>
-          <li><a href="/llms.txt">llms.txt for AI</a></li>
+          <li><a href="https://www.irs.gov/publications/p15t" target="_blank" rel="noopener noreferrer">{T.source15t}</a></li>
+          <li><a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener noreferrer">{T.sourceSsa}</a></li>
+          <li><a href="/llms.txt">{T.llms}</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p>© {year} {SITE.name}. Estimates only — not tax, legal or payroll advice.</p>
-      <p class="footer-bottom-meta">Tax year {year} · Sources reviewed {SITE.updatedLabel}</p>
+      <p>© {year} {SITE.name}. {T.copyright}</p>
+      <p class="footer-bottom-meta">{T.taxYear} {year} · {T.reviewed} {reviewedLabel}</p>
     </div>
   </div>
 </footer>
@@ -100,6 +149,10 @@ const year = SITE.taxYear;
     display: grid;
     grid-template-columns: 1.22fr 1.12fr 0.82fr 1.02fr 1.05fr;
     gap: 30px;
+  }
+
+  .footer-grid--es {
+    grid-template-columns: 1.25fr 1.3fr 1.05fr 1.05fr;
   }
 
   .footer-brand :global(.brand) {
@@ -239,7 +292,8 @@ const year = SITE.taxYear;
   }
 
   @media (max-width: 1080px) {
-    .footer-grid {
+    .footer-grid,
+    .footer-grid--es {
       grid-template-columns: 1fr 1fr 1fr;
       gap: 30px 28px;
     }

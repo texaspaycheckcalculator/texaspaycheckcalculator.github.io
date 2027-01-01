@@ -26,8 +26,12 @@ export interface CalculatorPageData {
   title: string;
   description: string;
   h1: string;
+  /** Optional word/phrase at the end of h1 to render in italic accent. */
+  h1Em?: string;
   heroLead: string;
   quickAnswer: string;
+  /** Optional override for the hero "number to know" fact (used by Spanish pages). */
+  heroFact?: { value: string; label: string; note: string };
   examples?: ExampleSpec;
   showStateComparison?: boolean;
   sections: PageSection[];
@@ -35,4 +39,6 @@ export interface CalculatorPageData {
   faqTitle?: string;
   sources: SourceLink[];
   related: string[];
+  /** Optional direct related cards (used by Spanish pages). */
+  relatedLinks?: { href: string; label: string; badge: string; blurb: string }[];
 }

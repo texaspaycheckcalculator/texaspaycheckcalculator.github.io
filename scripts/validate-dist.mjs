@@ -169,6 +169,15 @@ const EXPECTED_ROUTES = [
   'washington-paycheck-calculator/index.html',
   'massachusetts-paycheck-calculator/index.html',
   'maryland-paycheck-calculator/index.html',
+  'es/index.html',
+  'es/calculadora-de-cheque-california/index.html',
+  'es/calculadora-de-cheque-nyc/index.html',
+  'es/calculadora-de-cheque-maryland/index.html',
+  'es/guias/index.html',
+  'es/guias/que-es-fica-en-mi-cheque-de-pago/index.html',
+  'es/privacidad/index.html',
+  'es/metodologia/index.html',
+  'es/contacto/index.html',
   'adp-salary-paycheck-calculator/index.html',
   'bonus-tax-calculator/index.html',
   'compare-paycheck-offers/index.html',
@@ -187,7 +196,37 @@ for (const route of EXPECTED_ROUTES) {
 }
 
 // Sitemap count sanity
-if (sitemapPaths.size < 40) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
+if (sitemapPaths.size < 65) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
+
+// hreflang pairs: English home and Spanish home must point at each other, and Spanish pages must declare es-US
+const hreflangChecks = [
+  ['index.html', 'en-US', '/'],
+  ['index.html', 'es-US', '/es/'],
+  ['es/index.html', 'en-US', '/'],
+  ['es/index.html', 'es-US', '/es/'],
+  ['florida-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-florida/'],
+  ['es/calculadora-de-cheque-california/index.html', 'en-US', '/california-paycheck-calculator/'],
+  ['guides/what-is-fica-on-my-paycheck/index.html', 'es-US', '/es/guias/que-es-fica-en-mi-cheque-de-pago/'],
+  ['es/guias/que-es-fica-en-mi-cheque-de-pago/index.html', 'en-US', '/guides/what-is-fica-on-my-paycheck/'],
+  ['privacy-policy/index.html', 'es-US', '/es/privacidad/'],
+  ['es/privacidad/index.html', 'en-US', '/privacy-policy/'],
+];
+for (const [file, hreflang, expectedPath] of hreflangChecks) {
+  const full = path.join(DIST, file);
+  if (!(await exists(full))) continue;
+  const html = await readFile(full, 'utf8');
+  const pattern = new RegExp(`<link rel="alternate" hreflang="${hreflang}" href="https://[^/]+${expectedPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`);
+  if (!pattern.test(html)) fail(`${file}: missing hreflang="${hreflang}" alternate to ${expectedPath}`);
+}
+
+// Every Spanish page must declare lang="es-US"
+for (const file of htmlFiles) {
+  const relative = path.relative(DIST, file).replaceAll('\\', '/');
+  if (relative.startsWith('es/')) {
+    const html = await readFile(file, 'utf8');
+    if (!/<html lang="es-US"/.test(html)) fail(`${relative}: Spanish page must use <html lang="es-US">`);
+  }
+}
 
 for (const warning of warnings) console.warn(`WARN ${warning}`);
 if (errors.length) {

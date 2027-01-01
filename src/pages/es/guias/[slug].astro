@@ -1,0 +1,41 @@
+---
+import EditorialPage from '../../../components/EditorialPage.astro';
+import { ES_GUIDES, type EsGuideData } from '../../../data/es/guides';
+
+export function getStaticPaths() {
+  return ES_GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: EsGuideData;
+}
+
+const { guide } = Astro.props;
+---
+
+<EditorialPage
+  title={guide.title}
+  description={guide.description}
+  path={guide.path}
+  ogImage="/og/default.png"
+  h1={guide.h1}
+  kicker={guide.kicker}
+  heroLead={guide.heroLead}
+  quickAnswer={guide.quickAnswer}
+  sections={guide.sections}
+  faqs={guide.faqs}
+  faqTitle="Preguntas frecuentes"
+  faqLead="Respuestas directas para 2027."
+  sources={guide.sources}
+  related={guide.related}
+  kind="guide"
+  locale="es"
+  breadcrumbs={[
+    { name: 'Inicio', path: '/es/' },
+    { name: 'Guías', path: '/es/guias/' },
+    { name: guide.h1, path: guide.path },
+  ]}
+/>

@@ -1,0 +1,53 @@
+---
+import TrustLayout from '../../components/TrustLayout.astro';
+---
+
+<TrustLayout
+  title="Contacto y correcciones | Texas Paycheck Calculator"
+  description="Cómo contactar al equipo editorial de Texas Paycheck Calculator para reportar un error, sugerir una corrección o pedir una nueva calculadora."
+  path="/es/contacto/"
+  h1="Contacto y correcciones"
+  lead="¿Encontraste una tasa desactualizada, un enlace roto o un cálculo que no coincide con tu recibo? Avísanos con la página y la fuente oficial y lo revisaremos."
+  eyebrow="Contacto"
+  locale="es"
+>
+  <h2>Cómo reportar una corrección</h2>
+  <p>
+    La forma más rápida es abrir un issue en nuestro
+    <a href="https://github.com/texaspaycheckcalculator/texaspaycheckcalculator.github.io/issues" target="_blank" rel="noopener noreferrer">repositorio de GitHub</a>.
+    Incluye:
+  </p>
+  <ul class="check-list">
+    <li>La URL de la página y el estado o calculadora que usaste.</li>
+    <li>El número o texto que te parece incorrecto y qué esperabas ver.</li>
+    <li>Un enlace a la fuente oficial (IRS, SSA, agencia estatal de ingresos o trabajo) cuando sea posible.</li>
+    <li>Si es posible, los datos de entrada exactos (sin información personal como tu nombre, número de Seguro Social o dirección).</li>
+  </ul>
+  <p>
+    No publiques información personal, números de Seguro Social, números de cuenta ni detalles de tu empleador en
+    un issue público. Los issues son visibles para todos.
+  </p>
+
+  <h2>Qué revisamos</h2>
+  <p>
+    Revisamos cada reporte contra la publicación oficial de 2027 correspondiente. Si la fuente confirma un cambio,
+    actualizamos el motor de cálculo, las páginas relacionadas, las pruebas automáticas y la fecha de revisión.
+    Nuestro monitor semanal de fuentes oficiales también abre un issue cuando detecta cambios en documentos del
+    IRS, SSA o agencias estatales para que una persona los revise antes de publicar cualquier ajuste.
+  </p>
+
+  <h2>Límites del contacto</h2>
+  <p>
+    No podemos dar asesoría fiscal, legal ni de nómina individual, ni revisar tu recibo de pago completo. Para
+    decisiones personales, consulta a un profesional calificado o al departamento de nómina de tu empleador.
+    Nuestras estimaciones son solo para educación y planificación.
+  </p>
+
+  <h2>Otras páginas útiles</h2>
+  <ul>
+    <li><a href="/es/metodologia/">Sobre y metodología</a> — cómo se calcula cada cifra y qué no incluye.</li>
+    <li><a href="/es/privacidad/">Política de privacidad</a> — cookies, Consent Mode v2 y tus opciones.</li>
+    <li><a href="/es/">Calculadora de cheque de pago de Texas</a> — vuelve a la calculadora principal.</li>
+    <li><a href="/es/guias/">Guías de cheque de pago en español</a> — FICA, OASDI, FIT, salario por hora y más.</li>
+  </ul>
+</TrustLayout>

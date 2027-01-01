@@ -1,0 +1,139 @@
+---
+import TrustLayout from '../../components/TrustLayout.astro';
+---
+
+<TrustLayout
+  title="Sobre y metodología | Texas Paycheck Calculator"
+  description="Conoce cómo se calculan las estimaciones de cheque de pago de 2027, qué fuentes oficiales usamos y qué límites tiene cada calculadora."
+  path="/es/metodologia/"
+  h1="Sobre y metodología"
+  lead="Texas Paycheck Calculator es un conjunto independiente de calculadoras gratuitas de cheque de pago. Explicamos cada capa de impuestos en español claro y mostramos la matemática detrás de cada estimación de 2027."
+  eyebrow="Sobre este sitio"
+  locale="es"
+>
+  <h2>Qué hacemos</h2>
+  <p>
+    Creamos calculadoras gratuitas y privadas para 18 sistemas fiscales estatales y de ciudad: Texas, Florida,
+    Nueva York (NYC), Illinois, Ohio, Míchigan, Colorado, Oregón, California, Nueva Jersey, Georgia, Arizona,
+    Pensilvania, Carolina del Norte, Virginia, Washington, Massachusetts y Maryland. También publicamos ocho
+    herramientas de planificación de pago y guías de cheque de pago en inglés y español. Todo el cálculo ocurre en
+    tu navegador. No necesitas una cuenta y los números de salario o deducciones que escribes no se envían a un
+    servidor ni se almacenan.
+  </p>
+  <p>
+    Nuestro objetivo es simple: darte una estimación clara y rápida de lo que un salario o tarifa por hora paga
+    después de impuestos federales, estatales y locales, y explicar las partes que sorprenden, como el impuesto de
+    residente de la ciudad de Nueva York, el SDI sin límite de California, las contribuciones de licencia de Nueva
+    Jersey, las primas PFML y WA Cares de Washington, la nueva deducción FAMLI de Maryland y el cambio de tasas de
+    Colorado en 2027.
+  </p>
+
+  <h2 id="metodologia">Cómo funcionan nuestras estimaciones</h2>
+  <p>
+    La calculadora usa reglas fiscales anualizadas de 2027. Convierte tu salario o horario por hora en sueldo
+    bruto anual, resta las deducciones antes de impuestos, aplica cada capa de impuestos y divide el resultado
+    entre tu número de períodos de pago. Los montos por cheque se redondean al centavo; los montos anuales usan
+    totales sin redondear, así que multiplicar una línea por cheque por 26 puede diferir por unos centavos.
+  </p>
+
+  <h3>1. Retención del impuesto federal sobre la renta</h3>
+  <p>
+    Seguimos la <a href="https://www.irs.gov/publications/p15t" target="_blank" rel="noopener noreferrer">Publicación 15-T del IRS (2027)</a>,
+    Hoja de trabajo 1A, el método porcentual para sistemas de nómina automatizados. El salario gravable federal se
+    anualiza, se ajusta con los datos de tu W-4 y se procesa con la tabla anual estándar o la tabla del Paso 2
+    marcado. Los créditos del Paso 3 reducen la retención dólar por dólar; los otros ingresos del Paso 4(a) y las
+    deducciones del Paso 4(b) ajustan el salario anual; el Paso 4(c) agrega un monto fijo por cheque. No usamos
+    las tablas manuales de tramos por período, así que los resultados pueden diferir unos centavos de un sistema
+    de nómina por redondeo.
+  </p>
+
+  <h3>2. Seguro Social y Medicare (FICA)</h3>
+  <p>
+    Para 2027, el Seguro Social es 6.2% de los salarios hasta la base de $192,300, con un máximo de $11,922.60.
+    Medicare es 1.45% de todos los salarios de Medicare sin límite. El impuesto adicional de Medicare de 0.9%
+    aplica a salarios por encima de $200,000 de un empleador. Nuestra calculadora reparte el monto anual del
+    Seguro Social de forma uniforme entre cheques; un empleador real deja de retener Seguro Social cuando tus
+    salarios acumulados llegan al límite, así que los ingresos altos pueden ver cheques más grandes al final del
+    año que en una estimación uniforme.
+  </p>
+
+  <h3>3. Deducciones antes y después de impuestos</h3>
+  <ul>
+    <li><strong>401(k) tradicional:</strong> reduce la retención federal y de la mayoría de los estados, pero no el Seguro Social ni Medicare. El límite del empleado para 2027 es de $25,500, que la calculadora aplica.</li>
+    <li><strong>Seguro médico de la Sección 125, HSA y FSA:</strong> reducen el impuesto federal y estatal donde el estado sigue el salario gravable federal, y también reducen el Seguro Social y Medicare. Los campos de salud y HSA/FSA son por cheque.</li>
+    <li><strong>Deducciones después de impuestos:</strong> Roth 401(k), embargos, cuotas sindicales y partidas similares reducen el pago neto sin bajar el impuesto sobre la renta.</li>
+  </ul>
+  <p>
+    Las deducciones estatales de licencia o discapacidad —PFL y discapacidad de Nueva York, FAMLI de Colorado,
+    Paid Leave Oregon y el impuesto de tránsito, SDI de California, TDI/FLI/UI/WF de Nueva Jersey, PFML y WA Cares
+    de Washington, PFML de Massachusetts y FAMLI de Maryland— son deducciones de nómina después de impuestos y no
+    reducen el impuesto federal ni estatal sobre la renta. Los impuestos locales pueden estimarse sobre salarios
+    brutos o después de deducciones estatales según se indique en la página de cada estado.
+  </p>
+
+  <h3>4. Impuestos estatales y locales</h3>
+  <ul>
+    <li><strong>Texas y Florida:</strong> sin impuesto estatal ni local sobre salarios. Solo reglas federales y FICA.</li>
+    <li><strong>Nueva York (NYC):</strong> tasas estatales de 2027, impuesto de residente de NYC sobre el ingreso gravable de Nueva York, recargo de Yonkers opcional, PFL de 0.452% (máximo $451.81) y seguro de discapacidad de 0.5% (máximo $0.60/semana). Los no residentes no pagan el impuesto de la ciudad.</li>
+    <li><strong>Illinois:</strong> 4.95% fijo después de la asignación básica de $3,025 por persona.</li>
+    <li><strong>Ohio:</strong> tramos estatales de 1.6%, 2.99% y 3.4% después de $650 por exención del IT-4, más ciudad opcional y distrito escolar.</li>
+    <li><strong>Míchigan:</strong> 4.25% fijo después de una exención personal de $6,100, más ciudad opcional (Detroit, Grand Rapids o personalizada).</li>
+    <li><strong>Colorado:</strong> tramos de 3.7% a 8.4% después de la asignación de $5,500/$11,000/$8,500, más FAMLI del empleado de 0.43% hasta $192,300.</li>
+    <li><strong>Oregón:</strong> tramos de 2027 después de la deducción estándar y la resta del impuesto federal (hasta $9,000, reducida en ingresos altos), crédito de $272/$544, Paid Leave de 0.6% hasta $192,300, impuesto de tránsito de 0.1% y opciones locales de Portland.</li>
+    <li><strong>California:</strong> tramos de 1% a 13.3% (incluye el recargo de 1% sobre $1,000,000), deducción estándar de $5,900/$11,800, crédito de exención de $158/$316 y SDI de 1.4% sobre todos los salarios. Jefe de familia usa la tabla de casado en conjunto como estimación.</li>
+    <li><strong>Nueva Jersey:</strong> tramos de 1.4% a 10.75% después de la deducción estándar de $1,000/$2,000/$1,500, más TDI y FLI de 0.24% cada uno hasta $177,100 y UI/WF de 0.3825%/0.0425% hasta $46,400.</li>
+    <li><strong>Georgia:</strong> 4.99% fijo después de una deducción estándar de $15,000 para soltero o $30,000 en conjunto.</li>
+    <li><strong>Arizona:</strong> 2.5% fijo después de una deducción estándar igual a la federal de 2027 ($16,600 soltero, $24,925 jefe de familia, $33,200 en conjunto).</li>
+    <li><strong>Pensilvania:</strong> 3.07% fijo sobre salarios brutos sin deducción estándar, más impuesto local sobre ingresos editable (1% predeterminado; Filadelfia aproximadamente 3.73% residentes / 3.42% no residentes). Pensilvania generalmente no permite deducir el 401(k) para el impuesto estatal.</li>
+    <li><strong>Carolina del Norte:</strong> 3.49% fijo para 2027 después de la deducción estándar de $12,750/$19,125/$25,500.</li>
+    <li><strong>Virginia:</strong> tramos de 2%, 3%, 5% y 5.75% después de la deducción estándar de $9,200/$18,400 y la exención personal de $930/$1,860.</li>
+    <li><strong>Washington:</strong> sin impuesto estatal sobre la renta de salarios; incluye PFML del empleado de 0.8484% hasta $192,300 y WA Cares de 0.58% sobre todos los salarios. Quienes tengan una exención aprobada de WA Cares no pagan esa línea.</li>
+    <li><strong>Massachusetts:</strong> 5% fijo después de la exención personal ($4,400 soltero, $6,800 jefe de familia, $8,800 en conjunto), recargo del 4% sobre el umbral preliminar de $1,143,700 y PFML del empleado de 0.46% hasta $192,300.</li>
+    <li><strong>Maryland:</strong> diez tramos estatales de 2% a 6.5% después de la deducción estándar de $3,500/$7,000 y $3,200 por exención personal, más impuesto de condado editable (3.0% predeterminado; rango 2.25%–3.3%) y FAMLI del empleado de 0.45% hasta $192,300 desde el 1 de enero de 2027.</li>
+  </ul>
+  <p>
+    Cuando la guía oficial de 2027 aún no está finalizada (por ejemplo, el umbral del recargo de Massachusetts) o
+    cuando un condado de Maryland usa tasas graduadas, la calculadora usa la cifra publicada más reciente y
+    explica el supuesto en la página del estado. Trata esas líneas como estimaciones.
+  </p>
+
+  <h3>5. Lo que una estimación no incluye</h3>
+  <p>
+    Estas calculadoras son <strong>estimaciones, no asesoría de nómina ni fiscal</strong>. Asumen un residente
+    durante todo el año con un solo empleo, un solo empleador, sin salarios suplementarios y con retención
+    estándar salvo los datos del W-4 que agregues. No modelan bonos, comisiones, RSU, ingreso imputado,
+    impuestos del empleador, deducciones detalladas, la mayoría de créditos fiscales, residencia parcial,
+    asignación multiestatal, contribuciones a PERS ni impuestos locales fuera de las opciones mostradas. El
+    sistema de nómina de tu empleador puede redondear, limitar o clasificar partidas de forma distinta, y las
+    leyes pueden cambiar después de nuestra fecha de revisión. Confirma las decisiones importantes con tu
+    departamento de nómina o un profesional fiscal calificado.
+  </p>
+
+  <h2>Estándares editoriales y fuentes</h2>
+  <p>
+    Escribimos cada guía y nota de calculadora de forma original. Las tasas y umbrales se verifican con fuentes
+    primarias —el IRS, la Administración del Seguro Social y los departamentos estatales de ingresos o trabajo— y
+    cada página de calculadora enumera las fuentes que usa. Las reglas federales y estatales de 2027 en este
+    sitio se revisaron por última vez el 1 de enero de 2027. Cuando un estado publica guías revisadas o comienza
+    un nuevo año fiscal, actualizamos las cifras y la fecha de revisión.
+  </p>
+  <p>
+    No aceptamos pagos para posicionar a un proveedor de nómina y ninguna empresa de nómina ni agencia
+    gubernamental patrocina este sitio. “ADP” es una marca de su propietario y se usa solo para describir una
+    calculadora independiente de salario que responde a búsquedas comunes de “ADP paycheck calculator”; no estamos
+    afiliados a ADP. Si encuentras un error, <a href="/es/contacto/">avísanos</a> con la página y la fuente oficial.
+  </p>
+
+  <h2>Fuentes principales para 2027</h2>
+  <ul>
+    <li><a href="https://www.irs.gov/publications/p15t" target="_blank" rel="noopener noreferrer">Publicación 15-T del IRS (2027): métodos de retención del impuesto federal sobre la renta</a></li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/p15.pdf" target="_blank" rel="noopener noreferrer">Publicación 15 del IRS (2027): guía fiscal del empleador</a></li>
+    <li><a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener noreferrer">Administración del Seguro Social: base de contribución y beneficios (2027)</a></li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/fw4.pdf" target="_blank" rel="noopener noreferrer">Formulario W-4 del IRS (2027)</a></li>
+    <li><a href="https://www.irs.gov/pub/irs-drop/n-26-66.pdf" target="_blank" rel="noopener noreferrer">Aviso 2026-66 del IRS: límites de planes de retiro 2027</a></li>
+  </ul>
+  <p>
+    Las fuentes específicas de cada estado aparecen al final de su página de calculadora. Para correcciones,
+    preguntas o solicitudes de colaboración, visita nuestra <a href="/es/contacto/">página de contacto</a>.
+  </p>
+</TrustLayout>

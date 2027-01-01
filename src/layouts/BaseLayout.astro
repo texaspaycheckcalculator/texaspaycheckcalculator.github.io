@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { SITE } from '../data/site';
+import { getAlternatePath, normalizePath, type Locale } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -14,6 +15,7 @@ interface Props {
   noindex?: boolean;
   schema?: Record<string, unknown>[];
   bodyClass?: string;
+  locale?: Locale;
 }
 
 const {
@@ -24,20 +26,26 @@ const {
   noindex = false,
   schema = [],
   bodyClass = '',
+  locale = 'en',
 } = Astro.props;
 
 const siteBase = Astro.site ?? new URL(SITE.url);
-const normalizedPath = path === '/' ? '/' : path.endsWith('/') ? path : `${path}/`;
+const siteOrigin = siteBase.href.replace(/\/$/, '');
+const normalizedPath = normalizePath(path);
 const canonical = new URL(normalizedPath, siteBase).href;
+const alternatePath = getAlternatePath(normalizedPath);
+const englishPath = locale === 'es' ? alternatePath : normalizedPath;
+const spanishPath = locale === 'es' ? normalizedPath : alternatePath;
 const ogImageUrl = new URL(ogImage, siteBase).href;
 const fullTitle = title;
+const htmlLang = locale === 'es' ? 'es-US' : 'en-US';
 const robots = noindex
   ? 'noindex, follow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 ---
 
 <!doctype html>
-<html lang="en-US">
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -88,6 +96,15 @@ const robots = noindex
     <!-- End Google Tag Manager -->
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
+    {
+      englishPath && spanishPath && (
+        <>
+          <link rel="alternate" hreflang="en-US" href={`${siteOrigin}${englishPath}`} />
+          <link rel="alternate" hreflang="es-US" href={`${siteOrigin}${spanishPath}`} />
+          <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${englishPath}`} />
+        </>
+      )
+    }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta name="theme-color" content="#14181c" />
@@ -96,7 +113,7 @@ const robots = noindex
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={locale === 'es' ? 'es_US' : 'en_US'} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -116,11 +133,11 @@ const robots = noindex
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header locale={locale} path={normalizedPath} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
-    <ConsentBanner />
+    <Footer locale={locale} />
+    <ConsentBanner locale={locale} />
   </body>
 </html>

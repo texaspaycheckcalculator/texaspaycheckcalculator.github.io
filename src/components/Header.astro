@@ -1,73 +1,102 @@
 ---
 import Logo from './Logo.astro';
 import { CALCULATORS, GUIDE_NAV, TOOL_NAV } from '../data/site';
+import {
+  ES_CALCULATORS,
+  HEADER_TEXT,
+  getAlternatePath,
+  normalizePath,
+  type Locale,
+} from '../lib/i18n';
 
-const currentPath = Astro.url.pathname.endsWith('/')
-  ? Astro.url.pathname
-  : `${Astro.url.pathname}/`;
-
-function isActive(path: string): boolean {
-  return currentPath === path;
+interface Props {
+  locale?: Locale;
+  path?: string;
 }
+
+const { locale = 'en', path = Astro.url.pathname } = Astro.props;
+const T = HEADER_TEXT[locale];
+const currentPath = normalizePath(path);
+const alternateHref = getAlternatePath(currentPath) ?? (locale === 'es' ? '/' : '/es/');
+
+function isActive(target: string): boolean {
+  return currentPath === target;
+}
+
+const calcItems =
+  locale === 'es'
+    ? ES_CALCULATORS.map((item) => ({
+        path: item.path,
+        badge: item.badge,
+        name: item.title.replace('Calculadora de cheque de pago de ', ''),
+      }))
+    : CALCULATORS.map((item) => ({
+        path: item.path,
+        badge: item.badge,
+        name: item.title.replace(' Paycheck Calculator', ''),
+      }));
 ---
 
 <div class="topline">
   <div class="container topline-inner">
-    <span class="topline-edition">The Paycheck Desk <span aria-hidden="true">/</span> Tax Year 2027</span>
+    <span class="topline-edition">{T.edition} <span aria-hidden="true">/</span> {T.taxYear}</span>
     <span class="topline-facts">
-      <span>SS wage base <b>$192,300</b></span>
-      <span>401(k) limit <b>$25,500</b></span>
-      <span>Sources reviewed <b>Jan 1, 2027</b></span>
+      <span>{T.wageBase} <b>$192,300</b></span>
+      <span>{T.limit401k} <b>$25,500</b></span>
+      <span>{T.reviewed} <b>{T.lastReviewed}</b></span>
     </span>
   </div>
 </div>
 
 <header class="site-header" id="site-header">
   <div class="container header-inner">
-    <Logo />
+    <Logo locale={locale} />
 
     <nav class="desktop-nav" aria-label="Primary navigation">
       <details class="nav-dd">
         <summary>
-          <span>Calculators</span>
+          <span>{T.calculators}</span>
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" />
           </svg>
         </summary>
         <div class="nav-dd-panel">
           <div class="nav-dd-head">
-            <span class="nav-dd-title">Index of calculators</span>
-            <span class="nav-dd-note">{CALCULATORS.length} desks · 2027 tax tables</span>
+            <span class="nav-dd-title">{T.indexTitle}</span>
+            <span class="nav-dd-note">{T.desks(calcItems.length)}</span>
           </div>
           <div class="nav-dd-grid">
             {
-              CALCULATORS.map((item) => (
+              calcItems.map((item) => (
                 <a href={item.path} class:list={['nav-dd-item', { active: isActive(item.path) }]} aria-current={isActive(item.path) ? 'page' : undefined}>
                   <span class="nav-badge">{item.badge}</span>
                   <span class="nav-dd-copy">
-                    <span class="nav-dd-name">{item.title.replace(' Paycheck Calculator', '')}</span>
-                    <span class="nav-dd-desc">Paycheck desk · 2027</span>
+                    <span class="nav-dd-name">{item.name}</span>
+                    <span class="nav-dd-desc">The Paycheck Desk · 2027</span>
                   </span>
                 </a>
               ))
             }
           </div>
           <div class="nav-dd-foot">
-            <span>More from the desk</span>
-            <a href="/bonus-tax-calculator/">Bonus tax</a>
-            <a href="/compare-paycheck-offers/">Compare offers</a>
-            <a href="/401k-calculator/">401(k) impact</a>
-            <a href="/guides/">All guides →</a>
+            <span>{T.more}</span>
+            {locale === 'en' && <a href="/bonus-tax-calculator/">{T.bonusTax}</a>}
+            {locale === 'en' && <a href="/compare-paycheck-offers/">{T.compareOffers}</a>}
+            {locale === 'en' && <a href="/401k-calculator/">{T.impact401k}</a>}
+            <a href={locale === 'es' ? '/es/guias/' : '/guides/'}>{T.allGuides}</a>
           </div>
         </div>
       </details>
 
-      <a href="/bonus-tax-calculator/" class:list={['nav-link', { active: currentPath.startsWith('/bonus') || currentPath.startsWith('/compare') || currentPath.startsWith('/target') || currentPath.startsWith('/hourly') || currentPath.startsWith('/pay-raise') || currentPath.startsWith('/1099') || currentPath.startsWith('/employer') || currentPath.startsWith('/401k') }]}>Tools</a>
-      <a href="/guides/" class:list={['nav-link', { active: currentPath.startsWith('/guides/') }]} aria-current={currentPath.startsWith('/guides/') ? 'page' : undefined}>Guides</a>
-      <a href="/about/" class:list={['nav-link', { active: isActive('/about/') }]} aria-current={isActive('/about/') ? 'page' : undefined}>Methodology</a>
-      <a href="/contact/" class:list={['nav-link', { active: isActive('/contact/') }]} aria-current={isActive('/contact/') ? 'page' : undefined}>Corrections</a>
-      <a class="header-cta" href="/#calculator">
-        Calculate pay
+      {locale === 'en' && (
+        <a href="/bonus-tax-calculator/" class:list={['nav-link', { active: currentPath.startsWith('/bonus') || currentPath.startsWith('/compare') || currentPath.startsWith('/target') || currentPath.startsWith('/hourly') || currentPath.startsWith('/pay-raise') || currentPath.startsWith('/1099') || currentPath.startsWith('/employer') || currentPath.startsWith('/401k') }]}>{T.tools}</a>
+      )}
+      <a href={locale === 'es' ? '/es/guias/' : '/guides/'} class:list={['nav-link', { active: currentPath.startsWith(locale === 'es' ? '/es/guias/' : '/guides/') }]} aria-current={currentPath.startsWith(locale === 'es' ? '/es/guias/' : '/guides/') ? 'page' : undefined}>{T.guides}</a>
+      <a href={locale === 'es' ? '/es/metodologia/' : '/about/'} class:list={['nav-link', { active: isActive(locale === 'es' ? '/es/metodologia/' : '/about/') }]} aria-current={isActive(locale === 'es' ? '/es/metodologia/' : '/about/') ? 'page' : undefined}>{T.methodology}</a>
+      <a href={locale === 'es' ? '/es/contacto/' : '/contact/'} class:list={['nav-link', { active: isActive(locale === 'es' ? '/es/contacto/' : '/contact/') }]} aria-current={isActive(locale === 'es' ? '/es/contacto/' : '/contact/') ? 'page' : undefined}>{T.corrections}</a>
+      <a class="nav-lang" href={alternateHref} hreflang={locale === 'es' ? 'en-US' : 'es-US'} lang={locale === 'es' ? 'en' : 'es'} aria-label={T.switchAria}>{T.switchLabel}</a>
+      <a class="header-cta" href={locale === 'es' ? '/es/#calculator' : '/#calculator'}>
+        {T.cta}
         <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" />
         </svg>
@@ -75,7 +104,7 @@ function isActive(path: string): boolean {
     </nav>
 
     <details class="mobile-nav">
-      <summary aria-label="Open navigation menu">
+      <summary aria-label={T.menuOpen}>
         <span class="mobile-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
             <path d="M3.5 6.5h15M3.5 11h15M3.5 15.5h15" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" />
@@ -83,39 +112,45 @@ function isActive(path: string): boolean {
         </span>
       </summary>
       <div class="mobile-nav-panel">
-        <span class="mobile-nav-label">Index of calculators</span>
+        <span class="mobile-nav-label">{T.indexTitle}</span>
         <div class="mobile-nav-list">
           {
-            CALCULATORS.map((item) => (
+            calcItems.map((item) => (
               <a href={item.path} class:list={['mobile-nav-item', { active: isActive(item.path) }]}>
                 <span class="nav-badge">{item.badge}</span>
-                <span>{item.title}</span>
+                <span>{locale === 'es' ? `Calculadora de ${item.name}` : `${item.name} Paycheck Calculator`}</span>
               </a>
             ))
           }
         </div>
         <div class="mobile-nav-links">
-          <a href="/about/">Methodology</a>
-          <a href="/guides/">All guides</a>
-          <a href="/contact/">Corrections</a>
-          <a href="/disclaimer/">Disclaimer</a>
+          <a href={locale === 'es' ? '/es/metodologia/' : '/about/'}>{T.methodology}</a>
+          <a href={locale === 'es' ? '/es/guias/' : '/guides/'}>{T.allGuidesMobile}</a>
+          <a href={locale === 'es' ? '/es/contacto/' : '/contact/'}>{T.corrections}</a>
+          <a href={alternateHref} hreflang={locale === 'es' ? 'en-US' : 'es-US'}>{locale === 'es' ? 'English' : 'Español'}</a>
         </div>
 
+        {locale === 'en' && (
+          <div class="mobile-nav-group">
+            <span class="mobile-nav-label">{T.toolsMobile}</span>
+            <div class="mobile-nav-sublist">
+              {TOOL_NAV.map((tool) => <a href={tool.path}>{tool.label}</a>)}
+            </div>
+          </div>
+        )}
+
         <div class="mobile-nav-group">
-          <span class="mobile-nav-label">Tools</span>
+          <span class="mobile-nav-label">{T.guidesMobile}</span>
           <div class="mobile-nav-sublist">
-            {TOOL_NAV.map((tool) => <a href={tool.path}>{tool.label}</a>)}
+            {locale === 'es' ? (
+              <a href="/es/guias/">{T.allGuidesMobile}</a>
+            ) : (
+              GUIDE_NAV.map((guide) => <a href={guide.path}>{guide.label}</a>)
+            )}
           </div>
         </div>
 
-        <div class="mobile-nav-group">
-          <span class="mobile-nav-label">Guides</span>
-          <div class="mobile-nav-sublist">
-            {GUIDE_NAV.map((guide) => <a href={guide.path}>{guide.label}</a>)}
-          </div>
-        </div>
-
-        <a class="btn btn--primary mobile-nav-cta" href="/#calculator">Open the paycheck calculator</a>
+        <a class="btn btn--primary mobile-nav-cta" href={locale === 'es' ? '/es/#calculator' : '/#calculator'}>{locale === 'es' ? 'Abrir la calculadora de cheque' : T.openCalculator}</a>
       </div>
     </details>
   </div>
@@ -352,6 +387,29 @@ function isActive(path: string): boolean {
 
   .nav-dd-foot a:hover {
     color: var(--accent-dark);
+  }
+
+  .nav-lang {
+    display: inline-grid;
+    place-items: center;
+    min-width: 34px;
+    height: 32px;
+    margin-left: 2px;
+    padding: 0 7px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nav-lang:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
 
   .nav-badge {

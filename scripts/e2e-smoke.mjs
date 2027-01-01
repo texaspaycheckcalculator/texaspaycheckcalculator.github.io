@@ -121,6 +121,75 @@ try {
     await context.close();
   }
 
+  /* 1c. Spanish edition: home, state calculators, guides, trust pages, hreflang and language switch */
+  {
+    const { context, page } = await newPage();
+    await page.goto(`${base}/es/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.calc-net-amount');
+    check((await page.locator('html').getAttribute('lang')) === 'es-US', 'Spanish home must use lang="es-US"');
+    check((await page.locator('h1').innerText()).includes('Calculadora de cheque de pago de Texas'), 'Spanish home h1 mismatch');
+    check((await page.locator('.calc-net-amount').innerText()).trim() === '$1,940.69', 'Spanish home default net mismatch');
+    check((await page.locator('.calc-action').first().innerText()).trim().toLowerCase() === 'copiar enlace', 'Spanish calculator buttons not translated');
+    check((await page.locator('.quick-label').innerText()).toLowerCase().includes('respuesta corta'), 'Spanish quick answer label missing');
+    check((await page.locator('link[hreflang="en-US"]').getAttribute('href')) === 'https://texaspaycheckcalculator.github.io/', 'Spanish home missing en-US hreflang');
+    check((await page.locator('.nav-lang').getAttribute('href')) === '/', 'Spanish language switcher should link to English home');
+
+    // Spanish consent banner text
+    await page.waitForSelector('#consent-banner:not([hidden])');
+    check((await page.locator('#consent-title').innerText()).includes('Cookies de analítica'), 'Spanish consent banner title mismatch');
+    await page.locator('[data-consent-choice="denied"]').click();
+
+    // Switching state in the Spanish calculator
+    await page.locator('.calc-state-select select').selectOption('PA');
+    await page.waitForTimeout(150);
+    check((await page.locator('.calc-net-amount').innerText()).trim() === '$1,846.77', 'Spanish calculator PA switch failed');
+    check((await page.locator('.calc-local-grid').innerText()).toLowerCase().includes('impuesto local'), 'Spanish PA local field label missing');
+
+    const esStates = [
+      ['calculadora-de-cheque-california', '$1,847.88'],
+      ['calculadora-de-cheque-nyc', '$1,756.69'],
+      ['calculadora-de-cheque-nueva-jersey', '$1,854.06'],
+      ['calculadora-de-cheque-georgia', '$1,854.33'],
+      ['calculadora-de-cheque-arizona', '$1,898.96'],
+      ['calculadora-de-cheque-pensilvania', '$1,846.77'],
+      ['calculadora-de-cheque-carolina-del-norte', '$1,877.27'],
+      ['calculadora-de-cheque-virginia', '$1,840.31'],
+      ['calculadora-de-cheque-washington', '$1,907.73'],
+      ['calculadora-de-cheque-massachusetts', '$1,823.15'],
+      ['calculadora-de-cheque-maryland', '$1,773.45'],
+    ];
+    for (const [slug, expectedNet] of esStates) {
+      await page.goto(`${base}/es/${slug}/`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('.calc-net-amount');
+      const net = (await page.locator('.calc-net-amount').innerText()).trim();
+      check(net === expectedNet, `/es/${slug}/: expected ${expectedNet}, got ${net}`);
+    }
+
+    await page.goto(`${base}/es/guias/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('.hub-card').count()) === 5, 'Spanish guides hub should list 5 guides');
+    await page.goto(`${base}/es/guias/que-es-fica-en-mi-cheque-de-pago/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('h1').innerText()).includes('FICA'), 'Spanish FICA guide h1 mismatch');
+    check((await page.locator('.faq-item').count()) >= 4, 'Spanish FICA guide missing FAQs');
+    check((await page.locator('.related-card').count()) === 3, 'Spanish FICA guide missing related cards');
+    const ficaHtml = await page.content();
+    check(ficaHtml.includes('/es/guias/que-es-oasdi-en-mi-cheque-de-pago/'), 'Spanish guide cross-link missing');
+
+    await page.goto(`${base}/es/privacidad/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('h1').innerText()) === 'Política de privacidad', 'Spanish privacy h1 mismatch');
+    await page.goto(`${base}/es/metodologia/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('h1').innerText()) === 'Sobre y metodología', 'Spanish methodology h1 mismatch');
+    await page.goto(`${base}/es/contacto/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('h1').innerText()).includes('Contacto'), 'Spanish contact h1 mismatch');
+
+    // Language switch from English home back to Spanish
+    await page.goto(`${base}/`, { waitUntil: 'domcontentloaded' });
+    check((await page.locator('.nav-lang').getAttribute('href')) === '/es/', 'English language switcher should link to Spanish home');
+    await page.locator('.nav-lang').click();
+    await page.waitForURL('**/es/');
+    check((await page.locator('html').getAttribute('lang')) === 'es-US', 'Language switch did not load Spanish page');
+    await context.close();
+  }
+
   /* 2. Tools: each island renders and reacts to an input change */
   {
     const toolTests = [
@@ -218,7 +287,7 @@ try {
   /* 6. Mobile layout: no horizontal overflow, mobile nav works */
   {
     const { context, page } = await newPage({ width: 390, height: 844 });
-    for (const path of ['/', '/bonus-tax-calculator/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/privacy-policy/']) {
+    for (const path of ['/', '/bonus-tax-calculator/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/privacy-policy/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/calculadora-de-cheque-maryland/', '/es/privacidad/']) {
       await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(150);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
@@ -243,4 +312,4 @@ if (errors.length) {
   for (const error of errors) console.error(` - ${error}`);
   process.exit(1);
 }
-console.log('E2E smoke passed: 18 state/city calculators, 8 tools, guides, consent banner, embed and mobile layout.');
+console.log('E2E smoke passed: English + Spanish calculators, guides, tools, consent banner, embed and mobile layout.');
