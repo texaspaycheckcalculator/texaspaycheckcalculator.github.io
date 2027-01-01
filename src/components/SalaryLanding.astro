@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CALCULATORS, SITE } from '../data/site';
+import { createDefaultInput } from '../lib/defaults';
+import { calculatePaycheck, type PayFrequency, type StateKey } from '../lib/tax';
+import { money, money0 } from '../lib/format';
+import type { SalarySpec } from '../data/salaryPages';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  spec: SalarySpec;
+  locale?: Locale;
+}
+
+const { spec, locale = 'en' } = Astro.props;
+const es = locale === 'es';
+const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
+const path = es ? `/es/despues-de-impuestos/${spec.esParam}/` : `/after-taxes/${spec.param}/`;
+const pageUrl = `${siteBase}${path}`;
+const ogImage = `/og/${es ? 'es-' : ''}${spec.ogSlug}.png`;
+const annualSalary = spec.mode === 'hourly' ? (spec.hourlyRate ?? 0) * 40 * 52 : spec.annualSalary;
+
+type Row = {
+  key: StateKey;
+  name: string;
+  href: string;
+  stateLocal: number;
+  netAnnual: number;
+  netPerPeriod: number;
+};
+const rows: Row[] = CALCULATORS.filter((item) => item.stateKey !== 'OTHER').map((item) => {
+  const result = calculatePaycheck({
+    ...createDefaultInput(item.stateKey),
+    annualSalary,
+    filingStatus: 'single',
+    payFrequency: 'biweekly',
+  });
+  const stateLocal = result.stateIncomeTax + result.localTax + result.stateLeave;
+  return {
+    key: item.stateKey,
+    name: es ? (item.navLabel === 'NYC' ? 'Nueva York (NYC)' : item.navLabel) : item.navLabel,
+    href: es ? `/es/${item.slug === '' ? '' : item.slug}` : item.path,
+    stateLocal,
+    netAnnual: result.netAnnual,
+    netPerPeriod: result.netPerPeriod,
+  };
+});
+// ES links need the localized route map; build via alternate path lookup from progress path.
+rows.forEach((row) => {
+  if (!es) return;
+  const nav = CALCULATORS.find((item) => item.stateKey === row.key);
+  if (!nav) return;
+  const esPath: Record<string, string> = {
+    TX: '/es/',
+    FL: '/es/calculadora-de-cheque-florida/',
+    NYC: '/es/calculadora-de-cheque-nyc/',
+    IL: '/es/calculadora-de-cheque-illinois/',
+    OH: '/es/calculadora-de-cheque-ohio/',
+    MI: '/es/calculadora-de-cheque-michigan/',
+    CO: '/es/calculadora-de-cheque-colorado/',
+    OR: '/es/calculadora-de-cheque-oregon/',
+    CA: '/es/calculadora-de-cheque-california/',
+    NJ: '/es/calculadora-de-cheque-nueva-jersey/',
+    GA: '/es/calculadora-de-cheque-georgia/',
+    AZ: '/es/calculadora-de-cheque-arizona/',
+    PA: '/es/calculadora-de-cheque-pensilvania/',
+    NC: '/es/calculadora-de-cheque-carolina-del-norte/',
+    VA: '/es/calculadora-de-cheque-virginia/',
+    WA: '/es/calculadora-de-cheque-washington/',
+    MA: '/es/calculadora-de-cheque-massachusetts/',
+    MD: '/es/calculadora-de-cheque-maryland/',
+    CT: '/es/calculadora-de-cheque-connecticut/',
+    UT: '/es/calculadora-de-cheque-utah/',
+    IA: '/es/calculadora-de-cheque-iowa/',
+    KY: '/es/calculadora-de-cheque-kentucky/',
+    LA: '/es/calculadora-de-cheque-luisiana/',
+    NV: '/es/calculadora-de-cheque-nevada/',
+    TN: '/es/calculadora-de-cheque-tennessee/',
+    IN: '/es/calculadora-de-cheque-indiana/',
+    OK: '/es/calculadora-de-cheque-oklahoma/',
+    SC: '/es/calculadora-de-cheque-carolina-del-sur/',
+    AL: '/es/calculadora-de-cheque-alabama/',
+    KS: '/es/calculadora-de-cheque-kansas/',
+    AR: '/es/calculadora-de-cheque-arkansas/',
+    DE: '/es/calculadora-de-cheque-delaware/',
+    DC: '/es/calculadora-de-cheque-washington-dc/',
+    HI: '/es/calculadora-de-cheque-hawai/',
+    ID: '/es/calculadora-de-cheque-idaho/',
+    ME: '/es/calculadora-de-cheque-maine/',
+    MN: '/es/calculadora-de-cheque-minnesota/',
+    MS: '/es/calculadora-de-cheque-misisipi/',
+    MO: '/es/calculadora-de-cheque-misuri/',
+    MT: '/es/calculadora-de-cheque-montana/',
+    NE: '/es/calculadora-de-cheque-nebraska/',
+    NM: '/es/calculadora-de-cheque-nuevo-mexico/',
+    ND: '/es/calculadora-de-cheque-dakota-del-norte/',
+    RI: '/es/calculadora-de-cheque-rhode-island/',
+    VT: '/es/calculadora-de-cheque-vermont/',
+    WV: '/es/calculadora-de-cheque-virginia-occidental/',
+    WI: '/es/calculadora-de-cheque-wisconsin/',
+    AK: '/es/calculadora-de-cheque-alaska/',
+    NH: '/es/calculadora-de-cheque-nuevo-hampshire/',
+    SD: '/es/calculadora-de-cheque-dakota-del-sur/',
+    WY: '/es/calculadora-de-cheque-wyoming/',
+  };
+  row.href = esPath[nav.stateKey] ?? '/es/';
+});
+const sorted = [...rows].sort((a, b) => b.netAnnual - a.netAnnual);
+const best = sorted[0];
+const worst = sorted[sorted.length - 1];
+const texas = rows.find((row) => row.key === 'TX');
+const frequencies: PayFrequency[] = ['weekly', 'biweekly', 'semimonthly', 'monthly'];
+const schedule = frequencies.map((payFrequency) => {
+  const result = calculatePaycheck({
+    ...createDefaultInput('TX'),
+    annualSalary,
+    filingStatus: 'single',
+    payFrequency,
+  });
+  return {
+    payFrequency,
+    gross: result.grossPerPeriod,
+    net: result.netPerPeriod,
+    netAnnual: result.netAnnual,
+  };
+});
+const freqLabel = (f: PayFrequency) =>
+  es
+    ? { weekly: 'Semanal', biweekly: 'Cada 2 semanas', semimonthly: 'Dos veces al mes', monthly: 'Mensual' }[f]
+    : { weekly: 'Weekly', biweekly: 'Every 2 weeks', semimonthly: 'Twice a month', monthly: 'Monthly' }[f];
+
+const title = es
+  ? `${spec.labelEs} después de impuestos 2027 – Todos los estados comparados`
+  : `${spec.label} After Taxes in 2027 – Every State Compared`;
+const description = es
+  ? `Mira cuánto queda de ${spec.labelEs} al año después de impuestos en los 50 estados y D.C. en 2027. Compara impuestos estatales y locales, pago neto anual y por cheque.`
+  : `See how much ${spec.label} takes home after taxes in all 50 states and D.C. in 2027. Compare state and local taxes, annual net pay and per-paycheck pay.`;
+const heading = es
+  ? `${spec.labelEs} después de impuestos: comparación por estado 2027`
+  : `${spec.label} After Taxes: 2027 State-by-State Comparison`;
+const intro = spec.mode === 'hourly'
+  ? es
+    ? `A ${spec.labelEs} por hora durante 40 horas semanales, el salario bruto anual es ${money(annualSalary)}. La siguiente tabla compara el pago neto en todos los estados y D.C. con reglas de 2027, sin deducciones antes de impuestos.`
+    : `At ${spec.label} for 40 hours a week, annual gross pay is ${money(annualSalary)}. This table compares take-home pay across all 50 states and D.C. using 2027 rules with no pre-tax deductions.`
+  : es
+    ? `Un trabajador soltero que gana ${spec.labelEs} al año recibe aproximadamente ${money(texas?.netAnnual ?? 0)} netos en Texas y entre ${money(worst.netAnnual)} y ${money(best.netAnnual)} según el estado. La tabla compara el pago neto en todos los estados y D.C.`
+    : `A single worker earning ${spec.label} a year takes home about ${money(texas?.netAnnual ?? 0)} in Texas and between ${money(worst.netAnnual)} and ${money(best.netAnnual)} depending on the state. The table compares take-home pay across all 50 states and D.C.`;
+const quick = es
+  ? `<p><strong>${spec.labelEs} deja aproximadamente ${money(texas?.netAnnual ?? 0)} al año en Texas</strong> (${money(texas?.netPerPeriod ?? 0)} cada dos semanas) después de impuesto federal y FICA. El estado con mayor pago neto de la tabla es <strong>${best.name}</strong> con ${money(best.netAnnual)} al año; el menor es <strong>${worst.name}</strong> con ${money(worst.netAnnual)}. Las diferencias provienen de impuestos estatales, locales y de licencia, además del impuesto federal.</p>`
+  : `<p><strong>${spec.label} leaves about ${money(texas?.netAnnual ?? 0)} a year in Texas</strong> (${money(texas?.netPerPeriod ?? 0)} every two weeks) after federal income tax and FICA. The highest take-home in the table is <strong>${best.name}</strong> at ${money(best.netAnnual)} a year; the lowest is <strong>${worst.name}</strong> at ${money(worst.netAnnual)}. The gap comes from state, local and leave taxes on top of federal income tax.</p>`;
+const tableRows = sorted
+  .map(
+    (row) =>
+      `<tr><td><a href="${row.href}">${row.name}</a></td><td class="num">${row.stateLocal > 0 ? money(row.stateLocal) : '—'}</td><td class="num">${money(row.netAnnual)}</td><td class="num">${money(row.netPerPeriod)}</td></tr>`,
+  )
+  .join('');
+const scheduleRows = schedule
+  .map(
+    (item) =>
+      `<tr><td>${freqLabel(item.payFrequency)}</td><td class="num">${money(item.gross)}</td><td class="num">${money(item.net)}</td><td class="num">${money(item.netAnnual)}</td></tr>`,
+  )
+  .join('');
+const faqRate = es
+  ? { q: `¿Cuánto queda de ${spec.labelEs} después de impuestos en 2027?`, a: `Depende del estado. En Texas quedan aproximadamente ${money(texas?.netAnnual ?? 0)} al año para un trabajador soltero, y en la tabla el rango va de ${money(worst.netAnnual)} en ${worst.name} a ${money(best.netAnnual)} en ${best.name}. El cálculo incluye impuesto federal, FICA e impuestos estatales, locales y de licencia de 2027.` }
+  : { q: `How much is ${spec.label} after taxes in 2027?`, a: `It depends on the state. In Texas, a single worker takes home about ${money(texas?.netAnnual ?? 0)} a year. Across the table, take-home ranges from ${money(worst.netAnnual)} in ${worst.name} to ${money(best.netAnnual)} in ${best.name}. The estimate includes 2027 federal income tax, FICA and state, local and leave taxes.` };
+const faqState = es
+  ? { q: '¿Qué estado deja más pago neto?', a: `Los estados sin impuesto sobre la renta de salarios —como Texas, Florida, Nevada, Tennessee, Washington, Alaska, Nuevo Hampshire, Dakota del Sur y Wyoming— suelen dejar el mayor pago neto. En esta tabla, ${best.name} encabeza con ${money(best.netAnnual)} al año para ${spec.labelEs}.` }
+  : { q: 'Which state leaves the most take-home pay?', a: `States without a wage income tax — such as Texas, Florida, Nevada, Tennessee, Washington, Alaska, New Hampshire, South Dakota and Wyoming — generally leave the most take-home pay. In this table, ${best.name} leads at ${money(best.netAnnual)} a year for ${spec.label}.` };
+const faqHourly = es
+  ? { q: '¿Cómo se calcula el pago neto por hora?', a: `Multiplicamos ${spec.labelEs} por 40 horas semanales y 52 semanas para obtener el salario bruto anual de ${money(annualSalary)}, y luego aplicamos las reglas federales y estatales de 2027. No se incluyen horas extra ni deducciones antes de impuestos.` }
+  : { q: 'How is hourly take-home pay calculated?', a: `We multiply ${spec.label} by 40 hours a week and 52 weeks to get ${money(annualSalary)} of annual gross pay, then apply 2027 federal and state rules. No overtime or pre-tax deductions are included.` };
+const faq = [faqRate, faqState, faqHourly];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${pageUrl}#faq`,
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: es ? 'es-US' : 'en-US',
+    isPartOf: { '@id': `${siteBase}/#website` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+  },
+  faqSchema,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: es ? 'Inicio' : 'Home', item: es ? `${siteBase}/es/` : `${siteBase}/` },
+      { '@type': 'ListItem', position: 2, name: es ? 'Después de impuestos' : 'After taxes', item: `${siteBase}${es ? '/es/despues-de-impuestos/' : '/after-taxes/'}` },
+      { '@type': 'ListItem', position: 3, name: heading, item: pageUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${title} | ${SITE.name}`} description={description} path={path} ogImage={ogImage} locale={locale} schema={schema}>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-head">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>{es ? 'La mesa de cheques' : 'The Paycheck Desk'}<span class="eyebrow-sep" aria-hidden="true">/</span>{es ? 'Año fiscal 2027' : 'Tax year 2027'}</p>
+            <h1>{heading}</h1>
+            <p class="hero-lead">{intro}</p>
+          </div>
+          <aside class="hero-figure" aria-label={es ? 'Dato clave' : 'Key fact'}>
+            <span class="hero-figure-kicker">{es ? 'Diferencia entre estados' : 'State-to-state gap'}</span>
+            <strong class="hero-figure-value">{money0(best.netAnnual - worst.netAnnual)}</strong>
+            <span class="hero-figure-label">{es ? 'entre el mayor y el menor pago neto anual' : 'between the highest and lowest annual take-home pay in this table'}</span>
+            <p class="hero-figure-note">{es ? `De ${best.name} a ${worst.name} para ${spec.labelEs}.` : `From ${best.name} to ${worst.name} on ${spec.label}.`}</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-wrap" aria-label={es ? 'Respuesta corta' : 'The short answer'}>
+      <div class="container">
+        <div class="quick-answer">
+          <span class="quick-label">{es ? 'Respuesta corta' : 'The short answer'}</span>
+          <div class="quick-body" set:html={quick} />
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <div class="container guide-grid">
+        <article class="guide-article">
+          <section class="guide-block" id="by-state">
+            <h2>{es ? `Pago neto de ${spec.labelEs} por estado en 2027` : `${spec.label} Take-Home Pay by State in 2027`}</h2>
+            <div class="prose">
+              <p>{es ? 'Ordenado de mayor a menor pago neto anual para un trabajador soltero pagado cada dos semanas, sin deducciones antes de impuestos. Toca cualquier estado para abrir su calculadora completa con campos locales y deducciones.' : 'Sorted from highest to lowest annual take-home pay for a single worker paid every two weeks with no pre-tax deductions. Select any state to open its full calculator with local fields and deductions.'}</p>
+              <div class="table-wrap"><table class="example-table">
+                <thead><tr><th scope="col">{es ? 'Estado / ciudad' : 'State / city'}</th><th scope="col">{es ? 'Estatal y local' : 'State & local'}</th><th scope="col">{es ? 'Neto anual' : 'Annual take-home'}</th><th scope="col">{es ? 'Cada 2 semanas' : 'Every 2 weeks'}</th></tr></thead>
+                <tbody set:html={tableRows} />
+              </table></div>
+              <p class="note">{es ? 'Soltero, cada dos semanas, sin deducciones antes de impuestos, con las reglas de 2027 y tasas locales predeterminadas (por ejemplo, condado de Maryland 3%, Pensilvania 1%, Nueva York City residente). Los resultados redondeados pueden variar por unos centavos.' : 'Single filer, paid every two weeks, no pre-tax deductions, using 2027 rules and default local rates (for example, Maryland county 3%, Pennsylvania 1%, New York City resident). Rounded results may vary by a few cents.'}</p>
+            </div>
+          </section>
+
+          <section class="guide-block" id="schedule">
+            <h2>{es ? `Cuánto es ${spec.labelEs} por cheque` : `What ${spec.label} pays per paycheck`}</h2>
+            <div class="prose">
+              <p>{es ? 'El mismo salario anual en las cuatro frecuencias de pago más comunes, usando Texas (sin impuesto estatal sobre la renta) para aislar el impuesto federal y FICA. Cambia de estado en la tabla superior para ver el efecto del impuesto estatal.' : 'The same annual pay across the four common pay schedules, using Texas (no state income tax) to isolate federal income tax and FICA. Switch states in the table above to see the state tax effect.'}</p>
+              <div class="table-wrap"><table class="example-table">
+                <thead><tr><th scope="col">{es ? 'Frecuencia de pago' : 'Pay schedule'}</th><th scope="col">{es ? 'Bruto por cheque' : 'Gross per paycheck'}</th><th scope="col">{es ? 'Neto por cheque' : 'Net per paycheck'}</th><th scope="col">{es ? 'Neto anual' : 'Annual take-home'}</th></tr></thead>
+                <tbody set:html={scheduleRows} />
+              </table></div>
+            </div>
+          </section>
+
+          <section class="guide-block" id="how">
+            <h2>{es ? 'Cómo funciona esta estimación' : 'How this estimate works'}</h2>
+            <div class="prose">
+              <p>{es ? 'Cada estado pasa por el mismo motor fiscal de 2027 que nuestras calculadoras estatales: impuesto federal de la Publicación 15-T del IRS, Seguro Social al 6.2% hasta $192,300, Medicare al 1.45%, impuesto estatal sobre la renta, impuestos locales y contribuciones estatales de licencia cuando aplican. Los estados sin impuesto sobre la renta de salarios muestran solo impuesto federal y FICA.' : 'Every state runs through the same 2027 engine as our state calculators: federal income tax from IRS Publication 15-T, Social Security at 6.2% up to $192,300, Medicare at 1.45%, state income tax, local taxes and state leave contributions where applicable. States without a wage income tax show only federal income tax and FICA.'}</p>
+              <p>{es ? 'Para ver el efecto de 401(k), seguro médico, HSA/FSA, estado civil fiscal, horas extra o un condado o ciudad específicos, abre la calculadora de tu estado en la tabla.' : 'To see the effect of a 401(k), health insurance, HSA/FSA, filing status, overtime or a specific county or city, open your state’s calculator from the table.'}</p>
+            </div>
+          </section>
+
+          <section class="guide-block" id="faq">
+            <h2>{es ? 'Preguntas frecuentes' : 'Frequently asked questions'}</h2>
+            <div class="faq-list">
+              {faq.map((item) => (
+                <details class="faq-item">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <p class="note">{es ? 'Solo estimaciones educativas, no asesoría fiscal. Fuentes: Publicación 15-T del IRS (2027), Administración del Seguro Social y departamentos de ingresos estatales.' : 'Educational estimates only, not tax advice. Sources: IRS Publication 15-T (2027), Social Security Administration and state revenue departments.'}</p>
+        </article>
+      </div>
+    </section>
+</BaseLayout>

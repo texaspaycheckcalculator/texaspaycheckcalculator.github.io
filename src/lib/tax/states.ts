@@ -27,6 +27,25 @@ import {
   VIRGINIA,
   WASHINGTON,
 } from './rates2027';
+import {
+  ARKANSAS,
+  DELAWARE,
+  DISTRICT_OF_COLUMBIA,
+  HAWAII,
+  IDAHO,
+  MAINE,
+  MINNESOTA,
+  MISSISSIPPI,
+  MISSOURI,
+  MONTANA,
+  NEBRASKA,
+  NEW_MEXICO,
+  NORTH_DAKOTA,
+  RHODE_ISLAND,
+  VERMONT,
+  WEST_VIRGINIA,
+  WISCONSIN,
+} from './rates2027-extra';
 import type { CalculatorInput, FilingStatus, PayBucket } from './types';
 
 export interface LeaveItem {
@@ -160,6 +179,10 @@ export function computeStateTaxes(
     case 'FL':
     case 'NV':
     case 'TN':
+    case 'AK':
+    case 'NH':
+    case 'SD':
+    case 'WY':
     case 'OTHER':
       return { ...ZERO, notes: [] };
 
@@ -798,6 +821,326 @@ export function computeStateTaxes(
         stateTaxLabel: 'Kansas income tax',
         notes: [
           'Kansas applies 5.2% up to $23,000 of taxable income ($46,000 married filing jointly) and 5.58% above, after the standard deduction and personal exemption ($9,160 single or married filing separately, $18,320 joint, plus $2,320 extra for head of household). Dependent exemptions are not included.',
+        ],
+      };
+    }
+
+    case 'AR': {
+      const taxable = Math.max(0, wages - ARKANSAS.standardDeduction[filing]);
+      const grossTax = taxFromBrackets(taxable, ARKANSAS.brackets);
+      return {
+        ...ZERO,
+        stateIncomeTax: Math.max(0, grossTax - ARKANSAS.credit[filing]),
+        stateTaxLabel: 'Arkansas income tax',
+        notes: [
+          'Arkansas 2027 brackets run 0% to 3.7% after the $2,470 single / $4,940 joint standard deduction, minus a $29 personal credit ($58 joint). Same bracket schedule for all filing statuses.',
+        ],
+      };
+    }
+
+    case 'DE': {
+      const taxable = Math.max(0, wages - DELAWARE.standardDeduction[filing]);
+      const grossTax = taxFromBrackets(taxable, DELAWARE.brackets);
+      const credit = DELAWARE.creditPerExemption * DELAWARE.exemptionCount[filing];
+      const localRate = clampRate(input.delawareLocalRate);
+      const leaveItems: LeaveItem[] = [
+        {
+          id: 'de-paid-leave',
+          label: 'Delaware Paid Leave (employee)',
+          amount: Math.min(gross, DELAWARE.paidLeaveWageBase) * DELAWARE.paidLeaveRate,
+          bucket: 'state',
+        },
+      ];
+      return {
+        ...ZERO,
+        stateIncomeTax: Math.max(0, grossTax - credit),
+        stateTaxLabel: 'Delaware income tax',
+        localTax: gross * localRate,
+        localTaxLabel: 'Delaware local wage tax',
+        leaveItems,
+        stateLeave: sumLeave(leaveItems),
+        notes: [
+          'Delaware 2027 brackets run 0% to 6.6% after the $3,250 single / $6,500 joint standard deduction, minus $110 per personal exemption. Includes the 0.4% employee Delaware Paid Leave share on wages up to $192,300.',
+          localRate > 0
+            ? `Local wage tax is estimated at ${(localRate * 100).toFixed(2)}% of gross wages.`
+            : 'No local wage tax is included — Wilmington levies 1.25% on people who live or work there.',
+        ],
+      };
+    }
+
+    case 'DC': {
+      const taxable = Math.max(0, wages - DISTRICT_OF_COLUMBIA.standardDeduction[filing]);
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, DISTRICT_OF_COLUMBIA.brackets),
+        stateTaxLabel: 'District of Columbia income tax',
+        notes: [
+          'Washington, D.C. 2027 brackets run 4% to 10.75% after a standard deduction aligned with the federal amount ($16,600 single / $33,200 joint / $24,925 head of household). D.C. Paid Family Leave is employer-funded, so no employee deduction is included.',
+        ],
+      };
+    }
+
+    case 'HI': {
+      const taxable = Math.max(
+        0,
+        wages -
+          HAWAII.standardDeduction[filing] -
+          HAWAII.personalExemption * HAWAII.exemptionCount[filing],
+      );
+      const leaveItems: LeaveItem[] = [
+        {
+          id: 'hi-tdi',
+          label: 'Hawaii Temporary Disability Insurance (TDI)',
+          amount: Math.min(gross * HAWAII.tdiRate, HAWAII.tdiAnnualMax),
+          bucket: 'state',
+        },
+      ];
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, HAWAII.brackets[filing]),
+        stateTaxLabel: 'Hawaii income tax',
+        leaveItems,
+        stateLeave: sumLeave(leaveItems),
+        notes: [
+          'Hawaii 2027 Act 24 brackets run 1.4% to 13%, with cuts to the second and third rates and a new 13% top rate above $500,000 single / $1,000,000 joint. The standard deduction is $8,000 single / $12,000 head of household / $16,000 joint, plus a $1,144 personal exemption per exemption.',
+          'Includes the Hawaii TDI employee contribution of 0.5% of weekly wages, capped at $7.82 per week ($406.64 a year for 2027).',
+        ],
+      };
+    }
+
+    case 'ID': {
+      const taxable = Math.max(
+        0,
+        wages - IDAHO.standardDeduction[filing] - IDAHO.zeroBracket[filing],
+      );
+      return {
+        ...ZERO,
+        stateIncomeTax: taxable * IDAHO.rate,
+        stateTaxLabel: 'Idaho income tax',
+        notes: [
+          'Idaho uses a flat 5.3% rate above a zero bracket ($4,811 single / $9,622 joint) and the federal standard deduction ($16,600 single / $33,200 joint / $24,925 head of household in 2027). Idaho had not published a 2027 zero-bracket update, so the latest published amount is used.',
+        ],
+      };
+    }
+
+    case 'ME': {
+      const taxable = Math.max(
+        0,
+        wages -
+          MAINE.standardDeduction[filing] -
+          MAINE.personalExemption * MAINE.exemptionCount[filing],
+      );
+      const leaveItems: LeaveItem[] = [
+        {
+          id: 'me-pfml',
+          label: 'Maine PFML (employee share)',
+          amount: Math.min(gross, MAINE.pfmlWageBase) * MAINE.pfmlEmployeeRate,
+          bucket: 'state',
+        },
+      ];
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, MAINE.brackets[filing]),
+        stateTaxLabel: 'Maine income tax',
+        leaveItems,
+        stateLeave: sumLeave(leaveItems),
+        notes: [
+          'Maine 2027 brackets run 5.8% to 9.15%, including the 2% high-income surcharge above about $1.03 million single / $1.545 million joint or head of household. Standard deduction follows the federal amount ($16,600 single / $24,925 head of household / $33,200 joint) with a $5,450 personal exemption per person.',
+          'Includes the 0.5% Maine PFML employee contribution on wages up to $192,300.',
+        ],
+      };
+    }
+
+    case 'MN': {
+      const taxable = Math.max(0, wages - MINNESOTA.standardDeduction[filing]);
+      const leaveItems: LeaveItem[] = [
+        {
+          id: 'mn-paid-leave',
+          label: 'Minnesota Paid Leave (employee share)',
+          amount: Math.min(gross, MINNESOTA.paidLeaveWageBase) * MINNESOTA.paidLeaveRate,
+          bucket: 'state',
+        },
+      ];
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, MINNESOTA.brackets[filing]),
+        stateTaxLabel: 'Minnesota income tax',
+        leaveItems,
+        stateLeave: sumLeave(leaveItems),
+        notes: [
+          'Minnesota 2027 inflation-adjusted brackets run 5.35% to 9.85% after a $15,800 single / $23,750 head of household / $31,600 joint standard deduction. Head of household uses the single schedule as an estimate; the high-income standard deduction phase-out is not modeled.',
+          'Includes the 0.44% employee Minnesota Paid Leave premium on wages up to $192,300.',
+        ],
+      };
+    }
+
+    case 'MS': {
+      const taxable = Math.max(
+        0,
+        wages -
+          MISSISSIPPI.standardDeduction[filing] -
+          MISSISSIPPI.personalExemption * MISSISSIPPI.exemptionCount[filing],
+      );
+      return {
+        ...ZERO,
+        stateIncomeTax: Math.max(0, taxable - MISSISSIPPI.zeroBracket) * MISSISSIPPI.rate,
+        stateTaxLabel: 'Mississippi income tax',
+        notes: [
+          'Mississippi taxes 2027 income at a flat 3.75% above a $10,000 zero bracket, after a $2,300 single / $4,600 joint standard deduction and a $6,000 personal exemption per exemption ($12,000 joint). Local income taxes are not imposed.',
+        ],
+      };
+    }
+
+    case 'MO': {
+      const federalDeductionRate =
+        wages <= 25000 ? 0.35 : wages <= 50000 ? 0.25 : wages <= 100000 ? 0.15 : wages <= 125000 ? 0.05 : 0;
+      const federalDeduction = federalIncomeTax * federalDeductionRate;
+      const taxable = Math.max(
+        0,
+        wages - MISSOURI.standardDeduction[filing] - federalDeduction,
+      );
+      const localRate = clampRate(input.missouriLocalRate);
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, MISSOURI.brackets),
+        stateTaxLabel: 'Missouri income tax',
+        localTax: gross * localRate,
+        localTaxLabel: 'Missouri local earnings tax',
+        notes: [
+          'Missouri 2027 brackets run 0% to 4.7% after the federal standard deduction ($16,600 single / $24,925 head of household / $33,200 joint) and a deduction for a share of federal income tax paid (35% at AGI up to $25,000, 25% to $50,000, 15% to $100,000, 5% to $125,000, 0% above).',
+          localRate > 0
+            ? `Local earnings tax is estimated at ${(localRate * 100).toFixed(2)}% of gross wages.`
+            : 'No local earnings tax is included — Kansas City and St. Louis each levy 1% on people who live or work there.',
+        ],
+      };
+    }
+
+    case 'MT': {
+      const taxable = Math.max(0, wages - MONTANA.standardDeduction[filing]);
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, MONTANA.brackets[filing]),
+        stateTaxLabel: 'Montana income tax',
+        notes: [
+          'Montana 2027 brackets under HB 337 are 4.7% up to $65,000 single ($97,500 head of household, $130,000 joint) and 5.4% above, after the federal standard deduction.',
+        ],
+      };
+    }
+
+    case 'NE': {
+      const taxable = Math.max(0, wages - NEBRASKA.standardDeduction[filing]);
+      const grossTax = taxFromBrackets(taxable, NEBRASKA.brackets[filing]);
+      const credit = NEBRASKA.creditPerExemption * NEBRASKA.exemptionCount[filing];
+      return {
+        ...ZERO,
+        stateIncomeTax: Math.max(0, grossTax - credit),
+        stateTaxLabel: 'Nebraska income tax',
+        notes: [
+          'Nebraska 2027 rates fall to 2.46%, 3.51% and 3.99%, after a $9,100 single / $13,400 head of household / $18,200 joint standard deduction, minus a $181 personal credit per exemption ($362 joint). Head of household uses the single bracket schedule as an estimate.',
+        ],
+      };
+    }
+
+    case 'NM': {
+      const taxable = Math.max(0, wages - NEW_MEXICO.standardDeduction[filing]);
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, NEW_MEXICO.brackets[filing]),
+        stateTaxLabel: 'New Mexico income tax',
+        notes: [
+          'New Mexico 2027 brackets run 1.5% to 5.9% after the federal standard deduction. Married filing jointly and head of household use the wider schedule; the calculator does not include the state child tax credit or low-income comprehensive tax rebate.',
+        ],
+      };
+    }
+
+    case 'ND': {
+      const taxable = Math.max(0, wages - NORTH_DAKOTA.standardDeduction[filing]);
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, NORTH_DAKOTA.brackets[filing]),
+        stateTaxLabel: 'North Dakota income tax',
+        notes: [
+          'North Dakota 2027 brackets tax 0% on the first $49,575 single / $82,800 joint of taxable income, then 1.95% and 2.5% above $250,400 / $304,850. The federal standard deduction flows through ($16,600 single / $33,200 joint / $24,925 head of household).',
+        ],
+      };
+    }
+
+    case 'RI': {
+      const taxable = Math.max(
+        0,
+        wages -
+          RHODE_ISLAND.standardDeduction[filing] -
+          RHODE_ISLAND.personalExemption * RHODE_ISLAND.exemptionCount[filing],
+      );
+      const leaveItems: LeaveItem[] = [
+        {
+          id: 'ri-tdi',
+          label: 'Rhode Island TDI (employee)',
+          amount: Math.min(gross, RHODE_ISLAND.tdiWageBase) * RHODE_ISLAND.tdiRate,
+          bucket: 'state',
+        },
+      ];
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, RHODE_ISLAND.brackets),
+        stateTaxLabel: 'Rhode Island income tax',
+        leaveItems,
+        stateLeave: sumLeave(leaveItems),
+        notes: [
+          'Rhode Island 2027 brackets run 3.75% to 6.99% (including the 1% surcharge above $1 million), after a $11,550 single / $17,350 head of household / $23,150 joint standard deduction and a $5,400 personal exemption per person. Exemption and deduction phase-outs at high income are not modeled.',
+          'Includes the 1.1% Rhode Island TDI employee deduction on wages up to $100,000.',
+        ],
+      };
+    }
+
+    case 'VT': {
+      const taxable = Math.max(
+        0,
+        wages -
+          VERMONT.standardDeduction[filing] -
+          VERMONT.personalExemption * VERMONT.exemptionCount[filing],
+      );
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, VERMONT.brackets[filing]),
+        stateTaxLabel: 'Vermont income tax',
+        notes: [
+          'Vermont 2027 brackets run 3.35% to 8.75% after a $7,650 single / $15,300 joint standard deduction and a $5,400 personal exemption per person. Head of household uses the single schedule as an estimate; the optional Vermont child care contribution of up to 0.11% is not included.',
+        ],
+      };
+    }
+
+    case 'WV': {
+      const taxable = Math.max(
+        0,
+        wages - WEST_VIRGINIA.personalExemption * WEST_VIRGINIA.exemptionCount[filing],
+      );
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, WEST_VIRGINIA.brackets),
+        stateTaxLabel: 'West Virginia income tax',
+        notes: [
+          'West Virginia 2027 brackets run 2.11% to 4.58% (after the S.B. 392 rate cut), with no standard deduction and a $2,000 personal exemption per exemption ($4,000 joint). Dependent exemptions are not modeled.',
+        ],
+      };
+    }
+
+    case 'WI': {
+      const standardDeduction = Math.max(
+        0,
+        WISCONSIN.standardDeductionMax[filing] -
+          WISCONSIN.phaseRate[filing] * Math.max(0, wages - WISCONSIN.phaseStart[filing]),
+      );
+      const taxable = Math.max(
+        0,
+        wages - standardDeduction - WISCONSIN.personalExemption * WISCONSIN.exemptionCount[filing],
+      );
+      return {
+        ...ZERO,
+        stateIncomeTax: taxFromBrackets(taxable, WISCONSIN.brackets[filing]),
+        stateTaxLabel: 'Wisconsin income tax',
+        notes: [
+          'Wisconsin 2027 brackets run 3.5% to 7.65% after a phased-out standard deduction and $700 personal exemption per exemption. The standard deduction shrinks as wages rise (12% phase-out for single, married filing separately and head of household; 19.78% for joint) and is fully phased out at higher incomes.',
         ],
       };
     }

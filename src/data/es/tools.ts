@@ -1,4 +1,5 @@
 import type { FaqItem, PageSection, SourceLink } from '../types';
+import { EXTRA_ES_TOOLS } from '../extraTools';
 
 export interface EsToolData {
   slug: string;
@@ -31,6 +32,14 @@ export const ES_TOOL_NAV = [
   { path: '/es/calculadora-de-finiquito/', label: 'Finiquito', badge: 'FINIQUITO' },
   { path: '/es/calculadora-de-ahorro-hsa-fsa/', label: 'Ahorro HSA/FSA', badge: 'HSA/FSA' },
   { path: '/es/conversor-de-frecuencia-de-pago/', label: 'Frecuencia de pago', badge: 'FRECUENCIA' },
+  { path: '/es/calculadora-de-mudanza/', label: 'Mudanza y pago neto', badge: 'MUDANZA' },
+  { path: '/es/calculadora-roth-vs-401k-tradicional/', label: 'Roth vs 401(k)', badge: 'ROTH' },
+  { path: '/es/calculadora-aportacion-empleador-401k/', label: 'Aportación empleador', badge: 'MATCH' },
+  { path: '/es/comparador-oferta-w2-vs-1099/', label: 'Oferta W-2 vs 1099', badge: 'W-2/1099' },
+  { path: '/es/calculadora-impuestos-varios-estados/', label: 'Varios estados', badge: 'ESTADOS' },
+  { path: '/es/revision-de-retencion/', label: 'Revisión retención', badge: 'REVISIÓN' },
+  { path: '/es/calculadora-de-impuestos-rsu/', label: 'Impuestos RSU', badge: 'RSU' },
+  { path: '/es/calculadora-de-bono-bruto/', label: 'Bono bruto', badge: 'BRUTO' },
 ];
 
 const FEDERAL: SourceLink[] = [
@@ -1246,6 +1255,8 @@ export const ES_TOOLS: EsToolData[] = [
     ],
   },
 ];
+
+ES_TOOLS.push(...EXTRA_ES_TOOLS);
 
 export function getEsTool(slug: string): EsToolData | undefined {
   return ES_TOOLS.find((tool) => tool.slug === slug);

@@ -11,6 +11,7 @@ import {
   tennesseeEs,
 } from './states-4';
 import { indianaEs, oklahomaEs, southCarolinaEs, alabamaEs, kansasEs } from './states-5';
+import { EXTRA_ES_PAGES } from './states-6';
 
 export const ES_CALCULATOR_PAGES = [
   texasEs,
@@ -43,6 +44,7 @@ export const ES_CALCULATOR_PAGES = [
   southCarolinaEs,
   alabamaEs,
   kansasEs,
+  ...EXTRA_ES_PAGES,
 ];
 
 export const ES_HOME_PAGE = texasEs;

@@ -7,6 +7,7 @@ import { ES_CALCULATOR_PAGES } from '../data/es';
 import { ES_GUIDES } from '../data/es/guides';
 import { ES_TOOLS } from '../data/es/tools';
 import { ES_TRUST_PATHS } from '../lib/i18n';
+import { SALARY_SPECS } from '../data/salaryPages';
 
 const TRUST_PATHS = ['/about/', '/contact/', '/privacy-policy/', '/terms/', '/disclaimer/', '/updates/', '/editorial-policy/'];
 
@@ -37,6 +38,8 @@ export const GET: APIRoute = ({ site }) => {
     ...ES_GUIDES.map((guide) => ({ path: guide.path, priority: '0.7', changefreq: 'monthly' })),
     { path: '/es/herramientas/', priority: '0.7', changefreq: 'monthly' },
     ...ES_TOOLS.map((tool) => ({ path: tool.path, priority: '0.7', changefreq: 'monthly' })),
+    ...SALARY_SPECS.map((spec) => ({ path: `/after-taxes/${spec.param}/`, priority: '0.6', changefreq: 'monthly' })),
+    ...SALARY_SPECS.map((spec) => ({ path: `/es/despues-de-impuestos/${spec.esParam}/`, priority: '0.6', changefreq: 'monthly' })),
     ...ES_TRUST_PATHS.map((path) => ({ path, priority: '0.3', changefreq: 'yearly' })),
   ];
 

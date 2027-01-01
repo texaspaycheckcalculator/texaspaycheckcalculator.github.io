@@ -200,6 +200,7 @@ const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="51
 </svg>`;
 
 await sharp(Buffer.from(ICON_SVG)).resize(512, 512).png().toFile(path.join(publicDir, 'icon-512.png'));
+await sharp(Buffer.from(ICON_SVG)).resize(192, 192).png().toFile(path.join(publicDir, 'icon-192.png'));
 await sharp(Buffer.from(ICON_SVG)).resize(180, 180).png().toFile(path.join(publicDir, 'apple-touch-icon.png'));
 await sharp(Buffer.from(ICON_SVG)).resize(48, 48).png().toFile(path.join(publicDir, 'favicon-48.png'));
 
@@ -318,6 +319,63 @@ const ES_OG_PAGES = [
   { file: 'es-hsa-vs-fsa-2027.png', badge: 'GUÍA', locale: 'es', line1: 'HSA vs FSA', line2: 'en 2027', sub1: '$4,500 / $9,000 HSA y $3,500 FSA,', sub2: 'ahorro fiscal, acumulación y elegibilidad.', keep: '3x', keepLabel: 'ventaja fiscal por nómina del HSA', meta: 'Guía / HSA vs FSA' },
   { file: 'es-reembolso-o-deuda-de-impuestos.png', badge: 'GUÍA', locale: 'es', line1: '¿Reembolso', line2: 'o deuda?', sub1: 'Por qué falla la retención, safe harbor', sub2: 'y cómo ajustar los pasos 2, 3 y 4 del W-4.', keep: 'W-4', keepLabel: 'pasos para ajustar la retención 2027', meta: 'Guía / W-4' },
 ];
+
+const NEW_STATE_OG = [
+  ['arkansas-paycheck-calculator', 'AR', 'Arkansas', 'Arkansas', '81.2%', '0%-3.7% brackets, $2,470 deduction', '$29 credit and federal tax for 2027.', 'Tramos de 0% a 3.7%, deducción de $2,470', 'crédito de $29 e impuesto federal 2027.'],
+  ['delaware-paycheck-calculator', 'DE', 'Delaware', 'Delaware', '79.3%', '0%-6.6% brackets, 0.4% Paid Leave', 'and optional Wilmington wage tax.', 'Tramos de 0% a 6.6%, licencia del 0.4%', 'e impuesto local opcional de Wilmington.'],
+  ['washington-dc-paycheck-calculator', 'DC', 'Washington, D.C.', 'Washington, D.C.', '80.1%', '4%-10.75% brackets and a', 'federal-aligned standard deduction.', 'Tramos de 4% a 10.75% y deducción', 'estándar alineada con la federal.'],
+  ['hawaii-paycheck-calculator', 'HI', 'Hawaii', 'Hawái', '79.7%', 'New 2027 brackets to 13%, $8,000', 'deduction and 0.5% TDI withholding.', 'Nuevos tramos 2027 hasta 13%, deducción', 'de $8,000 y retención de TDI del 0.5%.'],
+  ['idaho-paycheck-calculator', 'ID', 'Idaho', 'Idaho', '80.7%', '5.3% flat tax above a zero bracket', 'and the federal standard deduction.', 'Tasa fija de 5.3% sobre un tramo cero', 'y la deducción estándar federal.'],
+  ['maine-paycheck-calculator', 'ME', 'Maine', 'Maine', '79.8%', '5.8%-9.15% brackets, $5,450', 'exemption and 0.5% PFML.', 'Tramos de 5.8% a 9.15%, exención de', '$5,450 y PFML del 0.5%.'],
+  ['minnesota-paycheck-calculator', 'MN', 'Minnesota', 'Minnesota', '79.5%', '5.35%-9.85% brackets and', '0.44% Minnesota Paid Leave.', 'Tramos de 5.35% a 9.85% y', 'licencia pagada del 0.44%.'],
+  ['mississippi-paycheck-calculator', 'MS', 'Mississippi', 'Misisipi', '81.5%', '3.75% flat tax above $10,000,', '$2,300 deduction and $6,000 exemption.', 'Tasa fija de 3.75% sobre $10,000,', 'deducción de $2,300 y exención de $6,000.'],
+  ['missouri-paycheck-calculator', 'MO', 'Missouri', 'Misuri', '81.1%', '0%-4.7% brackets, federal tax', 'deduction and 1% KC/St. Louis option.', 'Tramos de 0% a 4.7%, deducción federal', 'y opción local del 1% en KC/St. Louis.'],
+  ['montana-paycheck-calculator', 'MT', 'Montana', 'Montana', '80.7%', '4.7% and 5.4% brackets after', 'the federal standard deduction.', 'Tramos de 4.7% y 5.4% después de', 'la deducción estándar federal.'],
+  ['nebraska-paycheck-calculator', 'NE', 'Nebraska', 'Nebraska', '81.3%', '2.46%-3.99% brackets, $9,100', 'deduction and $181 personal credit.', 'Tramos de 2.46% a 3.99%, deducción de', '$9,100 y crédito personal de $181.'],
+  ['new-mexico-paycheck-calculator', 'NM', 'New Mexico', 'Nuevo México', '81.4%', '1.5%-5.9% brackets after the', 'federal standard deduction.', 'Tramos de 1.5% a 5.9% después de', 'la deducción estándar federal.'],
+  ['north-dakota-paycheck-calculator', 'ND', 'North Dakota', 'Dakota del Norte', '84.1%', '0% up to $49,575 single, then', '1.95% and 2.5% brackets.', '0% hasta $49,575 soltero, luego', 'tramos de 1.95% y 2.5%.'],
+  ['rhode-island-paycheck-calculator', 'RI', 'Rhode Island', 'Rhode Island', '80.3%', '3.75%-6.99% brackets, $5,400', 'exemption and 1.1% TDI.', 'Tramos de 3.75% a 6.99%, exención de', '$5,400 y TDI del 1.1%.'],
+  ['vermont-paycheck-calculator', 'VT', 'Vermont', 'Vermont', '81.5%', '3.35%-8.75% brackets, $7,650', 'deduction and $5,400 exemption.', 'Tramos de 3.35% a 8.75%, deducción de', '$7,650 y exención de $5,400.'],
+  ['west-virginia-paycheck-calculator', 'WV', 'West Virginia', 'Virginia Occidental', '81.0%', '2.11%-4.58% brackets with a', '$2,000 personal exemption.', 'Tramos de 2.11% a 4.58% con exención', 'personal de $2,000.'],
+  ['wisconsin-paycheck-calculator', 'WI', 'Wisconsin', 'Wisconsin', '80.6%', '3.5%-7.65% brackets with a', 'phased-out standard deduction.', 'Tramos de 3.5% a 7.65% con deducción', 'estándar decreciente.'],
+  ['alaska-paycheck-calculator', 'AK', 'Alaska', 'Alaska', '84.1%', 'No state income tax - federal', 'withholding and FICA only.', 'Sin impuesto estatal sobre la renta:', 'solo impuesto federal y FICA.'],
+  ['new-hampshire-paycheck-calculator', 'NH', 'New Hampshire', 'Nuevo Hampshire', '84.1%', 'No tax on wages - federal', 'withholding and FICA only.', 'Sin impuesto sobre salarios:', 'solo impuesto federal y FICA.'],
+  ['south-dakota-paycheck-calculator', 'SD', 'South Dakota', 'Dakota del Sur', '84.1%', 'No state income tax - federal', 'withholding and FICA only.', 'Sin impuesto estatal sobre la renta:', 'solo impuesto federal y FICA.'],
+  ['wyoming-paycheck-calculator', 'WY', 'Wyoming', 'Wyoming', '84.1%', 'No state income tax - federal', 'withholding and FICA only.', 'Sin impuesto estatal sobre la renta:', 'solo impuesto federal y FICA.'],
+];
+for (const [slug, badge, name, nameEs, keep, sub1, sub2, sub1Es, sub2Es] of NEW_STATE_OG) {
+  OG_PAGES.push({ file: `${slug}.png`, badge, line1: `${name} Paycheck`, line2: 'Calculator', sub1, sub2, keep, keepLabel: `of $60,000 kept in ${name} (single)`, meta: `${name} / 2027` });
+  ES_OG_PAGES.push({ file: `es-${slug}.png`, badge, locale: 'es', line1: 'Cheque de pago', line2: `de ${nameEs}`, sub1: sub1Es, sub2: sub2Es, keep, keepLabel: `de $60,000 conservado en ${nameEs}`, meta: `${nameEs} / 2027` });
+}
+
+const NEW_TOOL_OG = [
+  ['relocation-calculator', 'MOVE', 'Relocation Paycheck', 'Calculator', 'Compare take-home pay in two states', 'and the salary needed to match it.', 'Relocation', 'Calculadora de', 'mudanza', 'Compara el pago neto en dos estados', 'y el salario para igualarlo.'],
+  ['roth-vs-traditional-401k-calculator', 'ROTH', 'Roth vs Traditional', '401(k) Calculator', 'Compare after-tax retirement value', 'using current and retirement tax rates.', 'Roth vs 401(k)', 'Calculadora', 'Roth vs 401(k) tradicional', 'Compara el valor después de impuestos', 'con tus tasas actual y de retiro.'],
+  ['employer-401k-match-calculator', 'MATCH', 'Employer 401(k)', 'Match Calculator', 'See what your employer adds and', 'the match you might be missing.', 'Aportación', 'Empleador 401(k)', 'Calculadora de aportación', 'Mira cuánto agrega tu empleador', 'y lo que podrías estar perdiendo.'],
+  ['w2-vs-1099-offer-calculator', 'W-2/1099', 'W-2 vs 1099', 'Offer Calculator', 'Compare salary and contractor offers', 'after income tax and self-employment tax.', 'W-2 vs 1099', 'Comparador', 'de oferta', 'Compara ofertas de salario y contratista', 'después de impuestos y SE tax.'],
+  ['multi-state-remote-tax-calculator', 'STATES', 'Multi-State Remote', 'Tax Calculator', 'Split pay by workdays across two states', 'and estimate each state tax.', 'Varios estados', 'Trabajo remoto', 'Impuestos multiestatales', 'Reparte el pago por días en dos estados', 'y estima el impuesto de cada uno.'],
+  ['withholding-checkup-calculator', 'CHECK', 'Withholding', 'Checkup Calculator', 'Compare federal and state withholding', 'with estimated tax to see refund or owe.', 'Revisión', 'Retención', 'Revisión de retención', 'Compara la retención federal y estatal', 'con el impuesto estimado.'],
+  ['rsu-tax-calculator', 'RSU', 'RSU Tax', 'Calculator', 'Estimate net proceeds after 22%', 'supplemental withholding, FICA and state tax.', 'Impuestos RSU', 'Calculadora', 'de RSU', 'Estima el neto tras el 22%', 'suplementario, FICA e impuesto estatal.'],
+  ['bonus-gross-up-calculator', 'GROSS-UP', 'Bonus Gross-Up', 'Calculator', 'Work backward from the net bonus', 'you want to the gross bonus required.', 'Bono bruto', 'Calculadora', 'de bono bruto', 'Calcula el bruto necesario para el', 'bono neto que quieres recibir.'],
+];
+for (const [slug, badge, l1, l2, s1, s2, esL1, esL2a, esL2b, esS1, esS2] of NEW_TOOL_OG) {
+  const esFile = `es-${slug}.png`;
+  OG_PAGES.push({ file: `${slug}.png`, badge, line1: l1, line2: l2, sub1: s1, sub2: s2, keep: '2027', keepLabel: 'updated rules and worked estimate', meta: 'Tools / 2027' });
+  ES_OG_PAGES.push({ file: esFile, badge, locale: 'es', line1: esL1, line2: `${esL2a} ${esL2b}`.trim(), sub1: esS1, sub2: esS2, keep: '2027', keepLabel: 'reglas actualizadas y estimación', meta: 'Herramientas / 2027' });
+}
+
+const SALARY_OG = [
+  ['50000', '$50,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$50,000 después de impuestos', 'Todos los estados'],
+  ['60000', '$60,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$60,000 después de impuestos', 'Todos los estados'],
+  ['75000', '$75,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$75,000 después de impuestos', 'Todos los estados'],
+  ['100000', '$100,000 After Taxes', 'Every State Compared', 'Take-home pay across all 50 states', 'and D.C. for 2027.', '$100,000 después de impuestos', 'Todos los estados'],
+  ['hourly-20', '$20/Hour After Taxes', 'Every State Compared', 'Annual take-home at 40 hours a week', 'across all 50 states and D.C.', '$20/hora después de impuestos', 'Todos los estados'],
+  ['hourly-25', '$25/Hour After Taxes', 'Every State Compared', 'Annual take-home at 40 hours a week', 'across all 50 states and D.C.', '$25/hora después de impuestos', 'Todos los estados'],
+];
+for (const [slug, l1, l2, s1, s2, esL1, esL2] of SALARY_OG) {
+  OG_PAGES.push({ file: `after-taxes-${slug}.png`, badge: '2027', line1: l1, line2: l2, sub1: s1, sub2: s2, keep: '50+DC', keepLabel: 'states in one comparison table', meta: 'Salary / 2027' });
+  ES_OG_PAGES.push({ file: `es-after-taxes-${slug}.png`, badge: '2027', locale: 'es', line1: esL1, line2: esL2, sub1: 'Pago neto en los 50 estados', sub2: 'y D.C. con reglas de 2027.', keep: '50+DC', keepLabel: 'estados en una tabla comparativa', meta: 'Salario / 2027' });
+}
 
 for (const page of [...OG_PAGES, ...EXTRA_OG_PAGES, ...ES_OG_PAGES]) {
   const svg = ogSvg(page);

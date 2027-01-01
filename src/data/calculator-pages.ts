@@ -30,6 +30,7 @@ import { oklahoma } from './pages/oklahoma';
 import { southCarolina } from './pages/south-carolina';
 import { alabama } from './pages/alabama';
 import { kansas } from './pages/kansas';
+import { EXTRA_STATE_PAGES } from './extraStatePages';
 
 export const CALCULATOR_PAGES: CalculatorPageData[] = [
   texas,
@@ -63,6 +64,7 @@ export const CALCULATOR_PAGES: CalculatorPageData[] = [
   southCarolina,
   alabama,
   kansas,
+  ...EXTRA_STATE_PAGES,
 ];
 
 export const HOME_PAGE = texas;

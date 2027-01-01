@@ -106,5 +106,7 @@ export function normalizeInput(raw: Record<string, unknown>, fallback: Calculato
     indianaCountyRate: num(raw.indianaCountyRate, fallback.indianaCountyRate, 0, 3),
     kentuckyLocalRate: num(raw.kentuckyLocalRate, fallback.kentuckyLocalRate, 0, 6),
     alabamaLocalRate: num(raw.alabamaLocalRate, fallback.alabamaLocalRate, 0, 6),
+    delawareLocalRate: num(raw.delawareLocalRate, fallback.delawareLocalRate, 0, 6),
+    missouriLocalRate: num(raw.missouriLocalRate, fallback.missouriLocalRate, 0, 6),
   };
 }

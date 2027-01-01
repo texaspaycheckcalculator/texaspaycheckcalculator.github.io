@@ -1,5 +1,6 @@
 import type { FaqItem, PageSection, SourceLink } from './types';
 import { COMMON_FEDERAL_SOURCES, SOURCES } from './common';
+import { EXTRA_TOOLS } from './extraTools';
 
 export interface ToolRelatedLink {
   href: string;
@@ -1274,6 +1275,8 @@ export const TOOLS: ToolPageData[] = [
     ],
   },
 ];
+
+TOOLS.push(...EXTRA_TOOLS);
 
 export function getTool(slug: string): ToolPageData | undefined {
   return TOOLS.find((tool) => tool.slug === slug);

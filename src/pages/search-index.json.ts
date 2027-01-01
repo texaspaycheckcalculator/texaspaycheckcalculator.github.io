@@ -5,6 +5,7 @@ import { GUIDES } from '../data/guides';
 import { ES_CALCULATOR_PAGES } from '../data/es';
 import { ES_TOOLS } from '../data/es/tools';
 import { ES_GUIDES } from '../data/es/guides';
+import { SALARY_SPECS } from '../data/salaryPages';
 
 interface SearchEntry {
   t: string;
@@ -48,6 +49,26 @@ export const GET: APIRoute = () => {
   }
   for (const guide of GUIDES) {
     entries.push(entry(guide.title, guide.description, guide.path, 'en', 'guide', [guide.h1, guide.topic]));
+  }
+  for (const spec of SALARY_SPECS) {
+    entries.push(
+      entry(
+        `${spec.label} after taxes in 2027 – every state compared`,
+        `Compare take-home pay on ${spec.label} across all 50 states and D.C. for 2027.`,
+        `/after-taxes/${spec.param}/`,
+        'en',
+        'page',
+      ),
+    );
+    entries.push(
+      entry(
+        `${spec.labelEs} después de impuestos en 2027 – todos los estados`,
+        `Compara el pago neto de ${spec.labelEs} en los 50 estados y D.C. para 2027.`,
+        `/es/despues-de-impuestos/${spec.esParam}/`,
+        'es',
+        'page',
+      ),
+    );
   }
   entries.push(
     entry('All calculators, tools and guides', 'Directory of every 2027 paycheck calculator, tool and guide.', '/calculators/', 'en', 'page'),

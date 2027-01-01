@@ -1,10 +1,12 @@
 ---
 import EmbedLayout from '../../../layouts/EmbedLayout.astro';
 import EmbedWidgetEs from '../../../components/embed/EmbedWidgetEs.tsx';
+import EmbedCustomizer from '../../../components/embed/EmbedCustomizer.tsx';
 import { SITE } from '../../../data/site';
+import { ES_CALCULATORS } from '../../../lib/i18n';
 
 const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
-const iframeCode = `<iframe src="${siteBase}/es/embed/" title="Calculadora de cheque de pago 2027 — The Paycheck Desk" width="100%" height="470" style="border:0;max-width:660px" loading="lazy"></iframe>`;
+const gallery = ES_CALCULATORS;
 ---
 
 <EmbedLayout
@@ -28,14 +30,22 @@ const iframeCode = `<iframe src="${siteBase}/es/embed/" title="Calculadora de ch
     </div>
 
     <div class="embed-help">
-      <h2>Código para incrustar</h2>
-      <pre><code>{iframeCode}</code></pre>
+      <h2>Personaliza y copia el código para incrustar</h2>
+      <EmbedCustomizer client:load locale="es" siteBase={siteBase} />
       <ul>
         <li>El iframe es adaptable hasta 660 px de ancho; una altura de 470 px ajusta el diseño predeterminado.</li>
+        <li>Elige un estado predeterminado, idioma y ancho: el código se actualiza automáticamente, y <code>?state=CA</code> preselecciona el estado.</li>
         <li>Los enlaces dentro del widget abren la calculadora completa del estado seleccionado en una pestaña nueva.</li>
         <li>El widget no carga scripts de rastreo y ningún dato de salario sale del navegador.</li>
         <li>Conserva el enlace de atribución a {siteBase.replace(/^https?:\/\//, '')}.</li>
       </ul>
+      <h2>Galería de widgets por estado</h2>
+      <p>Abre una vista previa con cualquier estado o ciudad preseleccionado y luego copia el código para tu sitio.</p>
+      <div class="embed-gallery">
+        {gallery.map((item) => (
+          <a href={`/es/embed/?state=${item.stateKey}`}>{item.navLabel}</a>
+        ))}
+      </div>
       <p>
         ¿Prefieres un enlace normal? Usa la <a href="/es/">calculadora de cheque de pago de Texas</a> o
         <a href="/es/guias/">explora las guías en español</a>.
@@ -136,6 +146,23 @@ const iframeCode = `<iframe src="${siteBase}/es/embed/" title="Calculadora de ch
     font-weight: 600;
     text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
+  }
+
+  .embed-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 0 16px;
+  }
+
+  .embed-gallery a {
+    padding: 6px 10px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-decoration: none;
   }
 
   :global(html.is-framed) .embed-page {

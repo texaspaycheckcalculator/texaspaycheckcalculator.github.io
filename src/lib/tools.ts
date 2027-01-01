@@ -767,3 +767,437 @@ export function calculate401kImpact(input: K401Input): K401Result {
     capApplied: salary * (percent / 100) > FEDERAL.roth401kLimit + 0.005,
   };
 }
+
+/* ------------------------------------------------------------------ */
+/* Relocation / state comparison                                       */
+/* ------------------------------------------------------------------ */
+
+export interface RelocationInput {
+  salary: number;
+  fromState: StateKey;
+  toState: StateKey;
+  filingStatus: FilingStatus;
+  payFrequency: PayFrequency;
+}
+
+export interface RelocationResult {
+  salary: number;
+  atFrom: PaycheckResult;
+  atTo: PaycheckResult;
+  fromStateLocal: number;
+  toStateLocal: number;
+  yearlyDifference: number;
+  perPaycheckDifference: number;
+  equivalentSalaryInTo: number;
+  equivalentSalaryInFrom: number;
+}
+
+function stateLocalOfResult(r: PaycheckResult): number {
+  return r.stateIncomeTax + r.localTax + r.stateLeave;
+}
+
+function grossForTargetNet(
+  state: StateKey,
+  filingStatus: FilingStatus,
+  payFrequency: PayFrequency,
+  targetNet: number,
+  start: number,
+): number {
+  const base = { ...createDefaultInput(state), filingStatus, payFrequency };
+  let lo = 0;
+  let hi = Math.max(10000, start * 2, targetNet * 2);
+  for (let i = 0; i < 30; i += 1) {
+    if (calculatePaycheck({ ...base, annualSalary: hi }).netAnnual >= targetNet) break;
+    hi *= 2;
+    if (hi > 100000000) break;
+  }
+  for (let i = 0; i < 40; i += 1) {
+    const mid = (lo + hi) / 2;
+    if (calculatePaycheck({ ...base, annualSalary: mid }).netAnnual >= targetNet) hi = mid;
+    else lo = mid;
+  }
+  return round2(hi);
+}
+
+export function calculateRelocation(input: RelocationInput): RelocationResult {
+  const salary = safe(input.salary);
+  const atFrom = calculatePaycheck({
+    ...createDefaultInput(input.fromState),
+    annualSalary: salary,
+    filingStatus: input.filingStatus,
+    payFrequency: input.payFrequency,
+  });
+  const atTo = calculatePaycheck({
+    ...createDefaultInput(input.toState),
+    annualSalary: salary,
+    filingStatus: input.filingStatus,
+    payFrequency: input.payFrequency,
+  });
+  const equivalentSalaryInTo = grossForTargetNet(
+    input.toState,
+    input.filingStatus,
+    input.payFrequency,
+    atFrom.netAnnual,
+    salary,
+  );
+  const equivalentSalaryInFrom = grossForTargetNet(
+    input.fromState,
+    input.filingStatus,
+    input.payFrequency,
+    atTo.netAnnual,
+    salary,
+  );
+  return {
+    salary: round2(salary),
+    atFrom,
+    atTo,
+    fromStateLocal: round2(stateLocalOfResult(atFrom)),
+    toStateLocal: round2(stateLocalOfResult(atTo)),
+    yearlyDifference: round2(atTo.netAnnual - atFrom.netAnnual),
+    perPaycheckDifference: round2(atTo.netPerPeriod - atFrom.netPerPeriod),
+    equivalentSalaryInTo,
+    equivalentSalaryInFrom,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Scenario tools: Roth vs traditional, match, W-2 vs 1099, remote,   */
+/* withholding checkup, RSU and bonus gross-up                         */
+/* ------------------------------------------------------------------ */
+
+export interface RothVsTraditionalInput {
+  annualContribution: number;
+  currentTaxRatePercent: number;
+  retirementTaxRatePercent: number;
+  years: number;
+  annualReturnPercent: number;
+}
+
+export interface RothVsTraditionalResult {
+  annualContribution: number;
+  futureValue: number;
+  traditionalAfterTax: number;
+  rothAfterTax: number;
+  difference: number;
+  rothWins: boolean;
+}
+
+export function calculateRothVsTraditional(input: RothVsTraditionalInput): RothVsTraditionalResult {
+  const contribution = safe(input.annualContribution);
+  const years = Math.max(0, Math.min(60, safe(input.years)));
+  const rate = Math.min(0.2, Math.max(0, safe(input.annualReturnPercent) / 100));
+  const currentTax = Math.max(0, Math.min(1, safe(input.currentTaxRatePercent) / 100));
+  const retirementTax = Math.max(0, Math.min(1, safe(input.retirementTaxRatePercent) / 100));
+  const factor = rate === 0 ? years : (Math.pow(1 + rate, years) - 1) / rate;
+  const futureValue = contribution * factor;
+  const traditionalAfterTax = futureValue * (1 - retirementTax);
+  const rothAfterTax = futureValue * (1 - currentTax);
+  const difference = rothAfterTax - traditionalAfterTax;
+  return {
+    annualContribution: round2(contribution),
+    futureValue: round2(futureValue),
+    traditionalAfterTax: round2(traditionalAfterTax),
+    rothAfterTax: round2(rothAfterTax),
+    difference: round2(difference),
+    rothWins: difference > 0,
+  };
+}
+
+export interface EmployerMatchInput {
+  salary: number;
+  employeePercent: number;
+  employerMatchPercent: number;
+  matchLimitPercent: number;
+}
+
+export interface EmployerMatchResult {
+  salary: number;
+  employeeContribution: number;
+  employerMatch: number;
+  totalContribution: number;
+  maximumMatch: number;
+  missedMatch: number;
+  maxEmployeePercent: number;
+}
+
+export function calculateEmployerMatch(input: EmployerMatchInput): EmployerMatchResult {
+  const salary = safe(input.salary);
+  const employeePercent = Math.min(100, safe(input.employeePercent));
+  const matchPercent = Math.min(200, safe(input.employerMatchPercent)) / 100;
+  const limitPercent = Math.min(100, safe(input.matchLimitPercent));
+  const employeeContribution = salary * (employeePercent / 100);
+  const matchLimit = salary * (limitPercent / 100);
+  const maximumMatch = matchLimit * matchPercent;
+  const employerMatch = Math.min(employeeContribution, matchLimit) * matchPercent;
+  return {
+    salary: round2(salary),
+    employeeContribution: round2(employeeContribution),
+    employerMatch: round2(employerMatch),
+    totalContribution: round2(employeeContribution + employerMatch),
+    maximumMatch: round2(maximumMatch),
+    missedMatch: round2(Math.max(0, maximumMatch - employerMatch)),
+    maxEmployeePercent: round2(limitPercent),
+  };
+}
+
+export interface W2Vs1099Input {
+  w2Salary: number;
+  contractorIncome: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  payFrequency: PayFrequency;
+}
+
+export interface W2Vs1099Result {
+  w2Net: number;
+  w2Tax: number;
+  contractorNet: number;
+  contractorTax: number;
+  difference: number;
+  w2Better: boolean;
+  contractorTotal: number;
+}
+
+export function compareW2Vs1099(input: W2Vs1099Input): W2Vs1099Result {
+  const w2Salary = safe(input.w2Salary);
+  const contractorIncome = safe(input.contractorIncome);
+  const w2 = calculatePaycheck({
+    ...createDefaultInput(input.state),
+    annualSalary: w2Salary,
+    filingStatus: input.filingStatus,
+    payFrequency: input.payFrequency,
+  });
+  const contractor = calculateSelfEmployment({
+    netProfit: contractorIncome,
+    otherWages: 0,
+    state: input.state,
+    filingStatus: input.filingStatus,
+  });
+  const difference = round2(contractor.afterTaxProfit - w2.netAnnual);
+  return {
+    w2Net: w2.netAnnual,
+    w2Tax: w2.totalTaxes,
+    contractorNet: contractor.afterTaxProfit,
+    contractorTax: contractor.totalTax,
+    difference,
+    w2Better: difference < 0,
+    contractorTotal: round2(contractorIncome),
+  };
+}
+
+export interface MultiStateInput {
+  salary: number;
+  stateA: StateKey;
+  daysA: number;
+  stateB: StateKey;
+  daysB: number;
+  filingStatus: FilingStatus;
+  payFrequency: PayFrequency;
+}
+
+export interface MultiStateResult {
+  salary: number;
+  wageA: number;
+  wageB: number;
+  taxA: number;
+  taxB: number;
+  stateLocalTotal: number;
+  federalAndFica: number;
+  netAnnual: number;
+  netPerPeriod: number;
+  totalDays: number;
+}
+
+export function calculateMultiState(input: MultiStateInput): MultiStateResult {
+  const salary = safe(input.salary);
+  const daysA = safe(input.daysA);
+  const daysB = safe(input.daysB);
+  const totalDays = daysA + daysB;
+  if (totalDays <= 0) {
+    return {
+      salary: round2(salary),
+      wageA: 0,
+      wageB: 0,
+      taxA: 0,
+      taxB: 0,
+      stateLocalTotal: 0,
+      federalAndFica: calculatePaycheck({
+        ...createDefaultInput('TX'),
+        annualSalary: salary,
+        filingStatus: input.filingStatus,
+        payFrequency: input.payFrequency,
+      }).totalTaxes,
+      netAnnual: salary,
+      netPerPeriod: round2(salary / PERIODS_PER_YEAR[input.payFrequency]),
+      totalDays: 0,
+    };
+  }
+  const wageA = salary * (daysA / totalDays);
+  const wageB = salary * (daysB / totalDays);
+  const resA = calculatePaycheck({
+    ...createDefaultInput(input.stateA),
+    annualSalary: wageA,
+    filingStatus: input.filingStatus,
+    payFrequency: input.payFrequency,
+  });
+  const resB = calculatePaycheck({
+    ...createDefaultInput(input.stateB),
+    annualSalary: wageB,
+    filingStatus: input.filingStatus,
+    payFrequency: input.payFrequency,
+  });
+  const baseFed = calculatePaycheck({
+    ...createDefaultInput('TX'),
+    annualSalary: salary,
+    filingStatus: input.filingStatus,
+    payFrequency: input.payFrequency,
+  });
+  const taxA = stateLocalOfResult(resA);
+  const taxB = stateLocalOfResult(resB);
+  const stateLocalTotal = taxA + taxB;
+  const federalAndFica = baseFed.totalTaxes;
+  const netAnnual = Math.max(0, salary - federalAndFica - stateLocalTotal);
+  return {
+    salary: round2(salary),
+    wageA: round2(wageA),
+    wageB: round2(wageB),
+    taxA: round2(taxA),
+    taxB: round2(taxB),
+    stateLocalTotal: round2(stateLocalTotal),
+    federalAndFica: round2(federalAndFica),
+    netAnnual: round2(netAnnual),
+    netPerPeriod: round2(netAnnual / PERIODS_PER_YEAR[input.payFrequency]),
+    totalDays: round2(totalDays),
+  };
+}
+
+export interface WithholdingCheckupInput {
+  salary: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  payFrequency: PayFrequency;
+  federalPerCheck: number;
+  statePerCheck: number;
+}
+
+export interface WithholdingCheckupResult {
+  periods: number;
+  expectedFederal: number;
+  withheldFederal: number;
+  federalDifference: number;
+  expectedStateLocal: number;
+  withheldState: number;
+  stateDifference: number;
+  totalDifference: number;
+  result: PaycheckResult;
+}
+
+export function checkWithholding(input: WithholdingCheckupInput): WithholdingCheckupResult {
+  const periods = PERIODS_PER_YEAR[input.payFrequency];
+  const result = calculatePaycheck({
+    ...createDefaultInput(input.state),
+    annualSalary: safe(input.salary),
+    filingStatus: input.filingStatus,
+    payFrequency: input.payFrequency,
+  });
+  const expectedFederal = result.federalIncomeTax;
+  const expectedStateLocal = stateLocalOfResult(result);
+  const withheldFederal = safe(input.federalPerCheck) * periods;
+  const withheldState = safe(input.statePerCheck) * periods;
+  const federalDifference = withheldFederal - expectedFederal;
+  const stateDifference = withheldState - expectedStateLocal;
+  return {
+    periods,
+    expectedFederal: round2(expectedFederal),
+    withheldFederal: round2(withheldFederal),
+    federalDifference: round2(federalDifference),
+    expectedStateLocal: round2(expectedStateLocal),
+    withheldState: round2(withheldState),
+    stateDifference: round2(stateDifference),
+    totalDifference: round2(federalDifference + stateDifference),
+    result,
+  };
+}
+
+export interface RsuInput {
+  vestValue: number;
+  ytdWages: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  nyResidency?: NyResidency;
+}
+
+export function calculateRsu(input: RsuInput): BonusResult {
+  return calculateBonus({
+    bonus: input.vestValue,
+    ytdWages: input.ytdWages,
+    state: input.state,
+    filingStatus: input.filingStatus,
+    nyResidency: input.nyResidency,
+  });
+}
+
+export interface BonusGrossUpInput {
+  desiredNet: number;
+  ytdWages: number;
+  state: StateKey;
+  filingStatus: FilingStatus;
+  nyResidency?: NyResidency;
+}
+
+export interface BonusGrossUpResult {
+  desiredNet: number;
+  grossBonus: number;
+  federal: number;
+  fica: number;
+  stateLocal: number;
+  totalTaxes: number;
+  net: number;
+}
+
+export function calculateBonusGrossUp(input: BonusGrossUpInput): BonusGrossUpResult {
+  const desiredNet = safe(input.desiredNet);
+  let lo = desiredNet;
+  let hi = Math.max(desiredNet * 2, desiredNet + 1000);
+  for (let i = 0; i < 12; i += 1) {
+    const net = calculateBonus({
+      bonus: hi,
+      ytdWages: input.ytdWages,
+      state: input.state,
+      filingStatus: input.filingStatus,
+      nyResidency: input.nyResidency,
+    }).net;
+    if (net >= desiredNet) break;
+    hi *= 2;
+    if (hi > 100000000) break;
+  }
+  for (let i = 0; i < 40; i += 1) {
+    const mid = (lo + hi) / 2;
+    const net = calculateBonus({
+      bonus: mid,
+      ytdWages: input.ytdWages,
+      state: input.state,
+      filingStatus: input.filingStatus,
+      nyResidency: input.nyResidency,
+    }).net;
+    if (net >= desiredNet) hi = mid;
+    else lo = mid;
+  }
+  const grossBonus = round2(hi);
+  const final = calculateBonus({
+    bonus: grossBonus,
+    ytdWages: input.ytdWages,
+    state: input.state,
+    filingStatus: input.filingStatus,
+    nyResidency: input.nyResidency,
+  });
+  return {
+    desiredNet: round2(desiredNet),
+    grossBonus,
+    federal: final.federal,
+    fica: final.fica,
+    stateLocal: final.stateLocal,
+    totalTaxes: final.totalTaxes,
+    net: final.net,
+  };
+}

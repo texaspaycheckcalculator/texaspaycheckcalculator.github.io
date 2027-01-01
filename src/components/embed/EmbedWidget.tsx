@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { createDefaultInput } from '../../lib/defaults';
 import { money, money0, percent } from '../../lib/format';
 import { STATE_PATHS } from '../../lib/statePaths';
@@ -27,6 +27,14 @@ function toNumber(event: Event): number {
 
 export default function EmbedWidget() {
   const [state, setState] = useState<StateKey>('TX');
+  useEffect(() => {
+    try {
+      const param = new URLSearchParams(window.location.search).get('state');
+      if (param && STATES.some((option) => option.value === param)) setState(param as StateKey);
+    } catch {
+      /* ignore */
+    }
+  }, []);
   const [salary, setSalary] = useState(60000);
   const [filing, setFiling] = useState<FilingStatus>('single');
   const [frequency, setFrequency] = useState<PayFrequency>('biweekly');

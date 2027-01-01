@@ -13,6 +13,14 @@ import {
   convertPayFrequency,
   hourlyToSalary,
   targetGrossForNet,
+  calculateRelocation,
+  calculateRothVsTraditional,
+  calculateEmployerMatch,
+  compareW2Vs1099,
+  calculateMultiState,
+  checkWithholding,
+  calculateRsu,
+  calculateBonusGrossUp,
 } from '../src/lib/tools';
 
 describe('bonus calculator', () => {
@@ -260,6 +268,212 @@ describe('pay frequency converter', () => {
     const monthly = r.rows.find((row) => row.frequency === 'monthly');
     expect(monthly?.grossPerPeriod).toBe(5000);
     expect(monthly?.netPerPeriod).toBe(4204.83);
+  });
+});
+
+describe('relocation calculator', () => {
+  it('compares take-home from California to Texas and solves for equivalent salary', () => {
+    const r = calculateRelocation({
+      salary: 80000,
+      fromState: 'CA',
+      toState: 'TX',
+      filingStatus: 'single',
+      payFrequency: 'biweekly',
+    });
+    expect(r.atFrom.netAnnual).toBe(61205.38);
+    expect(r.atTo.netAnnual).toBe(65390.5);
+    expect(r.fromStateLocal).toBe(4185.12);
+    expect(r.toStateLocal).toBe(0);
+    expect(r.yearlyDifference).toBe(4185.12);
+    expect(r.perPaycheckDifference).toBe(160.97);
+    expect(r.equivalentSalaryInTo).toBe(74051);
+  });
+
+  it('returns no difference when moving between two no-tax states', () => {
+    const r = calculateRelocation({
+      salary: 90000,
+      fromState: 'TX',
+      toState: 'FL',
+      filingStatus: 'single',
+      payFrequency: 'biweekly',
+    });
+    expect(r.yearlyDifference).toBe(0);
+    expect(r.equivalentSalaryInTo).toBe(90000);
+  });
+});
+
+describe('Roth vs traditional 401(k)', () => {
+  it('values traditional higher when the retirement rate is below the current rate', () => {
+    const r = calculateRothVsTraditional({
+      annualContribution: 10000,
+      currentTaxRatePercent: 24,
+      retirementTaxRatePercent: 15,
+      years: 25,
+      annualReturnPercent: 7,
+    });
+    expect(r.futureValue).toBe(632490.38);
+    expect(r.traditionalAfterTax).toBe(537616.82);
+    expect(r.rothAfterTax).toBe(480692.69);
+    expect(r.difference).toBe(-56924.13);
+    expect(r.rothWins).toBe(false);
+  });
+
+  it('prefers Roth when retirement rates are higher and handles zero returns', () => {
+    const higher = calculateRothVsTraditional({
+      annualContribution: 5000,
+      currentTaxRatePercent: 12,
+      retirementTaxRatePercent: 22,
+      years: 20,
+      annualReturnPercent: 5,
+    });
+    expect(higher.rothWins).toBe(true);
+    const flat = calculateRothVsTraditional({
+      annualContribution: 1000,
+      currentTaxRatePercent: 10,
+      retirementTaxRatePercent: 10,
+      years: 10,
+      annualReturnPercent: 0,
+    });
+    expect(flat.futureValue).toBe(10000);
+    expect(flat.difference).toBe(0);
+  });
+});
+
+describe('employer 401(k) match', () => {
+  it('calculates match, maximum and missed match', () => {
+    const r = calculateEmployerMatch({
+      salary: 80000,
+      employeePercent: 5,
+      employerMatchPercent: 50,
+      matchLimitPercent: 6,
+    });
+    expect(r.employeeContribution).toBe(4000);
+    expect(r.employerMatch).toBe(2000);
+    expect(r.totalContribution).toBe(6000);
+    expect(r.maximumMatch).toBe(2400);
+    expect(r.missedMatch).toBe(400);
+    expect(r.maxEmployeePercent).toBe(6);
+  });
+});
+
+describe('W-2 vs 1099 offer', () => {
+  it('compares after-tax cash including self-employment tax', () => {
+    const r = compareW2Vs1099({
+      w2Salary: 100000,
+      contractorIncome: 110000,
+      state: 'TX',
+      filingStatus: 'single',
+      payFrequency: 'biweekly',
+    });
+    expect(r.w2Net).toBe(79460.5);
+    expect(r.w2Tax).toBe(20539.5);
+    expect(r.contractorNet).toBe(81065.17);
+    expect(r.contractorTax).toBe(28934.83);
+    expect(r.difference).toBe(1604.67);
+    expect(r.w2Better).toBe(false);
+  });
+});
+
+describe('multi-state remote worker', () => {
+  it('allocates wages by workdays and taxes each state', () => {
+    const r = calculateMultiState({
+      salary: 100000,
+      stateA: 'CA',
+      daysA: 3,
+      stateB: 'TX',
+      daysB: 2,
+      filingStatus: 'single',
+      payFrequency: 'biweekly',
+    });
+    expect(r.wageA).toBe(60000);
+    expect(r.wageB).toBe(40000);
+    expect(r.taxA).toBe(2413.08);
+    expect(r.taxB).toBe(0);
+    expect(r.stateLocalTotal).toBe(2413.08);
+    expect(r.federalAndFica).toBe(20539.5);
+    expect(r.netAnnual).toBe(77047.42);
+    expect(r.totalDays).toBe(5);
+  });
+
+  it('handles zero workdays without dividing by zero', () => {
+    const r = calculateMultiState({
+      salary: 100000,
+      stateA: 'CA',
+      daysA: 0,
+      stateB: 'TX',
+      daysB: 0,
+      filingStatus: 'single',
+      payFrequency: 'biweekly',
+    });
+    expect(r.stateLocalTotal).toBe(0);
+    expect(r.wageA).toBe(0);
+  });
+});
+
+describe('withholding checkup', () => {
+  it('estimates refund when withholding exceeds expected tax', () => {
+    const r = checkWithholding({
+      salary: 75000,
+      state: 'TX',
+      filingStatus: 'single',
+      payFrequency: 'biweekly',
+      federalPerCheck: 500,
+      statePerCheck: 0,
+    });
+    expect(r.periods).toBe(26);
+    expect(r.expectedFederal).toBe(7389.5);
+    expect(r.withheldFederal).toBe(13000);
+    expect(r.federalDifference).toBe(5610.5);
+    expect(r.totalDifference).toBe(5610.5);
+  });
+
+  it('reports amount owed when withholding is below expected tax', () => {
+    const r = checkWithholding({
+      salary: 75000,
+      state: 'TX',
+      filingStatus: 'single',
+      payFrequency: 'biweekly',
+      federalPerCheck: 100,
+      statePerCheck: 0,
+    });
+    expect(r.totalDifference).toBeLessThan(0);
+  });
+});
+
+describe('RSU tax', () => {
+  it('withholds 22% federal plus FICA on a $20,000 vest', () => {
+    const r = calculateRsu({ vestValue: 20000, ytdWages: 100000, state: 'TX', filingStatus: 'single' });
+    expect(r.federal).toBe(4400);
+    expect(r.socialSecurity).toBe(1240);
+    expect(r.medicare).toBe(290);
+    expect(r.fica).toBe(1530);
+    expect(r.totalTaxes).toBe(5930);
+    expect(r.net).toBe(14070);
+    expect(r.keepRate).toBeCloseTo(0.7035, 4);
+  });
+
+  it('respects the Social Security wage base for high earners', () => {
+    const r = calculateRsu({ vestValue: 20000, ytdWages: 190000, state: 'TX', filingStatus: 'single' });
+    expect(r.socialSecurity).toBeLessThan(1240);
+  });
+});
+
+describe('bonus gross-up', () => {
+  it('finds the gross bonus that nets $5,000 in Texas', () => {
+    const r = calculateBonusGrossUp({ desiredNet: 5000, ytdWages: 60000, state: 'TX', filingStatus: 'single' });
+    expect(r.grossBonus).toBe(7107.31);
+    expect(r.federal).toBe(1563.61);
+    expect(r.fica).toBe(543.71);
+    expect(r.totalTaxes).toBe(2107.32);
+    expect(r.net).toBeCloseTo(5000, 1);
+    expect(r.net).toBe(r.grossBonus - r.totalTaxes);
+  });
+
+  it('grosses up more in a state with income tax', () => {
+    const ny = calculateBonusGrossUp({ desiredNet: 5000, ytdWages: 60000, state: 'NYC', filingStatus: 'single' });
+    const tx = calculateBonusGrossUp({ desiredNet: 5000, ytdWages: 60000, state: 'TX', filingStatus: 'single' });
+    expect(ny.grossBonus).toBeGreaterThan(tx.grossBonus);
+    expect(ny.net).toBeCloseTo(5000, 1);
   });
 });
 

@@ -1,10 +1,11 @@
 ---
 import EmbedLayout from '../../layouts/EmbedLayout.astro';
 import EmbedWidget from '../../components/embed/EmbedWidget.tsx';
-import { SITE } from '../../data/site';
+import EmbedCustomizer from '../../components/embed/EmbedCustomizer.tsx';
+import { CALCULATORS, SITE } from '../../data/site';
 
 const siteBase = (Astro.site ?? new URL(SITE.url)).href.replace(/\/$/, '');
-const iframeCode = `<iframe src="${siteBase}/embed/" title="2027 Paycheck Calculator — The Paycheck Desk" width="100%" height="470" style="border:0;max-width:660px" loading="lazy"></iframe>`;
+const gallery = CALCULATORS.filter((item) => item.stateKey !== 'OTHER');
 ---
 
 <EmbedLayout
@@ -27,14 +28,22 @@ const iframeCode = `<iframe src="${siteBase}/embed/" title="2027 Paycheck Calcul
     </div>
 
     <div class="embed-help">
-      <h2>Copy the embed code</h2>
-      <pre><code>{iframeCode}</code></pre>
+      <h2>Customize and copy the embed code</h2>
+      <EmbedCustomizer client:load locale="en" siteBase={siteBase} />
       <ul>
         <li>The iframe is responsive up to 660px wide; height 470px fits the default layout.</li>
+        <li>Choose a default state, language and width — the code updates automatically, and <code>?state=CA</code> preselects the state.</li>
         <li>Links inside the widget open the full calculator for the selected state in a new tab.</li>
         <li>No tracking scripts are loaded inside the embed, and no salary data leaves the browser.</li>
         <li>Please keep the attribution link back to {siteBase.replace(/^https?:\/\//, '')}.</li>
       </ul>
+      <h2>Per-state embed gallery</h2>
+      <p>Open a preview with any state or city preselected, then copy the code for your site.</p>
+      <div class="embed-gallery">
+        {gallery.map((item) => (
+          <a href={`/embed/?state=${item.stateKey}`}>{item.navLabel}</a>
+        ))}
+      </div>
       <p>
         Prefer a plain link? Use the <a href="/">Texas paycheck calculator</a> or
         <a href="/guides/">browse the 2027 paycheck guides</a>.
@@ -135,6 +144,23 @@ const iframeCode = `<iframe src="${siteBase}/embed/" title="2027 Paycheck Calcul
     font-weight: 600;
     text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
+  }
+
+  .embed-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 0 16px;
+  }
+
+  .embed-gallery a {
+    padding: 6px 10px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-decoration: none;
   }
 
   :global(html.is-framed) .embed-page {

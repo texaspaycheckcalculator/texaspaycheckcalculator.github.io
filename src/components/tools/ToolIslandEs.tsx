@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import './tools.css';
+import ScenarioTool from './ScenarioTool';
 import { trackEvent } from '../../lib/track';
 import { money, money0, percent } from '../../lib/format';
 import {
@@ -1022,6 +1023,16 @@ export default function ToolIslandEs({ tool }: Props) {
       break;
     case 'pay-frequency-converter':
       content = <PayFrequencyToolEs />;
+      break;
+    case 'relocation-calculator':
+    case 'roth-vs-traditional-401k-calculator':
+    case 'employer-401k-match-calculator':
+    case 'w2-vs-1099-offer-calculator':
+    case 'multi-state-remote-tax-calculator':
+    case 'withholding-checkup-calculator':
+    case 'rsu-tax-calculator':
+    case 'bonus-gross-up-calculator':
+      content = <ScenarioTool slug={tool} locale="es" />;
       break;
     default:
       return null;

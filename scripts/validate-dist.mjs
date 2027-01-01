@@ -42,7 +42,13 @@ const REQUIRED = [
   'llms.txt',
   'llms-full.txt',
   'favicon.svg',
+  'icon-192.png',
   'icon-512.png',
+  'apple-touch-icon.png',
+  'manifest.webmanifest',
+  'sw.js',
+  'offline.html',
+  'es/offline.html',
   'og/default.png',
   'embed/index.html',
 ];
@@ -93,6 +99,8 @@ for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
   const isEmbed = relative.startsWith('embed/') || relative.startsWith('es/embed/');
   const is404 = relative === '404.html';
+  const isOffline = relative === 'offline.html' || relative === 'es/offline.html';
+  if (isOffline) continue;
 
   if (!/<title>[^<]{5,}<\/title>/.test(html)) fail(`${relative}: missing or empty <title>`);
   if (!/<meta name="description" content="[^"]{20,}"/.test(html)) fail(`${relative}: missing meta description`);
@@ -252,6 +260,45 @@ const EXPECTED_ROUTES = [
   '1099-tax-calculator/index.html',
   'employer-payroll-tax-calculator/index.html',
   '401k-calculator/index.html',
+  'arkansas-paycheck-calculator/index.html',
+  'delaware-paycheck-calculator/index.html',
+  'washington-dc-paycheck-calculator/index.html',
+  'hawaii-paycheck-calculator/index.html',
+  'idaho-paycheck-calculator/index.html',
+  'maine-paycheck-calculator/index.html',
+  'minnesota-paycheck-calculator/index.html',
+  'mississippi-paycheck-calculator/index.html',
+  'missouri-paycheck-calculator/index.html',
+  'montana-paycheck-calculator/index.html',
+  'nebraska-paycheck-calculator/index.html',
+  'new-mexico-paycheck-calculator/index.html',
+  'north-dakota-paycheck-calculator/index.html',
+  'rhode-island-paycheck-calculator/index.html',
+  'vermont-paycheck-calculator/index.html',
+  'west-virginia-paycheck-calculator/index.html',
+  'wisconsin-paycheck-calculator/index.html',
+  'alaska-paycheck-calculator/index.html',
+  'new-hampshire-paycheck-calculator/index.html',
+  'south-dakota-paycheck-calculator/index.html',
+  'wyoming-paycheck-calculator/index.html',
+  'es/calculadora-de-cheque-wyoming/index.html',
+  'relocation-calculator/index.html',
+  'roth-vs-traditional-401k-calculator/index.html',
+  'employer-401k-match-calculator/index.html',
+  'w2-vs-1099-offer-calculator/index.html',
+  'multi-state-remote-tax-calculator/index.html',
+  'withholding-checkup-calculator/index.html',
+  'rsu-tax-calculator/index.html',
+  'bonus-gross-up-calculator/index.html',
+  'es/calculadora-de-mudanza/index.html',
+  'after-taxes/50000/index.html',
+  'after-taxes/60000/index.html',
+  'after-taxes/75000/index.html',
+  'after-taxes/100000/index.html',
+  'after-taxes/hourly-20/index.html',
+  'after-taxes/hourly-25/index.html',
+  'es/despues-de-impuestos/50000/index.html',
+  'es/despues-de-impuestos/hora-25/index.html',
   'guides/index.html',
   'guides/what-is-fica-on-my-paycheck/index.html',
   'guides/texas-vs-florida-vs-nyc-paycheck-comparison/index.html',
@@ -261,7 +308,7 @@ for (const route of EXPECTED_ROUTES) {
 }
 
 // Sitemap count sanity
-if (sitemapPaths.size < 136) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
+if (sitemapPaths.size < 200) warnings.push(`Sitemap has ${sitemapPaths.size} URLs - update validate-dist if intentional`);
 
 // hreflang pairs: English home and Spanish home must point at each other, and Spanish pages must declare es-US
 const hreflangChecks = [
@@ -309,6 +356,14 @@ const hreflangChecks = [
   ['alabama-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-alabama/'],
   ['kansas-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-kansas/'],
   ['es/calculadora-de-cheque-kansas/index.html', 'en-US', '/kansas-paycheck-calculator/'],
+  ['arkansas-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-arkansas/'],
+  ['es/calculadora-de-cheque-wyoming/index.html', 'en-US', '/wyoming-paycheck-calculator/'],
+  ['relocation-calculator/index.html', 'es-US', '/es/calculadora-de-mudanza/'],
+  ['es/calculadora-de-mudanza/index.html', 'en-US', '/relocation-calculator/'],
+  ['bonus-gross-up-calculator/index.html', 'es-US', '/es/calculadora-de-bono-bruto/'],
+  ['rsu-tax-calculator/index.html', 'es-US', '/es/calculadora-de-impuestos-rsu/'],
+  ['after-taxes/60000/index.html', 'es-US', '/es/despues-de-impuestos/60000/'],
+  ['es/despues-de-impuestos/hora-20/index.html', 'en-US', '/after-taxes/hourly-20/'],
 ];
 for (const [file, hreflang, expectedPath] of hreflangChecks) {
   const full = path.join(DIST, file);

@@ -1,0 +1,15 @@
+---
+import SalaryLanding from '../../components/SalaryLanding.astro';
+import { SALARY_SPECS } from '../../data/salaryPages';
+
+export function getStaticPaths() {
+  return SALARY_SPECS.map((spec) => ({
+    params: { salary: spec.param },
+    props: { spec },
+  }));
+}
+
+const { spec } = Astro.props;
+---
+
+<SalaryLanding spec={spec} locale="en" />

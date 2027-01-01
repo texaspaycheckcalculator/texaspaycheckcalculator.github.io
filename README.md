@@ -1,6 +1,6 @@
 ﻿# Texas Paycheck Calculator
 
-Free, independent **2027 paycheck calculators** for 30 state and city tax systems (including Texas, Florida, NYC, California, Connecticut, Indiana, South Carolina and more), **13 pay planning tools** and **15 plain-English paycheck guides** — plus a full **Spanish edition** at `/es/` with all 30 localized state/city calculators, 13 Spanish tools, 15 Spanish guides, Spanish trust pages, Spanish Open Graph images and a Spanish embeddable widget. The site is fully static, privacy-first (all math runs in the browser) and built for GitHub Pages.
+Free, independent **2027 paycheck calculators** for all 50 states and Washington, D.C. (51 state and city calculators, including Texas, Florida, NYC, California, Connecticut, Delaware, Hawaii, Indiana, South Carolina and more), **21 pay planning tools**, **12 salary after-tax comparison pages** and **15 plain-English paycheck guides** - plus a full **Spanish edition** at `/es/` with all 51 localized state/city calculators, 21 Spanish tools, 12 Spanish salary pages, 15 Spanish guides, Spanish trust pages, Spanish Open Graph images and a Spanish embeddable widget with customizer. The site is fully static, installable as a PWA with an offline fallback, privacy-first (all math runs in the browser) and built for GitHub Pages.
 
 - **Live site:** https://texaspaycheckcalculator.github.io/
 - **Repository:** https://github.com/texaspaycheckcalculator/texaspaycheckcalculator.github.io
@@ -10,7 +10,7 @@ Free, independent **2027 paycheck calculators** for 30 state and city tax system
 
 ## What is included
 
-### State and city paycheck calculators (30 + ADP salary page)
+### State and city paycheck calculators (51 + ADP salary page)
 
 | URL | Primary keyword | Calculator |
 | --- | --- | --- |
@@ -44,9 +44,30 @@ Free, independent **2027 paycheck calculators** for 30 state and city tax system
 | `/south-carolina-paycheck-calculator/` | south carolina paycheck calculator | 1.99%/5.21% withholding formula + SCIAD (10% up to $3,750) + $2,250 allowance |
 | `/alabama-paycheck-calculator/` | alabama paycheck calculator | 2%-5% brackets after federal tax deduction and sliding standard deduction + local occupational tax |
 | `/kansas-paycheck-calculator/` | kansas paycheck calculator | 5.2%/5.58% brackets + $9,160/$18,320 personal exemption |
-| `/adp-salary-paycheck-calculator/` | adp salary paycheck calculator | Independent salary calculator; 30 state/city calculators + federal-only mode |
+| `/arkansas-paycheck-calculator/` | arkansas paycheck calculator | 0%-3.7% brackets + $2,470/$4,940 deduction + $29/$58 credit |
+| `/delaware-paycheck-calculator/` | delaware paycheck calculator | 0%-6.6% brackets + $110 credit + 0.4% Paid Leave + optional Wilmington 1.25% |
+| `/washington-dc-paycheck-calculator/` | washington dc paycheck calculator | 4%-10.75% brackets + federal-aligned standard deduction |
+| `/hawaii-paycheck-calculator/` | hawaii paycheck calculator | Act 24 1.4%-13% brackets + $8,000/$12,000/$16,000 deduction + $1,144 exemption + 0.5% TDI |
+| `/idaho-paycheck-calculator/` | idaho paycheck calculator | 5.3% flat tax above $4,811/$9,622 zero bracket + federal deduction |
+| `/maine-paycheck-calculator/` | maine paycheck calculator | 5.8%-9.15% brackets + $16,600/$24,925/$33,200 deduction + $5,450 exemption + 0.5% PFML |
+| `/minnesota-paycheck-calculator/` | minnesota paycheck calculator | 5.35%-9.85% brackets + $15,800/$23,750/$31,600 deduction + 0.44% Paid Leave |
+| `/mississippi-paycheck-calculator/` | mississippi paycheck calculator | 3.75% flat tax above $10,000 + $2,300/$4,600 deduction + $6,000 exemption |
+| `/missouri-paycheck-calculator/` | missouri paycheck calculator | 0%-4.7% brackets + federal deduction + partial federal tax deduction + optional KC/STL 1% |
+| `/montana-paycheck-calculator/` | montana paycheck calculator | 4.7%/5.4% brackets + federal deduction |
+| `/nebraska-paycheck-calculator/` | nebraska paycheck calculator | 2.46%/3.51%/3.99% brackets + $9,100/$13,400/$18,200 deduction + $181 credit |
+| `/new-mexico-paycheck-calculator/` | new mexico paycheck calculator | 1.5%-5.9% brackets + federal deduction |
+| `/north-dakota-paycheck-calculator/` | north dakota paycheck calculator | 0% up to $49,575 single, then 1.95%/2.5% + federal deduction |
+| `/rhode-island-paycheck-calculator/` | rhode island paycheck calculator | 3.75%-6.99% brackets + $11,550/$17,350/$23,150 deduction + $5,400 exemption + 1.1% TDI |
+| `/vermont-paycheck-calculator/` | vermont paycheck calculator | 3.35%-8.75% brackets + $7,650/$15,300 deduction + $5,400 exemption |
+| `/west-virginia-paycheck-calculator/` | west virginia paycheck calculator | 2.11%-4.58% brackets + $2,000 exemption, no standard deduction |
+| `/wisconsin-paycheck-calculator/` | wisconsin paycheck calculator | 3.5%-7.65% brackets + phased-out deduction + $700 exemption |
+| `/alaska-paycheck-calculator/` | alaska paycheck calculator | No state wage income tax - federal and FICA only |
+| `/new-hampshire-paycheck-calculator/` | new hampshire paycheck calculator | No tax on wages - federal and FICA only |
+| `/south-dakota-paycheck-calculator/` | south dakota paycheck calculator | No state income tax - federal and FICA only |
+| `/wyoming-paycheck-calculator/` | wyoming paycheck calculator | No state income tax - federal and FICA only |
+| `/adp-salary-paycheck-calculator/` | adp salary paycheck calculator | Independent salary calculator; 51 state/city calculators + federal-only mode |
 
-### Tools (13)
+### Tools (21)
 
 | URL | Tool |
 | --- | --- |
@@ -63,6 +84,27 @@ Free, independent **2027 paycheck calculators** for 30 state and city tax system
 | `/severance-pay-calculator/` | Severance take-home with 22% supplemental withholding, FICA and state tax |
 | `/hsa-fsa-tax-savings-calculator/` | Income tax + FICA savings from HSA/FSA payroll contributions |
 | `/pay-frequency-converter/` | Convert one salary into weekly, biweekly, semimonthly and monthly gross and net |
+| `/relocation-calculator/` | Compare take-home pay between two states and the salary needed to match it |
+| `/roth-vs-traditional-401k-calculator/` | Compare after-tax Roth and traditional 401(k) value over time |
+| `/employer-401k-match-calculator/` | Estimate employer match, total contribution and missed match |
+| `/w2-vs-1099-offer-calculator/` | Compare W-2 salary and 1099 contractor offers after tax |
+| `/multi-state-remote-tax-calculator/` | Split pay by workdays across two states and estimate each state tax |
+| `/withholding-checkup-calculator/` | Compare federal/state withholding with estimated tax for refund or amount owed |
+| `/rsu-tax-calculator/` | Estimate net RSU proceeds after 22% supplemental withholding, FICA and state tax |
+| `/bonus-gross-up-calculator/` | Work backward from a desired net bonus to the required gross bonus |
+
+### Salary after-tax comparison pages (12: 6 EN + 6 ES)
+
+| English URL | Spanish URL | Salary |
+| --- | --- | --- |
+| `/after-taxes/50000/` | `/es/despues-de-impuestos/50000/` | $50,000/year |
+| `/after-taxes/60000/` | `/es/despues-de-impuestos/60000/` | $60,000/year |
+| `/after-taxes/75000/` | `/es/despues-de-impuestos/75000/` | $75,000/year |
+| `/after-taxes/100000/` | `/es/despues-de-impuestos/100000/` | $100,000/year |
+| `/after-taxes/hourly-20/` | `/es/despues-de-impuestos/hora-20/` | $20/hour (40h/week) |
+| `/after-taxes/hourly-25/` | `/es/despues-de-impuestos/hora-25/` | $25/hour (40h/week) |
+
+Each page ranks all 51 state/city calculators by annual take-home pay, shows per-paycheck amounts, compares four pay schedules in Texas and answers common salary questions with FAQ schema.
 
 ### Guides and trust pages
 
@@ -71,15 +113,16 @@ Free, independent **2027 paycheck calculators** for 30 state and city tax system
 - Site search: `/search/` and `/es/buscar/` backed by `/search-index.json`.
 - Trust pages: `/about/` (methodology), `/contact/`, `/privacy-policy/`, `/terms/`, `/disclaimer/`, `/updates/`, `/editorial-policy/`.
 - Page feedback widget (yes/no) pushes a generic `page_feedback` dataLayer event.
-- Embeddable widget: `/embed/` (noindex, no analytics, iframe-friendly).
+- Embeddable widget: `/embed/` (noindex, no analytics, iframe-friendly) with a customizer for default state, language (EN/ES) and width, `?state=` preselect support and a 51-state embed gallery.
+- PWA: `/manifest.webmanifest`, `/sw.js` service worker with offline fallback pages `/offline.html` and `/es/offline.html`, and 192/512/icons.
 - Custom `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt`.
 
 ### Spanish edition (`/es/`)
 
 - Spanish home `/es/` = **Calculadora de cheque de pago de Texas**, with quick Texas / Florida / NYC tabs and a fully translated calculator UI (labels, state-specific fields, breakdown, result card, warnings, share summary and PNG result card).
-- 29 more Spanish state/city calculators at `/es/calculadora-de-cheque-.../` — all 30 state and city calculators are available in both languages, built from `src/data/es/` with all dollar figures computed by the same 2027 tax engine.
-- Spanish tools hub `/es/herramientas/` and all 13 tools fully localized in UI + page content (`src/components/tools/ToolIslandEs.tsx`, `src/data/es/tools.ts`).
-- Spanish guides hub `/es/guias/` and all 15 guides translated/adapted.
+- 50 more Spanish state/city calculators at `/es/calculadora-de-cheque-.../` — all 51 state and city calculators are available in both languages, built from `src/data/es/` with all dollar figures computed by the same 2027 tax engine.
+- Spanish tools hub `/es/herramientas/` and all 21 tools fully localized in UI + page content (`src/components/tools/ToolIslandEs.tsx`, `src/components/tools/ScenarioTool.tsx`, `src/data/es/tools.ts`, `src/data/extraTools.ts`).
+- Spanish salary pages at `/es/despues-de-impuestos/.../` (6 pages) and Spanish guides hub `/es/guias/` with all 15 guides translated/adapted.
 - Spanish trust pages: `/es/metodologia/`, `/es/privacidad/`, `/es/contacto/`, `/es/terminos/`, `/es/aviso-legal/`, `/es/actualizaciones/` and `/es/politica-editorial/`.
 - Spanish embeddable widget at `/es/embed/` (`EmbedWidgetEs.tsx`, noindex, no analytics, iframe-friendly).
 - Language switcher (`ES` / `EN`) in the header and mobile menu, `lang="es-US"`, `es_US` Open Graph locale and `hreflang` pairs (`en-US`, `es-US`, `x-default`) generated in `BaseLayout.astro` from the route map in `src/lib/i18n.ts` — including every calculator, tool and guide.
@@ -92,9 +135,11 @@ Free, independent **2027 paycheck calculators** for 30 state and city tax system
 - Single, married filing jointly, married filing separately and head of household.
 - Traditional 401(k) percentage (capped at the 2027 $25,500 limit), Section 125 health insurance, HSA/FSA and post-tax deductions.
 - Federal W-4 Steps 2, 3 and 4(a)-(c).
-- State-specific fields: NYC residency/PFL/disability, Ohio city and school rates, Michigan city rates, Oregon local taxes, Pennsylvania local EIT, Maryland county rate, Indiana county rate and Kentucky/Alabama local occupational tax rates.
+- State-specific fields and local presets: NYC residency/PFL/disability, Ohio city and school rates, Michigan city rates, Oregon local taxes, Pennsylvania local EIT, Maryland county presets, Indiana's 92 counties, Kentucky/Alabama local occupational taxes, Delaware Wilmington rate and Missouri KC/St. Louis rate.
 - Live result card with take-home per paycheck and per year, stacked pay breakdown, keep rate, total taxes, tax on the next $100 and an itemized table.
-- Copy link (inputs encoded in the URL, no server storage), copy summary, print view and client-side PNG result download.
+- Compare mode: pick a second state side by side, save comparisons on-device in `localStorage` (`tpc_saved_comparisons_v1`), and download a comparison PNG.
+- Exports and sharing: copy link (inputs encoded in the URL, no server storage), copy summary, CSV breakdown download, result PNG download, X/WhatsApp share links and print/PDF summary.
+- Embed customizer (`?state=CA` preselect) and PWA offline support (manifest, service worker, offline fallback, install icons).
 - Mobile sticky take-home bar and accessible navigation/FAQ disclosures.
 
 ## Privacy, consent and analytics
@@ -103,6 +148,7 @@ Free, independent **2027 paycheck calculators** for 30 state and city tax system
 - Google Tag Manager container `GTM-T4V92LRX` is the only third-party script; direct GA4 tags are not loaded (GA4 runs inside GTM to avoid double counting).
 - **Google Consent Mode v2** defaults `analytics_storage`, `ad_storage`, `ad_user_data` and `ad_personalization` to `denied` before GTM loads. A cookie banner lets visitors accept analytics or reject non-essential storage; the choice is stored in `localStorage` under `tpc_consent_v1` and can be changed from **Cookie settings** in the footer or privacy policy.
 - Interaction events pushed to the data layer contain only generic labels (calculator state, tool name, action name, share/download actions, feedback yes/no) - never salary or deduction amounts.
+- Saved comparisons and consent choices are kept in browser `localStorage` only; the PWA service worker caches same-origin pages and assets for offline use and never sends data anywhere.
 - The `/embed/` widget loads no GTM or analytics scripts.
 - The Google tag `<noscript>` iframe was removed so tracking does not bypass consent when JavaScript is disabled.
 
@@ -155,8 +201,11 @@ src/
   components/
     calculator/Calculator.tsx      Preact calculator island
     calculator/calculator.css      Island styles and responsive rules
-    tools/ToolIsland.tsx           13 tool UIs in one Preact island (English)
-    tools/ToolIslandEs.tsx         Spanish tool island
+    tools/ToolIsland.tsx           Tool island switch (English)
+    tools/ToolIslandEs.tsx         Tool island switch (Spanish)
+    tools/ScenarioTool.tsx         Shared EN/ES UI for the 8 scenario tools
+    SalaryLanding.astro            Salary after-tax comparison page template
+    embed/EmbedCustomizer.tsx      Embed code customizer (state/language/width)
     tools/tools.css                Tool styles
     embed/EmbedWidget.tsx          Embeddable widget island (English)
     embed/EmbedWidgetEs.tsx        Embeddable widget island (Spanish)
@@ -169,16 +218,20 @@ src/
     Header.astro / Footer.astro / Logo.astro / TrustLayout.astro
   data/
     site.ts                        Site metadata, calculator nav, tool/guide nav
-    tools.ts                       13 tool landing pages + FAQs + content
+    tools.ts                       Tool landing pages + FAQs + content (incl. extraTools)
     guides.ts                      15 paycheck guides + FAQs + content
+    salaryPages.ts                 Salary page specs ($50k/$60k/$75k/$100k, $20/$25 hourly)
+    extraStatesData.ts             Bilingual data for the 21 newer states/D.C.
+    extraStatePages.ts             Builds English pages for the 21 states/D.C.
+    extraToolsData.ts / extraTools.ts  Bilingual data and builders for the 8 scenario tools
     statePageBuilder.ts            Builds state calculator pages from configs
-    pages/*.ts                     Calculator page data for all 30 state/city pages + ADP salary
+    pages/*.ts                     Calculator page data for state/city pages + ADP salary
     calculator-pages.ts            Page registry
     es/
       statePageBuilderEs.ts        Spanish state page builder (shared 2027 engine)
-      states-1.ts ... states-5.ts  Spanish state calculator configs (30 total)
+      states-1.ts ... states-6.ts  Spanish state calculator configs (51 total)
       guides.ts                    15 Spanish guides
-      tools.ts                     13 Spanish tool pages
+      tools.ts                     21 Spanish tool pages
       index.ts                     Spanish page registry
   layouts/BaseLayout.astro         Meta, canonical, OG, hreflang, Consent Mode, GTM, JSON-LD
   layouts/EmbedLayout.astro        Minimal layout for /embed/
@@ -190,7 +243,8 @@ src/
       engine.ts                    Orchestration, breakdown, marginal tax
       types.ts                     Input/result types
     i18n.ts                        Locale type, EN→ES route/hreflang map, ES state nav, tax labels and EN/ES UI dictionaries
-    tools.ts                       Pure calculations for the 13 tools
+    tools.ts                       Pure calculations for the 21 tools
+    localTaxPresets.ts             County/city local tax presets (PA, MD, IN, KY, AL, DE, MO)
     track.ts                       Generic dataLayer event helper
     imageCard.ts                   Canvas PNG result card generator
     shareState.ts                  URL-safe share encoding/validation
@@ -206,13 +260,14 @@ src/
     es/                            Spanish home, [slug] state calculators + tools, guias/ hub + guides, herramientas/ hub, buscador, calculadoras, embed/, metodologia, privacidad, contacto, terminos, aviso-legal, actualizaciones, politica-editorial
     embed/index.astro              Embed widget page + embed code
     about/contact/privacy/terms/disclaimer, 404.astro
+    after-taxes/[salary].astro, es/despues-de-impuestos/[salary].astro
     sitemap.xml.ts, robots.txt.ts, llms*.txt.ts, search-index.json.ts
 public/
-  favicon.svg, icon-512.png, apple-touch-icon.png, og/*.png, .nojekyll
+  favicon.svg, icon-192.png, icon-512.png, apple-touch-icon.png, manifest.webmanifest, sw.js, offline.html, es/offline.html, og/*.png, .nojekyll
 tests/
   tax-engine.test.ts
   tools.test.ts
-lighthouserc.json                  Lighthouse CI assertions (5 URLs; a11y/SEO errors >= 0.9)
+lighthouserc.json                  Lighthouse CI assertions (11 URLs; a11y/SEO errors >= 0.9)
 scripts/
   generate-assets.mjs              Icons + EN/ES OG images
   validate-dist.mjs                Static validation (links, schema, consent, hreflang, sitemap)

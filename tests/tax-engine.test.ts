@@ -448,6 +448,59 @@ describe('Kansas', () => {
   });
 });
 
+describe('Remaining 2027 states and D.C. (default $60,000 single biweekly)', () => {
+  const expected: Array<[string, number, number, number]> = [
+    ['AR', 1732.41, 0, 0],
+    ['DE', 2653.13, 0, 240],
+    ['DC', 2421, 0, 0],
+    ['HI', 2351.23, 0, 300],
+    ['ID', 2045.22, 0, 0],
+    ['ME', 2293.25, 0, 300],
+    ['MN', 2506.95, 0, 264],
+    ['MS', 1563.75, 0, 0],
+    ['MO', 1824.26, 0, 0],
+    ['MT', 2039.8, 0, 0],
+    ['NE', 1682.34, 0, 0],
+    ['NM', 1630.8, 0, 0],
+    ['ND', 0, 0, 0],
+    ['RI', 1614.38, 0, 660],
+    ['VT', 1572.83, 0, 0],
+    ['WV', 1866.1, 0, 0],
+    ['WI', 2069.54, 0, 0],
+    ['AK', 0, 0, 0],
+    ['NH', 0, 0, 0],
+    ['SD', 0, 0, 0],
+    ['WY', 0, 0, 0],
+  ];
+  for (const [state, stateTax, local, leave] of expected) {
+    it(`${state} applies 2027 state rules`, () => {
+      const result = calculatePaycheck(input({ state }));
+      expect(result.stateIncomeTax).toBe(stateTax);
+      expect(result.localTax).toBe(local);
+      expect(result.stateLeave).toBe(leave);
+    });
+  }
+
+  it('adds Delaware Paid Leave and optional Wilmington local tax', () => {
+    const result = calculatePaycheck(input({ state: 'DE', delawareLocalRate: 1.25 }));
+    expect(result.stateLeave).toBe(240);
+    expect(result.localTax).toBe(750);
+  });
+
+  it('adds Missouri local earnings tax when selected', () => {
+    const result = calculatePaycheck(input({ state: 'MO', missouriLocalRate: 1 }));
+    expect(result.localTax).toBe(600);
+  });
+
+  it('zero-tax states have no state withholding', () => {
+    for (const state of ['AK', 'NH', 'SD', 'WY']) {
+      const result = calculatePaycheck(input({ state }));
+      expect(result.stateIncomeTax).toBe(0);
+      expect(result.netAnnual).toBe(50458);
+    }
+  });
+});
+
 describe('Other state (federal only)', () => {
   it('returns federal taxes only and a warning', () => {
     const result = calculatePaycheck(input({ state: 'OTHER' }));

@@ -8,9 +8,13 @@
         "/bonus-tax-calculator/",
         "/guides/what-is-fica-on-my-paycheck/",
         "/connecticut-paycheck-calculator/",
+        "/delaware-paycheck-calculator/",
+        "/relocation-calculator/",
+        "/after-taxes/60000/",
         "/es/",
         "/es/calculadora-de-cheque-california/",
-        "/es/calculadora-de-cheque-carolina-del-sur/"
+        "/es/calculadora-de-cheque-carolina-del-sur/",
+        "/es/calculadora-de-mudanza/"
       ],
       "settings": {
         "preset": "desktop",

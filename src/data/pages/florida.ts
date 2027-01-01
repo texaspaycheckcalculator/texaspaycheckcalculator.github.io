@@ -51,7 +51,7 @@ const florida: CalculatorPageData = {
         <p>Here is how much a single Floridian keeps at four common salaries, using the federal-only defaults in the calculator above:</p>
         {{EXAMPLES_TABLE}}
         <p>At $40,000, about 86% of gross pay stays with the worker; at $100,000 it is about 79.5%. The federal result is the same as in Texas and other states without a wage income tax. A <strong>paycheck calculator Florida</strong> residents use for budgeting should therefore focus on the federal numbers and on pre-tax benefits, not state brackets.</p>
-        <p>If you are comparing job offers, remember that a higher salary in a state with income tax can leave less take-home pay than the same salary in Florida. Use the comparison in our <a href="/adp-salary-paycheck-calculator/">salary paycheck calculator</a> to see $60,000 across 30 state and city calculators.</p>
+        <p>If you are comparing job offers, remember that a higher salary in a state with income tax can leave less take-home pay than the same salary in Florida. Use the comparison in our <a href="/adp-salary-paycheck-calculator/">salary paycheck calculator</a> to see $60,000 across all 50 states and Washington, D.C.</p>
       `,
     },
     {

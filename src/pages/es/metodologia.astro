@@ -13,13 +13,17 @@ import TrustLayout from '../../components/TrustLayout.astro';
 >
   <h2>Qué hacemos</h2>
   <p>
-    Creamos calculadoras gratuitas y privadas para 30 sistemas fiscales estatales y de ciudad: Texas, Florida,
-    Nueva York (NYC), Illinois, Ohio, Míchigan, Colorado, Oregón, California, Nueva Jersey, Georgia, Arizona,
-    Pensilvania, Carolina del Norte, Virginia, Washington, Massachusetts, Maryland, Connecticut, Utah, Iowa,
-    Kentucky, Luisiana, Nevada, Tennessee, Indiana, Oklahoma, Carolina del Sur, Alabama y Kansas. También
-    publicamos 13 herramientas de planificación de pago y 15 guías de cheque de pago en inglés y español con
-    edición completa en español. Todo el cálculo ocurre en tu navegador. No necesitas una cuenta y los números de
-    salario o deducciones que escribes no se envían a un servidor ni se almacenan.
+    Creamos calculadoras gratuitas y privadas para 51 sistemas fiscales estatales y de ciudad que cubren los 50
+    estados y Washington, D.C.: Texas, Florida, Nueva York (NYC), California, Illinois, Ohio, Míchigan,
+    Colorado, Oregón, Nueva Jersey, Georgia, Arizona, Pensilvania, Carolina del Norte, Virginia, Washington,
+    Massachusetts, Maryland, Connecticut, Utah, Iowa, Kentucky, Luisiana, Nevada, Tennessee, Indiana, Oklahoma,
+    Carolina del Sur, Alabama, Kansas, Arkansas, Delaware, Hawái, Idaho, Maine, Minnesota, Misisipi, Misuri,
+    Montana, Nebraska, Nuevo México, Dakota del Norte, Rhode Island, Vermont, Virginia Occidental, Wisconsin,
+    Alaska, Nuevo Hampshire, Dakota del Sur y Wyoming. También publicamos 21 herramientas de planificación de
+    pago, páginas comparativas de salario después de impuestos para $50,000, $60,000, $75,000, $100,000, $20/hora
+    y $25/hora, y 15 guías de cheque de pago en inglés y español con edición completa en español. Todo el cálculo
+    ocurre en tu navegador. No necesitas una cuenta y los números de salario o deducciones que escribes no se
+    envían a un servidor ni se almacenan.
   </p>
   <p>
     Nuestro objetivo es simple: darte una estimación clara y rápida de lo que un salario o tarifa por hora paga
@@ -68,7 +72,8 @@ import TrustLayout from '../../components/TrustLayout.astro';
   <p>
     Las deducciones estatales de licencia o discapacidad —PFL y discapacidad de Nueva York, FAMLI de Colorado,
     Paid Leave Oregon y el impuesto de tránsito, SDI de California, TDI/FLI/UI/WF de Nueva Jersey, PFML y WA Cares
-    de Washington, PFML de Massachusetts, FAMLI de Maryland y Licencia Pagada de Connecticut— son deducciones de
+    de Washington, PFML de Massachusetts, FAMLI de Maryland, Licencia Pagada de Connecticut, Licencia Pagada de
+    Delaware, TDI de Hawái, PFML de Maine, Licencia Pagada de Minnesota y TDI de Rhode Island— son deducciones de
     nómina después de impuestos y no reducen el impuesto federal ni estatal sobre la renta. Los impuestos locales
     pueden estimarse sobre salarios brutos o después de deducciones estatales según se indique en la página de
     cada estado.
@@ -104,7 +109,14 @@ import TrustLayout from '../../components/TrustLayout.astro';
     <li><strong>Carolina del Sur:</strong> fórmula de retención 2027 con 1.99% hasta $19,000 y 5.21% por encima menos $611.80, SCIAD del 10% del salario hasta $3,750 y $2,250 por asignación.</li>
     <li><strong>Alabama:</strong> tramos de 2%, 4% y 5% después del impuesto federal retenido, una deducción estándar decreciente y una exención personal de $1,500 soltero / $3,000 casado o jefe de familia, más tasa editable de impuesto ocupacional local.</li>
     <li><strong>Kansas:</strong> tramos de 5.2% y 5.58% después de la deducción estándar ($3,605 soltero / $4,120 MFS / $6,180 HOH / $8,240 conjunto) y exención personal ($9,160, o $18,320 conjunto, más $2,320 extra para jefe de familia).</li>
+    <li><strong>Arkansas, Delaware, Washington, D.C., Hawái, Idaho, Maine, Minnesota, Misisipi, Misuri, Montana, Nebraska, Nuevo México, Dakota del Norte, Rhode Island, Vermont, Virginia Occidental y Wisconsin:</strong> tramos, deducciones, créditos y programas de licencia publicados para 2027. Delaware agrega Licencia Pagada de 0.4% e impuesto local opcional de 1.25% en Wilmington; Hawái agrega TDI de 0.5% y sus tramos de la Ley 24 de 2027; Misuri agrega impuesto local opcional de 1% en Kansas City / St. Louis; Dakota del Norte grava salarios a 0% hasta $49,575 (soltero), luego 1.95% y 2.5%. Las opciones locales cubren condados de Indiana, condados de Maryland, Delaware, Misuri, Kentucky, Alabama y Pensilvania.</li>
+    <li><strong>Alaska, Nuevo Hampshire, Dakota del Sur y Wyoming:</strong> sin impuesto estatal sobre la renta de salarios: solo retención federal y FICA.</li>
   </ul>
+  <p>
+    Cada página estatal documenta los tramos, deducciones, créditos, opciones locales y fuentes oficiales usadas.
+    Nuestras <a href="/es/despues-de-impuestos/60000/">páginas comparativas de salario</a> aplican el mismo motor
+    a todos los estados disponibles.
+  </p>
   <p>
     Cuando la guía oficial de 2027 aún no está finalizada (por ejemplo, el umbral del recargo de Massachusetts) o
     cuando un condado de Maryland usa tasas graduadas, la calculadora usa la cifra publicada más reciente y
@@ -115,10 +127,12 @@ import TrustLayout from '../../components/TrustLayout.astro';
   <p>
     Estas calculadoras son <strong>estimaciones, no asesoría de nómina ni fiscal</strong>. Asumen un residente
     durante todo el año con un solo empleo, un solo empleador, sin salarios suplementarios y con retención
-    estándar salvo los datos del W-4 que agregues. No modelan bonos, comisiones, RSU, ingreso imputado,
-    impuestos del empleador, deducciones detalladas, la mayoría de créditos fiscales, residencia parcial,
-    asignación multiestatal, contribuciones a PERS ni impuestos locales fuera de las opciones mostradas. El
-    sistema de nómina de tu empleador puede redondear, limitar o clasificar partidas de forma distinta, y las
+    estándar salvo los datos del W-4 que agregues. La calculadora principal no modela bonos, comisiones, RSU,
+    ingreso imputado, impuestos del empleador, deducciones detalladas, la mayoría de créditos fiscales,
+    residencia parcial, asignación multiestatal, contribuciones a PERS ni impuestos locales fuera de las opciones
+    mostradas. Las <a href="/es/calculadoras/">herramientas de planificación</a> separadas ofrecen estimaciones
+    para bonos y bono bruto, RSU, mudanzas entre estados, trabajo remoto multiestatal, ofertas W-2 vs 1099,
+    aportación del empleador al 401(k) y Roth vs 401(k) tradicional. El sistema de nómina de tu empleador puede redondear, limitar o clasificar partidas de forma distinta, y las
     leyes pueden cambiar después de nuestra fecha de revisión. Confirma las decisiones importantes con tu
     departamento de nómina o un profesional fiscal calificado.
   </p>

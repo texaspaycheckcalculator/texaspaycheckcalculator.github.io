@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core';
+import { readFile } from 'node:fs/promises';
 import process from 'node:process';
 import { startStaticServer } from './static-server.mjs';
 
@@ -107,6 +108,27 @@ try {
       ['south-carolina-paycheck-calculator', '$1,856.02'],
       ['alabama-paycheck-calculator', '$1,844.06'],
       ['kansas-paycheck-calculator', '$1,842.68'],
+      ['arkansas-paycheck-calculator', '$1,874.06'],
+      ['delaware-paycheck-calculator', '$1,829.42'],
+      ['washington-dc-paycheck-calculator', '$1,847.58'],
+      ['hawaii-paycheck-calculator', '$1,838.72'],
+      ['idaho-paycheck-calculator', '$1,862.03'],
+      ['maine-paycheck-calculator', '$1,840.95'],
+      ['minnesota-paycheck-calculator', '$1,834.12'],
+      ['mississippi-paycheck-calculator', '$1,880.55'],
+      ['missouri-paycheck-calculator', '$1,870.53'],
+      ['montana-paycheck-calculator', '$1,862.24'],
+      ['nebraska-paycheck-calculator', '$1,875.99'],
+      ['new-mexico-paycheck-calculator', '$1,877.97'],
+      ['north-dakota-paycheck-calculator', '$1,940.69'],
+      ['rhode-island-paycheck-calculator', '$1,853.22'],
+      ['vermont-paycheck-calculator', '$1,880.20'],
+      ['west-virginia-paycheck-calculator', '$1,868.92'],
+      ['wisconsin-paycheck-calculator', '$1,861.09'],
+      ['alaska-paycheck-calculator', '$1,940.69'],
+      ['new-hampshire-paycheck-calculator', '$1,940.69'],
+      ['south-dakota-paycheck-calculator', '$1,940.69'],
+      ['wyoming-paycheck-calculator', '$1,940.69'],
     ];
     for (const [slug, expectedNet] of expectedStates) {
       await page.goto(`${base}/${slug}/`, { waitUntil: 'domcontentloaded' });
@@ -149,6 +171,18 @@ try {
     await page.locator('.calc-state-select select').selectOption('AL');
     await page.waitForTimeout(150);
     check((await page.locator('.calc-local-grid').count()) >= 1, 'AL local occupational tax field missing after state switch');
+    // Local preset dropdowns for the new local-tax states
+    for (const [stateKey, expectedStart] of [['DE', '$1,829.42'], ['MO', '$1,870.53'], ['MD', '$1,773.45']]) {
+      await page.locator('.calc-state-select select').selectOption(stateKey);
+      await page.waitForTimeout(150);
+      check((await page.locator('.calc-local-grid').count()) >= 1, `${stateKey} local controls missing after state switch`);
+      const net = (await page.locator('.calc-net-amount').innerText()).trim();
+      check(net === expectedStart, `${stateKey} switch expected ${expectedStart}, got ${net}`);
+    }
+    check(
+      (await page.locator('.calc-local-grid select').count()) >= 1,
+      'Local preset dropdown missing for Delaware/Missouri/Maryland',
+    );
     await context.close();
   }
 
@@ -200,6 +234,27 @@ try {
       ['calculadora-de-cheque-carolina-del-sur', '$1,856.02'],
       ['calculadora-de-cheque-alabama', '$1,844.06'],
       ['calculadora-de-cheque-kansas', '$1,842.68'],
+      ['calculadora-de-cheque-arkansas', '$1,874.06'],
+      ['calculadora-de-cheque-delaware', '$1,829.42'],
+      ['calculadora-de-cheque-washington-dc', '$1,847.58'],
+      ['calculadora-de-cheque-hawai', '$1,838.72'],
+      ['calculadora-de-cheque-idaho', '$1,862.03'],
+      ['calculadora-de-cheque-maine', '$1,840.95'],
+      ['calculadora-de-cheque-minnesota', '$1,834.12'],
+      ['calculadora-de-cheque-misisipi', '$1,880.55'],
+      ['calculadora-de-cheque-misuri', '$1,870.53'],
+      ['calculadora-de-cheque-montana', '$1,862.24'],
+      ['calculadora-de-cheque-nebraska', '$1,875.99'],
+      ['calculadora-de-cheque-nuevo-mexico', '$1,877.97'],
+      ['calculadora-de-cheque-dakota-del-norte', '$1,940.69'],
+      ['calculadora-de-cheque-rhode-island', '$1,853.22'],
+      ['calculadora-de-cheque-vermont', '$1,880.20'],
+      ['calculadora-de-cheque-virginia-occidental', '$1,868.92'],
+      ['calculadora-de-cheque-wisconsin', '$1,861.09'],
+      ['calculadora-de-cheque-alaska', '$1,940.69'],
+      ['calculadora-de-cheque-nuevo-hampshire', '$1,940.69'],
+      ['calculadora-de-cheque-dakota-del-sur', '$1,940.69'],
+      ['calculadora-de-cheque-wyoming', '$1,940.69'],
     ];
     for (const [slug, expectedNet] of esStates) {
       await page.goto(`${base}/es/${slug}/`, { waitUntil: 'domcontentloaded' });
@@ -221,9 +276,9 @@ try {
     await page.goto(`${base}/es/guias/que-significa-ytd-en-mi-cheque-de-pago/`, { waitUntil: 'domcontentloaded' });
     check((await page.locator('h1').innerText()).includes('YTD'), 'Spanish YTD guide h1 mismatch');
 
-    // Spanish tools hub + all 8 tools render localized UI with expected defaults
+    // Spanish tools hub + all 21 tools render localized UI with expected defaults
     await page.goto(`${base}/es/herramientas/`, { waitUntil: 'domcontentloaded' });
-    check((await page.locator('.hub-card').count()) === 13, 'Spanish tools hub should list 13 tools');
+    check((await page.locator('.hub-card').count()) === 21, 'Spanish tools hub should list 21 tools');
     await page.goto(`${base}/es/calculadora-de-bonos/`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.tool-big');
     check((await page.locator('.tool-big').innerText()).trim() === '$7,035.00', 'Spanish bonus tool default mismatch');
@@ -246,6 +301,14 @@ try {
       ['calculadora-de-finiquito', '$7,035.00'],
       ['calculadora-de-ahorro-hsa-fsa', '$884.25'],
       ['conversor-de-frecuencia-de-pago', '$50,458.00'],
+      ['calculadora-de-mudanza', '$48,044.92'],
+      ['calculadora-roth-vs-401k-tradicional', '$26,564.60'],
+      ['calculadora-aportacion-empleador-401k', '$3,000.00'],
+      ['comparador-oferta-w2-vs-1099', '$2,097.20'],
+      ['calculadora-impuestos-varios-estados', '$1,969.08'],
+      ['revision-de-retencion', '$5,610.50'],
+      ['calculadora-de-impuestos-rsu', '$17,587.50'],
+      ['calculadora-de-bono-bruto', '$7,107.31'],
     ];
     for (const [slug, expected] of esTools) {
       await page.goto(`${base}/es/${slug}/`, { waitUntil: 'domcontentloaded' });
@@ -307,6 +370,14 @@ try {
       ['severance-pay-calculator', '$7,035.00'],
       ['hsa-fsa-tax-savings-calculator', '$884.25'],
       ['pay-frequency-converter', '$50,458.00'],
+      ['relocation-calculator', '$48,044.92'],
+      ['roth-vs-traditional-401k-calculator', '$26,564.60'],
+      ['employer-401k-match-calculator', '$3,000.00'],
+      ['w2-vs-1099-offer-calculator', '$2,097.20'],
+      ['multi-state-remote-tax-calculator', '$1,969.08'],
+      ['withholding-checkup-calculator', '$5,610.50'],
+      ['rsu-tax-calculator', '$17,587.50'],
+      ['bonus-gross-up-calculator', '$7,107.31'],
     ];
     const allTools = [
       ...toolTests.map(([path, expected, replaceWith]) => [path.replace(/^\/|\/$/g, ''), expected, replaceWith]),
@@ -435,9 +506,9 @@ try {
     );
 
     await page.goto(`${base}/calculators/`, { waitUntil: 'domcontentloaded' });
-    check((await page.locator('.idx-card').count()) >= 39, 'English calculator directory should list calculators, tools and guides');
+    check((await page.locator('.idx-card').count()) >= 80, 'English calculator directory should list all calculators, tools and guides');
     await page.goto(`${base}/es/calculadoras/`, { waitUntil: 'domcontentloaded' });
-    check((await page.locator('.idx-card').count()) >= 39, 'Spanish calculator directory should list calculators, tools and guides');
+    check((await page.locator('.idx-card').count()) >= 80, 'Spanish calculator directory should list all calculators, tools and guides');
 
     for (const [path, expected] of [
       ['/updates/', 'Site updates'],
@@ -480,10 +551,186 @@ try {
     await context.close();
   }
 
+  /* 5b. Compare mode, saved comparisons, CSV/PNG export, share links and print */
+  {
+    const { context, page } = await newPage();
+    await page.goto(`${base}/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.calc-compare');
+    check((await page.locator('.calc-compare-card').count()) === 0, 'Compare card should be hidden before choosing a state');
+    await page.locator('.calc-compare-select select').selectOption('CA');
+    await page.waitForTimeout(200);
+    check((await page.locator('.calc-compare-card').count()) === 2, 'Compare mode did not render both state cards');
+    const compareNet = (await page.locator('.calc-compare-card.is-compare strong').innerText()).trim();
+    check(compareNet === '$1,847.88', `Compare CA default net expected $1,847.88, got ${compareNet}`);
+    check(
+      (await page.locator('.calc-compare-diff').innerText()).includes('2,413.08'),
+      'Compare yearly difference for TX vs CA did not render',
+    );
+
+    const downloadCsvPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download CSV' }).click();
+    const csvDownload = await downloadCsvPromise;
+    check(csvDownload.suggestedFilename() === 'paycheck-2027-tx.csv', `CSV filename mismatch: ${csvDownload.suggestedFilename()}`);
+    const csvPath = await csvDownload.path();
+    const csvContent = await readFile(csvPath, 'utf8');
+    check(csvContent.includes('Net take-home pay') && csvContent.includes('Gross pay'), 'CSV download missing breakdown rows');
+
+    const imageDownloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download result image' }).click();
+    const imageDownload = await imageDownloadPromise;
+    check(imageDownload.suggestedFilename().endsWith('.png'), 'Result image download did not produce a PNG');
+
+    const compareImagePromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download comparison image' }).click();
+    const compareImage = await compareImagePromise;
+    check(compareImage.suggestedFilename() === 'paycheck-comparison-2027.png', 'Comparison PNG filename mismatch');
+
+    await page.getByRole('button', { name: 'Save comparison' }).click();
+    await page.waitForTimeout(150);
+    const savedRaw = await page.evaluate(() => localStorage.getItem('tpc_saved_comparisons_v1'));
+    const saved = savedRaw ? JSON.parse(savedRaw) : [];
+    check(
+      Array.isArray(saved) && saved.length === 1 && saved[0].aState === 'TX' && saved[0].bState === 'CA',
+      'Saved comparison was not persisted in tpc_saved_comparisons_v1',
+    );
+    check((await page.locator('.calc-compare-saved li').count()) === 1, 'Saved comparison list did not render');
+
+    await page.evaluate(() => {
+      window.__opened = [];
+      window.open = (url) => {
+        window.__opened.push(String(url));
+        return null;
+      };
+    });
+    await page.getByRole('button', { name: 'Share on X' }).click();
+    await page.getByRole('button', { name: 'WhatsApp' }).click();
+    const opened = await page.evaluate(() => window.__opened || []);
+    check(opened.some((url) => url.startsWith('https://twitter.com/intent/tweet')), 'X share link missing');
+    check(opened.some((url) => url.startsWith('https://wa.me/')), 'WhatsApp share link missing');
+    const shareEvents = await page.evaluate(() =>
+      (window.dataLayer || []).filter((entry) => entry && (entry.event === 'share_x' || entry.event === 'share_whatsapp')),
+    );
+    check(shareEvents.length >= 2, 'Share tracking events missing');
+
+    await page.evaluate(() => {
+      window.__printed = 0;
+      window.print = () => {
+        window.__printed += 1;
+      };
+    });
+    await page.getByRole('button', { name: /Print/ }).click();
+    check((await page.evaluate(() => window.__printed)) === 1, 'Print button did not invoke window.print');
+    await context.close();
+  }
+
+  /* 5c. Salary landing pages (EN + ES) */
+  {
+    const { context, page } = await newPage();
+    for (const [path, heading] of [
+      ['/after-taxes/50000/', '$50,000 After Taxes'],
+      ['/after-taxes/60000/', '$60,000 After Taxes'],
+      ['/after-taxes/75000/', '$75,000 After Taxes'],
+      ['/after-taxes/100000/', '$100,000 After Taxes'],
+      ['/after-taxes/hourly-20/', '$20/hour After Taxes'],
+      ['/after-taxes/hourly-25/', '$25/hour After Taxes'],
+      ['/es/despues-de-impuestos/50000/', '$50,000 después de impuestos'],
+      ['/es/despues-de-impuestos/100000/', '$100,000 después de impuestos'],
+      ['/es/despues-de-impuestos/hora-20/', '$20/hora después de impuestos'],
+      ['/es/despues-de-impuestos/hora-25/', '$25/hora después de impuestos'],
+    ]) {
+      await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
+      const h1 = await page.locator('h1').innerText();
+      check(h1.includes(heading), `${path}: h1 mismatch (${h1})`);
+      const rows = await page.locator('#by-state tbody tr').count();
+      check(rows === 51, `${path}: expected 51 state rows, got ${rows}`);
+      const scheduleRows = await page.locator('#schedule tbody tr').count();
+      check(scheduleRows === 4, `${path}: expected 4 pay-schedule rows, got ${scheduleRows}`);
+    }
+    await page.goto(`${base}/after-taxes/60000/`, { waitUntil: 'domcontentloaded' });
+    check(
+      (await page.locator('link[hreflang="es-US"]').getAttribute('href')) === 'https://texaspaycheckcalculator.github.io/es/despues-de-impuestos/60000/',
+      'Salary page missing es-US hreflang',
+    );
+    check((await page.locator('.faq-item').count()) >= 3, 'Salary page FAQ missing');
+    check(
+      (await page.locator('#by-state tbody a').first().getAttribute('href'))?.startsWith('/'),
+      'Salary table state link missing',
+    );
+    await context.close();
+  }
+
+  /* 5d. Embed customizer, state gallery and ?state= preselect */
+  {
+    const { context, page } = await newPage({ width: 900, height: 900 });
+    await page.goto(`${base}/embed/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.embed-customizer');
+    check((await page.locator('.embed-gallery a').count()) === 51, 'Embed gallery should list 51 state/city widgets');
+    check((await page.locator('.embed-customizer pre').innerText()).includes('/embed/?state=TX'), 'Default embed code missing state query');
+    await page.locator('.embed-customizer select').first().selectOption('CA');
+    await page.waitForTimeout(100);
+    check((await page.locator('.embed-customizer pre').innerText()).includes('/embed/?state=CA'), 'Embed code did not update state');
+    await page.locator('.embed-customizer select').nth(1).selectOption('es');
+    await page.waitForTimeout(100);
+    check((await page.locator('.embed-customizer pre').innerText()).includes('/es/embed/?state=CA'), 'Embed code did not switch language');
+    await page.locator('.embed-customizer select').nth(2).selectOption('520');
+    await page.waitForTimeout(100);
+    check((await page.locator('.embed-customizer pre').innerText()).includes('width="520"'), 'Embed code did not update width');
+
+    const preview = await newPage({ width: 700, height: 600 });
+    await preview.page.goto(`${base}/embed/?state=CA`, { waitUntil: 'domcontentloaded' });
+    await preview.page.waitForSelector('.embed-big');
+    await preview.page.waitForTimeout(200);
+    check((await preview.page.locator('.embed-big').innerText()).trim() === '$1,847.88', 'Embed ?state=CA did not preselect California');
+    check(
+      (await preview.page.locator('.embed-state-select select, select').first().inputValue()) === 'CA',
+      'Embed state select not set to CA',
+    );
+    await preview.context.close();
+
+    await page.goto(`${base}/es/embed/?state=NYC`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.embed-big');
+    check((await page.locator('.embed-gallery a').count()) === 51, 'Spanish embed gallery should list 51 widgets');
+    check((await page.locator('.embed-customizer pre').innerText()).includes('/es/embed/?state='), 'Spanish customizer code missing');
+    await context.close();
+  }
+
+  /* 5e. PWA manifest, service worker, offline pages and icons */
+  {
+    const { context, page } = await newPage();
+    await page.goto(`${base}/`, { waitUntil: 'load' });
+    const manifestHref = await page.locator('link[rel="manifest"]').getAttribute('href');
+    check(manifestHref === '/manifest.webmanifest', 'Page missing manifest link');
+    check((await page.locator('link[rel="apple-touch-icon"]').count()) === 1, 'Page missing apple-touch-icon');
+    const manifestResponse = await page.request.get(`${base}/manifest.webmanifest`);
+    check(manifestResponse.ok(), 'manifest.webmanifest not served');
+    const manifest = await manifestResponse.json();
+    check(manifest.name && manifest.start_url === '/' && manifest.icons?.length === 2, 'Manifest content mismatch');
+    for (const icon of manifest.icons) {
+      const res = await page.request.get(`${base}${icon.src}`);
+      check(res.ok(), `Manifest icon missing: ${icon.src}`);
+    }
+    const swResponse = await page.request.get(`${base}/sw.js`);
+    check(swResponse.ok() && (await swResponse.text()).includes('tpc-shell-v1'), 'Service worker missing or invalid');
+    for (const offline of ['/offline.html', '/es/offline.html']) {
+      const res = await page.request.get(`${base}${offline}`);
+      check(res.ok(), `Offline page missing: ${offline}`);
+    }
+    const swRegistered = await page.evaluate(async () => {
+      if (!('serviceWorker' in navigator)) return false;
+      const result = await Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise((resolve) => setTimeout(() => resolve(null), 4000)),
+      ]);
+      return Boolean(result);
+    });
+    check(swRegistered, 'Service worker did not register');
+    await context.close();
+  }
+
   /* 6. Mobile layout: no horizontal overflow, mobile nav works */
   {
     const { context, page } = await newPage({ width: 390, height: 844 });
-    for (const path of ['/', '/connecticut-paycheck-calculator/', '/south-carolina-paycheck-calculator/', '/alabama-paycheck-calculator/', '/bonus-tax-calculator/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/guides/w2-vs-1099-taxes/', '/privacy-policy/', '/calculators/', '/search/', '/updates/', '/editorial-policy/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/guias/texas-vs-florida-vs-nyc-comparacion/', '/es/guias/hsa-vs-fsa-2027/', '/es/herramientas/', '/es/calculadora-de-bonos/', '/es/calculadora-de-pago-neto-deseado/', '/es/calculadora-de-cheque-maryland/', '/es/calculadora-de-cheque-indiana/', '/es/calculadora-de-cheque-carolina-del-sur/', '/es/privacidad/', '/es/embed/', '/es/calculadoras/', '/es/buscar/', '/es/actualizaciones/', '/es/politica-editorial/']) {
+    for (const path of ['/', '/connecticut-paycheck-calculator/', '/south-carolina-paycheck-calculator/', '/alabama-paycheck-calculator/', '/wyoming-paycheck-calculator/', '/delaware-paycheck-calculator/', '/bonus-tax-calculator/', '/relocation-calculator/', '/bonus-gross-up-calculator/', '/after-taxes/60000/', '/es/despues-de-impuestos/hora-20/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/guides/w2-vs-1099-taxes/', '/privacy-policy/', '/calculators/', '/search/', '/updates/', '/editorial-policy/', '/embed/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/guias/texas-vs-florida-vs-nyc-comparacion/', '/es/guias/hsa-vs-fsa-2027/', '/es/herramientas/', '/es/calculadora-de-bonos/', '/es/calculadora-de-pago-neto-deseado/', '/es/calculadora-de-mudanza/', '/es/calculadora-de-cheque-maryland/', '/es/calculadora-de-cheque-indiana/', '/es/calculadora-de-cheque-carolina-del-sur/', '/es/calculadora-de-cheque-wyoming/', '/es/privacidad/', '/es/embed/', '/es/calculadoras/', '/es/buscar/', '/es/actualizaciones/', '/es/politica-editorial/']) {
       await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(150);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);

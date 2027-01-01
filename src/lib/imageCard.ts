@@ -186,3 +186,82 @@ export async function downloadPaycheckImage(data: PaycheckImageData): Promise<bo
   window.setTimeout(() => URL.revokeObjectURL(link.href), 4000);
   return true;
 }
+
+export interface ComparisonImageData {
+  title: string;
+  aLabel: string;
+  bLabel: string;
+  aNetAnnual: number;
+  bNetAnnual: number;
+  aNetPerPeriod: number;
+  bNetPerPeriod: number;
+  perLabel: string;
+  url: string;
+}
+
+export async function downloadComparisonImage(data: ComparisonImageData): Promise<boolean> {
+  if (typeof document === 'undefined') return false;
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return false;
+  ctx.fillStyle = PAPER;
+  ctx.fillRect(0, 0, 1200, 630);
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(3, 3, 1194, 624);
+  ctx.fillStyle = ACCENT;
+  ctx.fillRect(0, 0, 14, 630);
+  ctx.fillStyle = ACCENT;
+  ctx.font = `700 16px ${MONO}`;
+  ctx.fillText('THE PAYCHECK DESK  /  STATE COMPARISON  /  2027', 58, 56);
+  ctx.fillStyle = INK;
+  ctx.font = `700 44px ${DISPLAY}`;
+  ctx.fillText(fitText(ctx, data.title, 1080), 58, 118);
+  const columns = [
+    { x: 58, label: data.aLabel, annual: data.aNetAnnual, per: data.aNetPerPeriod },
+    { x: 620, label: data.bLabel, annual: data.bNetAnnual, per: data.bNetPerPeriod },
+  ];
+  for (const col of columns) {
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(col.x, 156, 520, 320);
+    ctx.fillStyle = INK;
+    ctx.font = `700 26px ${DISPLAY}`;
+    ctx.fillText(fitText(ctx, col.label, 470), col.x + 24, 206);
+    ctx.fillStyle = MUTED;
+    ctx.font = `600 13px ${MONO}`;
+    ctx.fillText('ANNUAL TAKE-HOME', col.x + 24, 250);
+    ctx.fillStyle = INK;
+    ctx.font = `700 42px ${DISPLAY}`;
+    ctx.fillText(fitText(ctx, money(col.annual, 0), 470), col.x + 24, 300);
+    ctx.fillStyle = MUTED;
+    ctx.font = `600 13px ${MONO}`;
+    ctx.fillText(data.perLabel.toUpperCase(), col.x + 24, 350);
+    ctx.fillStyle = ACCENT;
+    ctx.font = `700 34px ${DISPLAY}`;
+    ctx.fillText(fitText(ctx, money(col.per), 470), col.x + 24, 394);
+  }
+  const diff = data.bNetAnnual - data.aNetAnnual;
+  ctx.fillStyle = INK;
+  ctx.font = `700 26px ${DISPLAY}`;
+  ctx.fillText(`Difference: ${diff >= 0 ? '+' : '−'}${money(Math.abs(diff), 0)} / year`, 58, 540);
+  ctx.fillStyle = MUTED;
+  ctx.font = `500 13px ${MONO}`;
+  ctx.fillText('Estimates only — not tax advice', 58, 594);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = INK;
+  ctx.fillText(data.url.replace(/^https?:\/\//, ''), 1142, 594);
+  ctx.textAlign = 'left';
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) return false;
+  const link = document.createElement('a');
+  link.download = 'paycheck-comparison-2027.png';
+  link.href = URL.createObjectURL(blob);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+  return true;
+}

@@ -33,6 +33,27 @@ export type StateKey =
   | 'SC'
   | 'AL'
   | 'KS'
+  | 'AR'
+  | 'DE'
+  | 'DC'
+  | 'HI'
+  | 'ID'
+  | 'ME'
+  | 'MN'
+  | 'MS'
+  | 'MO'
+  | 'MT'
+  | 'NE'
+  | 'NM'
+  | 'ND'
+  | 'RI'
+  | 'VT'
+  | 'WV'
+  | 'WI'
+  | 'AK'
+  | 'NH'
+  | 'SD'
+  | 'WY'
   | 'OTHER';
 
 export type NyResidency = 'nyc' | 'yonkers' | 'ny_state';
@@ -114,6 +135,10 @@ export interface CalculatorInput {
   kentuckyLocalRate: number;
   /** Alabama city occupational tax rate in percent (varies by city; 0 if none). */
   alabamaLocalRate: number;
+  /** Delaware local wage tax rate in percent (Wilmington 1.25%; 0 if none). */
+  delawareLocalRate: number;
+  /** Missouri local earnings tax rate in percent (Kansas City / St. Louis 1%; 0 if none). */
+  missouriLocalRate: number;
 }
 
 export type PayBucket =

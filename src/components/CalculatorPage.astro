@@ -148,7 +148,7 @@ const HERO_FACTS: Record<string, { value: string; label: string; note: string }>
   SC: { value: '5.21%', label: 'South Carolina top withholding rate for 2027', note: '1.99% on the first $19,000 of withholding wages; SCIAD is 10% of wages up to $3,750.' },
   AL: { value: '5%', label: 'Top Alabama income tax rate for 2027', note: 'Alabama subtracts the federal income tax withheld before applying its 2%, 4% and 5% brackets.' },
   KS: { value: '5.58%', label: 'Top Kansas income tax rate for 2027', note: 'Applies above $23,000 of taxable income ($46,000 joint). No rate cut for 2027.' },
-  ADP: { value: '30 + 1', label: 'State and city calculators plus federal-only mode', note: 'Every supported state and city, with a federal fallback for other states.' },
+  ADP: { value: '51', label: 'State and city calculators plus federal-only mode', note: 'All 50 states and Washington, D.C., with a federal fallback for Other state.' },
   OTHER: { value: '2027', label: 'Tax year', note: 'Updated for federal and state withholding tables.' },
 };
 const fact = page.heroFact ?? HERO_FACTS[navItem.stateKey] ?? HERO_FACTS.OTHER;

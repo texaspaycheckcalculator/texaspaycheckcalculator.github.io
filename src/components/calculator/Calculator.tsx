@@ -3,7 +3,7 @@ import type { ComponentChildren } from 'preact';
 import './calculator.css';
 import { createDefaultInput } from '../../lib/defaults';
 import { money, money0, percent } from '../../lib/format';
-import { downloadPaycheckImage } from '../../lib/imageCard';
+import { downloadComparisonImage, downloadPaycheckImage } from '../../lib/imageCard';
 import {
   CALC_TEXT,
   FILING_LABELS_ES,
@@ -19,6 +19,16 @@ import {
   type Locale,
 } from '../../lib/i18n';
 import { decodeShareState, encodeShareState } from '../../lib/shareState';
+import {
+  ALABAMA_LOCAL_PRESETS,
+  DELAWARE_LOCAL_PRESETS,
+  INDIANA_COUNTIES,
+  KENTUCKY_LOCAL_PRESETS,
+  MARYLAND_COUNTY_PRESETS,
+  MISSOURI_LOCAL_PRESETS,
+  PENNSYLVANIA_LOCAL_PRESETS,
+  type LocalPreset,
+} from '../../lib/localTaxPresets';
 import { trackEvent } from '../../lib/track';
 import {
   FILING_STATUS_LABELS,
@@ -50,6 +60,18 @@ const QUICK_STATES: { value: StateKey; label: string }[] = [
 const BUCKET_KEYS: PayBucket[] = ['net', 'federal', 'fica', 'state', 'local', 'deductions'];
 
 const SALARY_PRESETS = [50000, 60000, 75000, 100000];
+const SAVED_KEY = 'tpc_saved_comparisons_v1';
+
+interface SavedComparison {
+  id: string;
+  aState: StateKey;
+  bState: StateKey;
+  aNetAnnual: number;
+  bNetAnnual: number;
+  aNetPerPeriod: number;
+  bNetPerPeriod: number;
+  savedAt: string;
+}
 
 function toNumber(event: Event): number {
   const value = (event.currentTarget as HTMLInputElement).value;
@@ -60,6 +82,40 @@ function toNumber(event: Event): number {
 
 function numValue(value: number): string {
   return value === 0 ? '' : String(value);
+}
+
+function LocalPresetField({
+  label,
+  placeholder,
+  presets,
+  onPick,
+}: {
+  label: string;
+  placeholder: string;
+  presets: LocalPreset[];
+  onPick: (rate: number) => void;
+}) {
+  return (
+    <label class="calc-mini-field calc-col-span-2">
+      <span>{label}</span>
+      <span class="calc-select-wrap">
+        <select
+          value=""
+          onChange={(event) => {
+            const value = (event.currentTarget as HTMLSelectElement).value;
+            if (value !== '') onPick(Number(value));
+          }}
+        >
+          <option value="">{placeholder}</option>
+          {presets.map((preset) => (
+            <option key={preset.label} value={preset.rate}>
+              {preset.label} — {preset.rate}%
+            </option>
+          ))}
+        </select>
+      </span>
+    </label>
+  );
 }
 
 async function writeClipboard(text: string): Promise<boolean> {
@@ -115,6 +171,8 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
   const fallback = useMemo(() => createDefaultInput(defaultState), [defaultState]);
   const [input, setInput] = useState<CalculatorInput>(fallback);
   const [toast, setToast] = useState('');
+  const [compareState, setCompareState] = useState<StateKey | ''>('');
+  const [savedComparisons, setSavedComparisons] = useState<SavedComparison[]>([]);
   const [showMobileBar, setShowMobileBar] = useState(false);
   const toastTimer = useRef<number | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -125,6 +183,15 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
     const shared = decodeShareState(params.get('d'), fallback);
     setInput(shared);
     trackEvent('calculator_view', { calculator_state: defaultState });
+    try {
+      const raw = localStorage.getItem(SAVED_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setSavedComparisons(parsed.slice(0, 8));
+      }
+    } catch {
+      /* ignore storage errors */
+    }
     return () => {
       if (toastTimer.current) window.clearTimeout(toastTimer.current);
     };
@@ -152,9 +219,35 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
   const periods = PERIODS_PER_YEAR[input.payFrequency];
   const frequencyLabel = frequencyLabels[input.payFrequency];
   const freqShort = frequencyShortLabels[input.payFrequency];
-  const stateOption = STATE_OPTIONS.find((option) => option.value === input.state);
-  const stateLabelText = locale === 'es' ? STATE_LABELS_ES[input.state] : (stateOption?.label ?? 'United States');
+  const stateLabelFor = (stateKey: StateKey) =>
+    locale === 'es' ? STATE_LABELS_ES[stateKey] : (STATE_OPTIONS.find((option) => option.value === stateKey)?.label ?? stateKey);
+  const stateLabelText = stateLabelFor(input.state);
   const filingLabelText = filingLabels[input.filingStatus];
+  const compareResult = useMemo(() => {
+    if (!compareState || compareState === input.state) return null;
+    const base = createDefaultInput(compareState);
+    const compareInput: CalculatorInput = {
+      ...base,
+      payMode: input.payMode,
+      annualSalary: input.annualSalary,
+      hourlyRate: input.hourlyRate,
+      hoursPerWeek: input.hoursPerWeek,
+      overtimeHours: input.overtimeHours,
+      doubleTimeHours: input.doubleTimeHours,
+      payFrequency: input.payFrequency,
+      filingStatus: input.filingStatus,
+      k401Percent: input.k401Percent,
+      healthPerPaycheck: input.healthPerPaycheck,
+      hsaFsaPerPaycheck: input.hsaFsaPerPaycheck,
+      otherPostTaxPerPaycheck: input.otherPostTaxPerPaycheck,
+      w4Step2: input.w4Step2,
+      w4Credits: input.w4Credits,
+      w4OtherIncome: input.w4OtherIncome,
+      w4Deductions: input.w4Deductions,
+      w4ExtraPerPaycheck: input.w4ExtraPerPaycheck,
+    };
+    return { input: compareInput, result: calculatePaycheck(compareInput) };
+  }, [compareState, input]);
 
   const advancedActive = [
     input.k401Percent > 0,
@@ -253,6 +346,97 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
     });
     if (ok) {
       trackEvent('result_image_download', { state: input.state });
+      showToast(T.toastImageSaved);
+    } else {
+      showToast(T.toastImageFailed);
+    }
+  }
+
+  function downloadCsv() {
+    const rows: string[][] = [
+      [T.colItem, T.colPerPaycheck, T.colPerYear],
+      ...result.breakdown.map((row) => {
+        const negative = row.kind === 'tax' || row.kind === 'deduction';
+        return [
+          localizeBreakdownLabel(row.label, locale),
+          `${negative ? '-' : ''}${row.perPeriod.toFixed(2)}`,
+          `${negative ? '-' : ''}${row.annual.toFixed(2)}`,
+        ];
+      }),
+    ];
+    const csv = rows
+      .map((row) => row.map((cell) => `"${cell.replace(/"/g, '""')}"`).join(','))
+      .join('\r\n');
+    const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `paycheck-2027-${input.state.toLowerCase()}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    trackEvent('csv_download', { state: input.state });
+    showToast(T.toastCsv);
+  }
+
+  function shareTo(kind: 'x' | 'whatsapp') {
+    const url = buildShareUrl();
+    const text = `${T.resultLabel}: ${money(result.netPerPeriod)} ${T.perPaycheck} — ${stateLabelText} 2027`;
+    const target =
+      kind === 'x'
+        ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`
+        : `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`;
+    trackEvent(kind === 'x' ? 'share_x' : 'share_whatsapp', { state: input.state });
+    window.open(target, '_blank', 'noopener,noreferrer');
+  }
+
+  function saveComparison() {
+    if (!compareResult || !compareState) return;
+    const entry: SavedComparison = {
+      id: `${Date.now()}-${compareState}`,
+      aState: input.state,
+      bState: compareState,
+      aNetAnnual: result.netAnnual,
+      bNetAnnual: compareResult.result.netAnnual,
+      aNetPerPeriod: result.netPerPeriod,
+      bNetPerPeriod: compareResult.result.netPerPeriod,
+      savedAt: new Date().toISOString(),
+    };
+    const next = [entry, ...savedComparisons].slice(0, 8);
+    setSavedComparisons(next);
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+    } catch {
+      /* storage may be blocked */
+    }
+    trackEvent('comparison_save', { state_a: input.state, state_b: compareState });
+    showToast(T.compareToastSaved);
+  }
+
+  function clearSavedComparisons() {
+    setSavedComparisons([]);
+    try {
+      localStorage.removeItem(SAVED_KEY);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  async function downloadCompareImage() {
+    if (!compareResult || !compareState) return;
+    const ok = await downloadComparisonImage({
+      title: `${stateLabelText} vs ${stateLabelFor(compareState)}`,
+      aLabel: stateLabelText,
+      bLabel: stateLabelFor(compareState),
+      aNetAnnual: result.netAnnual,
+      bNetAnnual: compareResult.result.netAnnual,
+      aNetPerPeriod: result.netPerPeriod,
+      bNetPerPeriod: compareResult.result.netPerPeriod,
+      perLabel: T.comparePerCheck,
+      url: `${window.location.origin}${window.location.pathname}`,
+    });
+    if (ok) {
+      trackEvent('comparison_image_download', { state: input.state, compare_state: compareState });
       showToast(T.toastImageSaved);
     } else {
       showToast(T.toastImageFailed);
@@ -629,6 +813,12 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
 
           {input.state === 'PA' && (
             <div class="calc-local-grid">
+              <LocalPresetField
+                label={T.localPreset}
+                placeholder={T.localPresetNone}
+                presets={PENNSYLVANIA_LOCAL_PRESETS}
+                onPick={(rate) => update('paLocalRate', rate)}
+              />
               <label class="calc-mini-field calc-col-span-2">
                 <span>{T.paLocal}</span>
                 <span class="calc-input-affix">
@@ -650,6 +840,12 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
 
           {input.state === 'MD' && (
             <div class="calc-local-grid">
+              <LocalPresetField
+                label={T.localPreset}
+                placeholder={T.localPresetNone}
+                presets={MARYLAND_COUNTY_PRESETS}
+                onPick={(rate) => update('mdCountyRate', rate)}
+              />
               <label class="calc-mini-field calc-col-span-2">
                 <span>{T.mdCounty}</span>
                 <span class="calc-input-affix">
@@ -671,6 +867,12 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
 
           {input.state === 'IN' && (
             <div class="calc-local-grid">
+              <LocalPresetField
+                label={T.localPreset}
+                placeholder={T.localPresetNone}
+                presets={INDIANA_COUNTIES}
+                onPick={(rate) => update('indianaCountyRate', rate)}
+              />
               <label class="calc-mini-field calc-col-span-2">
                 <span>{T.inCounty}</span>
                 <span class="calc-input-affix">
@@ -692,6 +894,12 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
 
           {input.state === 'KY' && (
             <div class="calc-local-grid">
+              <LocalPresetField
+                label={T.localPreset}
+                placeholder={T.localPresetNone}
+                presets={KENTUCKY_LOCAL_PRESETS}
+                onPick={(rate) => update('kentuckyLocalRate', rate)}
+              />
               <label class="calc-mini-field calc-col-span-2">
                 <span>{T.kentuckyLocal}</span>
                 <span class="calc-input-affix">
@@ -713,6 +921,12 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
 
           {input.state === 'AL' && (
             <div class="calc-local-grid">
+              <LocalPresetField
+                label={T.localPreset}
+                placeholder={T.localPresetNone}
+                presets={ALABAMA_LOCAL_PRESETS}
+                onPick={(rate) => update('alabamaLocalRate', rate)}
+              />
               <label class="calc-mini-field calc-col-span-2">
                 <span>{T.alabamaLocal}</span>
                 <span class="calc-input-affix">
@@ -725,6 +939,60 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
                     placeholder="0"
                     value={numValue(input.alabamaLocalRate)}
                     onInput={(event) => update('alabamaLocalRate', Math.min(6, Math.max(0, toNumber(event))))}
+                  />
+                  <span class="calc-affix-end">%</span>
+                </span>
+              </label>
+            </div>
+          )}
+
+          {input.state === 'DE' && (
+            <div class="calc-local-grid">
+              <LocalPresetField
+                label={T.localPreset}
+                placeholder={T.localPresetNone}
+                presets={DELAWARE_LOCAL_PRESETS}
+                onPick={(rate) => update('delawareLocalRate', rate)}
+              />
+              <label class="calc-mini-field calc-col-span-2">
+                <span>{T.delawareLocal}</span>
+                <span class="calc-input-affix">
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    min="0"
+                    max="6"
+                    step="0.05"
+                    placeholder="0"
+                    value={numValue(input.delawareLocalRate)}
+                    onInput={(event) => update('delawareLocalRate', Math.min(6, Math.max(0, toNumber(event))))}
+                  />
+                  <span class="calc-affix-end">%</span>
+                </span>
+              </label>
+            </div>
+          )}
+
+          {input.state === 'MO' && (
+            <div class="calc-local-grid">
+              <LocalPresetField
+                label={T.localPreset}
+                placeholder={T.localPresetNone}
+                presets={MISSOURI_LOCAL_PRESETS}
+                onPick={(rate) => update('missouriLocalRate', rate)}
+              />
+              <label class="calc-mini-field calc-col-span-2">
+                <span>{T.missouriLocal}</span>
+                <span class="calc-input-affix">
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    min="0"
+                    max="6"
+                    step="0.05"
+                    placeholder="0"
+                    value={numValue(input.missouriLocalRate)}
+                    onInput={(event) => update('missouriLocalRate', Math.min(6, Math.max(0, toNumber(event))))}
                   />
                   <span class="calc-affix-end">%</span>
                 </span>
@@ -1004,20 +1272,14 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
               </Icon>
               {T.copySummary}
             </button>
-            <button
-              type="button"
-              class="calc-action calc-action--icon"
-              onClick={() => {
-                trackEvent('print_estimate', { state: input.state });
-                window.print();
-              }}
-              aria-label={T.print}
-              title={T.print}
-            >
-              <Icon size={16}>
-                <path d="M5 6.5V3h8v3.5M5 12.5H3.5V8.5A1.5 1.5 0 015 7h8a1.5 1.5 0 011.5 1.5v4H13" />
-                <rect x="5" y="10.5" width="8" height="4.5" rx="1" />
-              </Icon>
+            <button type="button" class="calc-action" onClick={downloadCsv}>
+              {T.downloadCsv}
+            </button>
+            <button type="button" class="calc-action" onClick={() => shareTo('x')}>
+              {T.shareX}
+            </button>
+            <button type="button" class="calc-action" onClick={() => shareTo('whatsapp')}>
+              {T.shareWhatsapp}
             </button>
             <button
               type="button"
@@ -1029,6 +1291,20 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
               <Icon size={16}>
                 <path d="M9 3v8.5M5.8 8.3L9 11.5l3.2-3.2M4 14.5h10" />
               </Icon>
+            </button>
+            <button
+              type="button"
+              class="calc-action"
+              onClick={() => {
+                trackEvent('print_estimate', { state: input.state });
+                window.print();
+              }}
+            >
+              <Icon size={16}>
+                <path d="M5 6.5V3h8v3.5M5 12.5H3.5V8.5A1.5 1.5 0 015 7h8a1.5 1.5 0 011.5 1.5v4H13" />
+                <rect x="5" y="10.5" width="8" height="4.5" rx="1" />
+              </Icon>
+              {T.print}
             </button>
           </div>
 
@@ -1043,6 +1319,86 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
               </Icon>
               {toast}
             </div>
+          )}
+        </div>
+      </div>
+
+      {/* Compare mode */}
+      <div class="calc-compare no-print">
+        <div class="calc-compare-head">
+          <div>
+            <h2>{T.compareTitle}</h2>
+            <p>{T.compareAnnual} · {T.comparePerCheck}</p>
+          </div>
+          <label class="calc-compare-select">
+            <span class="sr-only">{T.compareWith}</span>
+            <select
+              value={compareState}
+              onChange={(event) => {
+                markUsed();
+                const value = (event.currentTarget as HTMLSelectElement).value as StateKey | '';
+                setCompareState(value);
+                trackEvent('compare_state', { state: value || 'none' });
+              }}
+            >
+              <option value="">{T.compareNone}</option>
+              {STATE_OPTIONS.filter((option) => option.value !== 'OTHER' && option.value !== input.state).map((option) => (
+                <option key={option.value} value={option.value}>
+                  {stateLabelFor(option.value)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {compareResult && compareState && (
+          <div class="calc-compare-body">
+            <div class="calc-compare-cols">
+              <div class="calc-compare-card">
+                <span>{stateLabelText}</span>
+                <strong>{money(result.netPerPeriod)}</strong>
+                <small>{money(result.netAnnual)} / {locale === 'es' ? 'año' : 'yr'}</small>
+              </div>
+              <div class="calc-compare-card is-compare">
+                <span>{stateLabelFor(compareState)}</span>
+                <strong>{money(compareResult.result.netPerPeriod)}</strong>
+                <small>{money(compareResult.result.netAnnual)} / {locale === 'es' ? 'año' : 'yr'}</small>
+              </div>
+            </div>
+            <p class="calc-compare-diff">
+              {T.compareDiffYear}: <strong>{money(compareResult.result.netAnnual - result.netAnnual)}</strong>
+              <span aria-hidden="true"> · </span>
+              {T.compareDiffCheck}: <strong>{money(compareResult.result.netPerPeriod - result.netPerPeriod)}</strong>
+            </p>
+            <div class="calc-compare-actions">
+              <button type="button" class="calc-action calc-action--primary" onClick={saveComparison}>
+                {T.compareSave}
+              </button>
+              <button type="button" class="calc-action" onClick={downloadCompareImage}>
+                {T.compareImage}
+              </button>
+            </div>
+          </div>
+        )}
+        <div class="calc-compare-saved">
+          <h3>{T.compareSaved}</h3>
+          {savedComparisons.length === 0 ? (
+            <p>{T.compareEmpty}</p>
+          ) : (
+            <ul>
+              {savedComparisons.map((item) => (
+                <li key={item.id}>
+                  <strong>
+                    {stateLabelFor(item.aState)} vs {stateLabelFor(item.bState)}
+                  </strong>
+                  : {money(item.aNetAnnual)} vs {money(item.bNetAnnual)} ({money(item.bNetAnnual - item.aNetAnnual)} / {locale === 'es' ? 'año' : 'yr'})
+                </li>
+              ))}
+            </ul>
+          )}
+          {savedComparisons.length > 0 && (
+            <button type="button" class="calc-compare-clear" onClick={clearSavedComparisons}>
+              {T.compareClear}
+            </button>
           )}
         </div>
       </div>
