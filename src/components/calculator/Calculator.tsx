@@ -669,6 +669,69 @@ export default function Calculator({ defaultState = 'TX', locale = 'en' }: Props
             </div>
           )}
 
+          {input.state === 'IN' && (
+            <div class="calc-local-grid">
+              <label class="calc-mini-field calc-col-span-2">
+                <span>{T.inCounty}</span>
+                <span class="calc-input-affix">
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    min="0"
+                    max="3"
+                    step="0.01"
+                    placeholder="0"
+                    value={numValue(input.indianaCountyRate)}
+                    onInput={(event) => update('indianaCountyRate', Math.min(3, Math.max(0, toNumber(event))))}
+                  />
+                  <span class="calc-affix-end">%</span>
+                </span>
+              </label>
+            </div>
+          )}
+
+          {input.state === 'KY' && (
+            <div class="calc-local-grid">
+              <label class="calc-mini-field calc-col-span-2">
+                <span>{T.kentuckyLocal}</span>
+                <span class="calc-input-affix">
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    min="0"
+                    max="6"
+                    step="0.05"
+                    placeholder="0"
+                    value={numValue(input.kentuckyLocalRate)}
+                    onInput={(event) => update('kentuckyLocalRate', Math.min(6, Math.max(0, toNumber(event))))}
+                  />
+                  <span class="calc-affix-end">%</span>
+                </span>
+              </label>
+            </div>
+          )}
+
+          {input.state === 'AL' && (
+            <div class="calc-local-grid">
+              <label class="calc-mini-field calc-col-span-2">
+                <span>{T.alabamaLocal}</span>
+                <span class="calc-input-affix">
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    min="0"
+                    max="6"
+                    step="0.05"
+                    placeholder="0"
+                    value={numValue(input.alabamaLocalRate)}
+                    onInput={(event) => update('alabamaLocalRate', Math.min(6, Math.max(0, toNumber(event))))}
+                  />
+                  <span class="calc-affix-end">%</span>
+                </span>
+              </label>
+            </div>
+          )}
+
           {/* Advanced details */}
           <details class="calc-adv">
             <summary>

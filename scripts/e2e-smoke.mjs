@@ -95,6 +95,18 @@ try {
       ['washington-paycheck-calculator', '$1,907.73'],
       ['massachusetts-paycheck-calculator', '$1,823.15'],
       ['maryland-paycheck-calculator', '$1,773.45'],
+      ['connecticut-paycheck-calculator', '$1,840.02'],
+      ['utah-paycheck-calculator', '$1,838.00'],
+      ['iowa-paycheck-calculator', '$1,872.58'],
+      ['kentucky-paycheck-calculator', '$1,864.59'],
+      ['louisiana-paycheck-calculator', '$1,885.21'],
+      ['nevada-paycheck-calculator', '$1,940.69'],
+      ['tennessee-paycheck-calculator', '$1,940.69'],
+      ['indiana-paycheck-calculator', '$1,874.88'],
+      ['oklahoma-paycheck-calculator', '$1,857.83'],
+      ['south-carolina-paycheck-calculator', '$1,856.02'],
+      ['alabama-paycheck-calculator', '$1,844.06'],
+      ['kansas-paycheck-calculator', '$1,842.68'],
     ];
     for (const [slug, expectedNet] of expectedStates) {
       await page.goto(`${base}/${slug}/`, { waitUntil: 'domcontentloaded' });
@@ -118,6 +130,25 @@ try {
       (await page.locator('.calc-net-amount').innerText()).trim() === '$1,773.45',
       'Home state selector did not switch to Maryland',
     );
+    await page.locator('.calc-state-select select').selectOption('IN');
+    await page.waitForTimeout(150);
+    check(
+      (await page.locator('.calc-net-amount').innerText()).trim() === '$1,874.88',
+      'Home state selector did not switch to Indiana',
+    );
+    check((await page.locator('.calc-local-grid').count()) >= 1, 'IN county rate field missing after state switch');
+    await page.locator('.calc-local-grid input[type="number"]').first().fill('2.02');
+    await page.waitForTimeout(150);
+    check(
+      (await page.locator('.calc-net-amount').innerText()).trim() !== '$1,874.88',
+      'IN county rate did not change take-home pay',
+    );
+    await page.locator('.calc-state-select select').selectOption('KY');
+    await page.waitForTimeout(150);
+    check((await page.locator('.calc-local-grid').count()) >= 1, 'KY local occupational tax field missing after state switch');
+    await page.locator('.calc-state-select select').selectOption('AL');
+    await page.waitForTimeout(150);
+    check((await page.locator('.calc-local-grid').count()) >= 1, 'AL local occupational tax field missing after state switch');
     await context.close();
   }
 
@@ -157,6 +188,18 @@ try {
       ['calculadora-de-cheque-washington', '$1,907.73'],
       ['calculadora-de-cheque-massachusetts', '$1,823.15'],
       ['calculadora-de-cheque-maryland', '$1,773.45'],
+      ['calculadora-de-cheque-connecticut', '$1,840.02'],
+      ['calculadora-de-cheque-utah', '$1,838.00'],
+      ['calculadora-de-cheque-iowa', '$1,872.58'],
+      ['calculadora-de-cheque-kentucky', '$1,864.59'],
+      ['calculadora-de-cheque-luisiana', '$1,885.21'],
+      ['calculadora-de-cheque-nevada', '$1,940.69'],
+      ['calculadora-de-cheque-tennessee', '$1,940.69'],
+      ['calculadora-de-cheque-indiana', '$1,874.88'],
+      ['calculadora-de-cheque-oklahoma', '$1,857.83'],
+      ['calculadora-de-cheque-carolina-del-sur', '$1,856.02'],
+      ['calculadora-de-cheque-alabama', '$1,844.06'],
+      ['calculadora-de-cheque-kansas', '$1,842.68'],
     ];
     for (const [slug, expectedNet] of esStates) {
       await page.goto(`${base}/es/${slug}/`, { waitUntil: 'domcontentloaded' });
@@ -414,6 +457,11 @@ try {
       searchIndex.some((item) => item.l === 'es' && item.p === '/es/calculadora-de-cheque-maryland/'),
       'search-index.json missing Spanish Maryland calculator',
     );
+    check(
+      searchIndex.some((item) => item.l === 'en' && item.p === '/connecticut-paycheck-calculator/') &&
+        searchIndex.some((item) => item.l === 'es' && item.p === '/es/calculadora-de-cheque-kansas/'),
+      'search-index.json missing new state calculators',
+    );
     await context.close();
   }
 
@@ -435,7 +483,7 @@ try {
   /* 6. Mobile layout: no horizontal overflow, mobile nav works */
   {
     const { context, page } = await newPage({ width: 390, height: 844 });
-    for (const path of ['/', '/bonus-tax-calculator/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/guides/w2-vs-1099-taxes/', '/privacy-policy/', '/calculators/', '/search/', '/updates/', '/editorial-policy/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/guias/texas-vs-florida-vs-nyc-comparacion/', '/es/guias/hsa-vs-fsa-2027/', '/es/herramientas/', '/es/calculadora-de-bonos/', '/es/calculadora-de-pago-neto-deseado/', '/es/calculadora-de-cheque-maryland/', '/es/privacidad/', '/es/embed/', '/es/calculadoras/', '/es/buscar/', '/es/actualizaciones/', '/es/politica-editorial/']) {
+    for (const path of ['/', '/connecticut-paycheck-calculator/', '/south-carolina-paycheck-calculator/', '/alabama-paycheck-calculator/', '/bonus-tax-calculator/', '/guides/', '/guides/texas-vs-florida-vs-nyc-paycheck-comparison/', '/guides/w2-vs-1099-taxes/', '/privacy-policy/', '/calculators/', '/search/', '/updates/', '/editorial-policy/', '/es/', '/es/guias/', '/es/guias/tabla-de-salario-por-hora/', '/es/guias/texas-vs-florida-vs-nyc-comparacion/', '/es/guias/hsa-vs-fsa-2027/', '/es/herramientas/', '/es/calculadora-de-bonos/', '/es/calculadora-de-pago-neto-deseado/', '/es/calculadora-de-cheque-maryland/', '/es/calculadora-de-cheque-indiana/', '/es/calculadora-de-cheque-carolina-del-sur/', '/es/privacidad/', '/es/embed/', '/es/calculadoras/', '/es/buscar/', '/es/actualizaciones/', '/es/politica-editorial/']) {
       await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(150);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);

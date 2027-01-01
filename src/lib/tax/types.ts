@@ -21,6 +21,18 @@ export type StateKey =
   | 'WA'
   | 'MA'
   | 'MD'
+  | 'CT'
+  | 'UT'
+  | 'IA'
+  | 'KY'
+  | 'LA'
+  | 'NV'
+  | 'TN'
+  | 'IN'
+  | 'OK'
+  | 'SC'
+  | 'AL'
+  | 'KS'
   | 'OTHER';
 
 export type NyResidency = 'nyc' | 'yonkers' | 'ny_state';
@@ -96,6 +108,12 @@ export interface CalculatorInput {
   paLocalRate: number;
   /** Maryland county income tax rate in percent (2.25–3.3%). */
   mdCountyRate: number;
+  /** Indiana county income tax rate in percent (0–3%). */
+  indianaCountyRate: number;
+  /** Kentucky local occupational tax rate in percent (e.g. Louisville 2.2%, Lexington 2.25%). */
+  kentuckyLocalRate: number;
+  /** Alabama city occupational tax rate in percent (varies by city; 0 if none). */
+  alabamaLocalRate: number;
 }
 
 export type PayBucket =

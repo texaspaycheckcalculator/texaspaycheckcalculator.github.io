@@ -169,7 +169,31 @@ const EXPECTED_ROUTES = [
   'washington-paycheck-calculator/index.html',
   'massachusetts-paycheck-calculator/index.html',
   'maryland-paycheck-calculator/index.html',
+  'connecticut-paycheck-calculator/index.html',
+  'utah-paycheck-calculator/index.html',
+  'iowa-paycheck-calculator/index.html',
+  'kentucky-paycheck-calculator/index.html',
+  'louisiana-paycheck-calculator/index.html',
+  'nevada-paycheck-calculator/index.html',
+  'tennessee-paycheck-calculator/index.html',
+  'indiana-paycheck-calculator/index.html',
+  'oklahoma-paycheck-calculator/index.html',
+  'south-carolina-paycheck-calculator/index.html',
+  'alabama-paycheck-calculator/index.html',
+  'kansas-paycheck-calculator/index.html',
   'es/index.html',
+  'es/calculadora-de-cheque-connecticut/index.html',
+  'es/calculadora-de-cheque-utah/index.html',
+  'es/calculadora-de-cheque-iowa/index.html',
+  'es/calculadora-de-cheque-kentucky/index.html',
+  'es/calculadora-de-cheque-luisiana/index.html',
+  'es/calculadora-de-cheque-nevada/index.html',
+  'es/calculadora-de-cheque-tennessee/index.html',
+  'es/calculadora-de-cheque-indiana/index.html',
+  'es/calculadora-de-cheque-oklahoma/index.html',
+  'es/calculadora-de-cheque-carolina-del-sur/index.html',
+  'es/calculadora-de-cheque-alabama/index.html',
+  'es/calculadora-de-cheque-kansas/index.html',
   'es/calculadora-de-cheque-california/index.html',
   'es/calculadora-de-cheque-nyc/index.html',
   'es/calculadora-de-cheque-maryland/index.html',
@@ -237,7 +261,7 @@ for (const route of EXPECTED_ROUTES) {
 }
 
 // Sitemap count sanity
-if (sitemapPaths.size < 112) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
+if (sitemapPaths.size < 136) warnings.push(`Sitemap has ${sitemapPaths.size} URLs — update validate-dist if intentional`);
 
 // hreflang pairs: English home and Spanish home must point at each other, and Spanish pages must declare es-US
 const hreflangChecks = [
@@ -271,6 +295,20 @@ const hreflangChecks = [
   ['es/guias/w2-vs-1099-impuestos/index.html', 'en-US', '/guides/w2-vs-1099-taxes/'],
   ['guides/hsa-vs-fsa-2027/index.html', 'es-US', '/es/guias/hsa-vs-fsa-2027/'],
   ['guides/tax-refund-under-withholding/index.html', 'es-US', '/es/guias/reembolso-o-deuda-de-impuestos/'],
+  ['connecticut-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-connecticut/'],
+  ['es/calculadora-de-cheque-connecticut/index.html', 'en-US', '/connecticut-paycheck-calculator/'],
+  ['utah-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-utah/'],
+  ['iowa-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-iowa/'],
+  ['kentucky-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-kentucky/'],
+  ['louisiana-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-luisiana/'],
+  ['nevada-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-nevada/'],
+  ['tennessee-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-tennessee/'],
+  ['indiana-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-indiana/'],
+  ['oklahoma-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-oklahoma/'],
+  ['south-carolina-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-carolina-del-sur/'],
+  ['alabama-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-alabama/'],
+  ['kansas-paycheck-calculator/index.html', 'es-US', '/es/calculadora-de-cheque-kansas/'],
+  ['es/calculadora-de-cheque-kansas/index.html', 'en-US', '/kansas-paycheck-calculator/'],
 ];
 for (const [file, hreflang, expectedPath] of hreflangChecks) {
   const full = path.join(DIST, file);

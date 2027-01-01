@@ -322,6 +322,132 @@ describe('Maryland', () => {
   });
 });
 
+describe('Connecticut', () => {
+  it('applies 2027 brackets, exemption phase-out, add-back, credit and Paid Leave', () => {
+    const result = calculatePaycheck(input({ state: 'CT' }));
+    expect(result.stateIncomeTax).toBe(2317.5);
+    expect(result.stateLeave).toBe(300);
+    expect(result.netAnnual).toBe(47840.5);
+  });
+
+  it('uses the wider joint schedule for married filing jointly', () => {
+    const result = calculatePaycheck(input({ state: 'CT', filingStatus: 'mfj' }));
+    expect(result.stateIncomeTax).toBe(1494);
+    expect(result.netAnnual).toBe(50912);
+  });
+});
+
+describe('Utah', () => {
+  it('applies the 4.45% flat rate and phase-out withholding allowance', () => {
+    const result = calculatePaycheck(input({ state: 'UT' }));
+    expect(result.stateIncomeTax).toBe(2670);
+    expect(result.netAnnual).toBe(47788);
+
+    const lower = calculatePaycheck(input({ state: 'UT', annualSalary: 40000 }));
+    expect(lower.stateIncomeTax).toBe(1693.48);
+  });
+});
+
+describe('Iowa', () => {
+  it('applies the 3.8% flat rate after the 2027 withholding deduction', () => {
+    const result = calculatePaycheck(input({ state: 'IA' }));
+    expect(result.stateIncomeTax).toBe(1770.8);
+    expect(result.netAnnual).toBe(48687.2);
+  });
+});
+
+describe('Kentucky', () => {
+  it('applies the 3.5% flat rate after the $3,470 standard deduction', () => {
+    const result = calculatePaycheck(input({ state: 'KY' }));
+    expect(result.stateIncomeTax).toBe(1978.55);
+    expect(result.netAnnual).toBe(48479.45);
+  });
+
+  it('adds an optional local occupational tax on gross wages', () => {
+    const result = calculatePaycheck(input({ state: 'KY', kentuckyLocalRate: 2.2 }));
+    expect(result.localTax).toBe(1320);
+    expect(result.netAnnual).toBe(47159.45);
+  });
+});
+
+describe('Louisiana', () => {
+  it('uses the 3.09% withholding rate after the 2027 L-4 standard deduction', () => {
+    const result = calculatePaycheck(input({ state: 'LA' }));
+    expect(result.stateIncomeTax).toBe(1442.63);
+    expect(result.netAnnual).toBe(49015.37);
+  });
+});
+
+describe('Nevada and Tennessee', () => {
+  it('have no state income tax or employee leave deduction', () => {
+    for (const state of ['NV', 'TN'] as const) {
+      const result = calculatePaycheck(input({ state }));
+      expect(result.stateIncomeTax).toBe(0);
+      expect(result.localTax).toBe(0);
+      expect(result.stateLeave).toBe(0);
+      expect(result.netAnnual).toBe(50458);
+    }
+  });
+});
+
+describe('Indiana', () => {
+  it('applies the 2.9% state rate after the $1,000 personal exemption', () => {
+    const result = calculatePaycheck(input({ state: 'IN' }));
+    expect(result.stateIncomeTax).toBe(1711);
+    expect(result.localTax).toBe(0);
+    expect(result.netAnnual).toBe(48747);
+  });
+
+  it('adds county income tax on the same taxable wages', () => {
+    const result = calculatePaycheck(input({ state: 'IN', indianaCountyRate: 2.02 }));
+    expect(result.localTax).toBe(1191.8);
+    expect(result.netAnnual).toBe(47555.2);
+  });
+});
+
+describe('Oklahoma', () => {
+  it('applies the 0%–4.5% brackets after the standard deduction and exemption', () => {
+    const result = calculatePaycheck(input({ state: 'OK' }));
+    expect(result.stateIncomeTax).toBe(2154.5);
+    expect(result.netAnnual).toBe(48303.5);
+  });
+});
+
+describe('South Carolina', () => {
+  it('applies the 2027 withholding formula with SCIAD and one allowance', () => {
+    const result = calculatePaycheck(input({ state: 'SC' }));
+    expect(result.stateIncomeTax).toBe(2201.6);
+    expect(result.netAnnual).toBe(48256.4);
+  });
+});
+
+describe('Alabama', () => {
+  it('subtracts federal tax withheld, the sliding deduction and exemption before 2%–5% brackets', () => {
+    const result = calculatePaycheck(input({ state: 'AL' }));
+    expect(result.stateIncomeTax).toBe(2512.4);
+    expect(result.netAnnual).toBe(47945.6);
+  });
+
+  it('adds an optional local occupational tax on gross wages', () => {
+    const result = calculatePaycheck(input({ state: 'AL', alabamaLocalRate: 1 }));
+    expect(result.localTax).toBe(600);
+    expect(result.netAnnual).toBe(47345.6);
+  });
+});
+
+describe('Kansas', () => {
+  it('applies 5.2% and 5.58% brackets after the standard deduction and personal exemption', () => {
+    const result = calculatePaycheck(input({ state: 'KS' }));
+    expect(result.stateIncomeTax).toBe(2548.31);
+    expect(result.netAnnual).toBe(47909.69);
+  });
+
+  it('includes the extra $2,320 head-of-household exemption', () => {
+    const result = calculatePaycheck(input({ state: 'KS', filingStatus: 'hoh' }));
+    expect(result.stateIncomeTax).toBeCloseTo(2275.17, 2);
+  });
+});
+
 describe('Other state (federal only)', () => {
   it('returns federal taxes only and a warning', () => {
     const result = calculatePaycheck(input({ state: 'OTHER' }));

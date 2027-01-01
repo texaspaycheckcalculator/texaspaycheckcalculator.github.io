@@ -159,11 +159,12 @@ ${guides}
 
 ## Español (Spanish edition)
 
-- [Inicio en español](${base}/es/): calculadora de cheque de pago de Texas y selector de 18 estados y ciudades, con reglas de 2027.
-- [Guías en español](${base}/es/guias/): FICA, OASDI, FIT, YTD, tabla de salario por hora, impuestos retenidos, cheques de pago al año y comparación Texas/Florida/NYC.
-- [Herramientas en español](${base}/es/herramientas/): bonos, comparar ofertas, pago neto deseado, salario por hora, aumentos, impuestos 1099, costo de empleador y 401(k).
+- [Inicio en español](${base}/es/): calculadora de cheque de pago de Texas y selector de 30 estados y ciudades, con reglas de 2027.
+- [Guías en español](${base}/es/guias/): 15 guías sobre FICA, OASDI, FIT, YTD, tabla de salario por hora, impuestos retenidos, cheques de pago al año, comparación Texas/Florida/NYC, W-2 vs 1099, finiquito, recibo de pago, 401(k), horas extra, HSA/FSA y reembolsos.
+- [Herramientas en español](${base}/es/herramientas/): 13 herramientas — bonos, comparar ofertas, pago neto deseado, salario por hora, aumentos, impuestos 1099, costo de empleador, 401(k), retención W-4, horas extra, finiquito, ahorro HSA/FSA y frecuencia de pago.
 - [Metodología en español](${base}/es/metodologia/): supuestos, fuentes oficiales y límites de las estimaciones.
 - [Privacidad en español](${base}/es/privacidad/): datos locales, Consent Mode v2 y opciones de cookies.
+- [Directorio en español](${base}/es/calculadoras/) y [búsqueda](${base}/es/buscar/): todas las calculadoras, herramientas y guías en un solo lugar.
 
 ## Calculadoras en español (Spanish calculators)
 
@@ -184,6 +185,9 @@ ${esTools}
 - [Privacy policy](${base}/privacy-policy/): calculator data stays in the browser; sharing links encode inputs in the URL; Google Tag Manager disclosure.
 - [Terms of use](${base}/terms/): acceptable use, intellectual property, third-party links and liability limits.
 - [Disclaimer](${base}/disclaimer/): estimates only, no professional advice, no affiliation with ADP or government agencies.
+- [Site updates](${base}/updates/): public changelog of calculators, tools, guides and corrections.
+- [Editorial policy](${base}/editorial-policy/): how rates are researched, reviewed and corrected.
+- [All calculators directory](${base}/calculators/) and [site search](${base}/search/): every calculator, tool and guide in one place.
 
 ## Optional
 
@@ -333,7 +337,7 @@ Index file: ${base}/llms.txt
 # Trust and legal summary
 
 ## About and methodology
-${base}/about/ — Independent editorial team. 2027 federal withholding follows IRS Publication 15-T Worksheet 1A; FICA uses the 2027 Social Security wage base of $192,300, Medicare 1.45% and Additional Medicare 0.9% over $200,000. State rules cover Texas, Florida, New York City, Illinois, Ohio, Michigan, Colorado and Oregon, including local taxes where modeled. Estimates assume one job, a full year of residency and no supplemental wages unless W-4 entries are added.
+${base}/about/ — Independent editorial team. 2027 federal withholding follows IRS Publication 15-T Worksheet 1A; FICA uses the 2027 Social Security wage base of $192,300, Medicare 1.45% and Additional Medicare 0.9% over $200,000. State rules cover 30 state and city calculators: Texas, Florida, New York City, Illinois, Ohio, Michigan, Colorado, Oregon, California, New Jersey, Georgia, Arizona, Pennsylvania, North Carolina, Virginia, Washington, Massachusetts, Maryland, Connecticut, Utah, Iowa, Kentucky, Louisiana, Nevada, Tennessee, Indiana, Oklahoma, South Carolina, Alabama and Kansas, including local taxes where modeled. Estimates assume one job, a full year of residency and no supplemental wages unless W-4 entries are added.
 
 ## Privacy
 ${base}/privacy-policy/ — Calculator inputs are processed locally in the browser and are not transmitted or stored. Shared result links encode inputs in the URL. Google Tag Manager container GTM-T4V92LRX is loaded for measurement tags. No accounts, no email collection, no sale of personal information.

@@ -18,6 +18,18 @@ import { virginia } from './pages/virginia';
 import { washington } from './pages/washington';
 import { massachusetts } from './pages/massachusetts';
 import { maryland } from './pages/maryland';
+import { connecticut } from './pages/connecticut';
+import { utah } from './pages/utah';
+import { iowa } from './pages/iowa';
+import { kentucky } from './pages/kentucky';
+import { louisiana } from './pages/louisiana';
+import { nevada } from './pages/nevada';
+import { tennessee } from './pages/tennessee';
+import { indiana } from './pages/indiana';
+import { oklahoma } from './pages/oklahoma';
+import { southCarolina } from './pages/south-carolina';
+import { alabama } from './pages/alabama';
+import { kansas } from './pages/kansas';
 
 export const CALCULATOR_PAGES: CalculatorPageData[] = [
   texas,
@@ -39,6 +51,18 @@ export const CALCULATOR_PAGES: CalculatorPageData[] = [
   washington,
   massachusetts,
   maryland,
+  connecticut,
+  utah,
+  iowa,
+  kentucky,
+  louisiana,
+  nevada,
+  tennessee,
+  indiana,
+  oklahoma,
+  southCarolina,
+  alabama,
+  kansas,
 ];
 
 export const HOME_PAGE = texas;

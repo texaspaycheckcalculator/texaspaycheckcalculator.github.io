@@ -7,8 +7,10 @@
         "/",
         "/bonus-tax-calculator/",
         "/guides/what-is-fica-on-my-paycheck/",
+        "/connecticut-paycheck-calculator/",
         "/es/",
-        "/es/calculadora-de-cheque-california/"
+        "/es/calculadora-de-cheque-california/",
+        "/es/calculadora-de-cheque-carolina-del-sur/"
       ],
       "settings": {
         "preset": "desktop",

@@ -32,5 +32,8 @@ export function createDefaultInput(state: StateKey = 'TX'): CalculatorInput {
     oregonArea: 'none',
     paLocalRate: 1,
     mdCountyRate: 3,
+    indianaCountyRate: 0,
+    kentuckyLocalRate: 0,
+    alabamaLocalRate: 0,
   };
 }

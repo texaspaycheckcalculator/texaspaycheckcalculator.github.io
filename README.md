@@ -1,6 +1,6 @@
 ﻿# Texas Paycheck Calculator
 
-Free, independent **2027 paycheck calculators** for 18 state and city tax systems, 8 pay planning tools and 8 plain-English paycheck guides — plus a full **Spanish edition** at `/es/` with 18 localized state/city calculators, 8 Spanish tools, 8 Spanish guides, Spanish trust pages and a Spanish embeddable widget. The site is fully static, privacy-first (all math runs in the browser) and built for GitHub Pages.
+Free, independent **2027 paycheck calculators** for 30 state and city tax systems (including Texas, Florida, NYC, California, Connecticut, Indiana, South Carolina and more), **13 pay planning tools** and **15 plain-English paycheck guides** — plus a full **Spanish edition** at `/es/` with all 30 localized state/city calculators, 13 Spanish tools, 15 Spanish guides, Spanish trust pages, Spanish Open Graph images and a Spanish embeddable widget. The site is fully static, privacy-first (all math runs in the browser) and built for GitHub Pages.
 
 - **Live site:** https://texaspaycheckcalculator.github.io/
 - **Repository:** https://github.com/texaspaycheckcalculator/texaspaycheckcalculator.github.io
@@ -10,7 +10,7 @@ Free, independent **2027 paycheck calculators** for 18 state and city tax system
 
 ## What is included
 
-### State and city paycheck calculators
+### State and city paycheck calculators (30 + ADP salary page)
 
 | URL | Primary keyword | Calculator |
 | --- | --- | --- |
@@ -31,10 +31,22 @@ Free, independent **2027 paycheck calculators** for 18 state and city tax system
 | `/virginia-paycheck-calculator/` | virginia paycheck calculator | 2%-5.75% brackets + $9,200 / $18,400 standard deduction |
 | `/washington-paycheck-calculator/` | washington paycheck calculator | No income tax + PFML 0.8484% + WA Cares 0.58% |
 | `/massachusetts-paycheck-calculator/` | massachusetts paycheck calculator | 5% flat tax + 4% surtax + 0.46% PFML |
-| `/maryland-paycheck-calculator/` | maryland paycheck calculator | 2%-6.5% brackets + county tax input + new 0.45% FAMLI |
-| `/adp-salary-paycheck-calculator/` | adp salary paycheck calculator | Independent salary calculator; 18 state/city calculators + federal-only mode |
+| `/maryland-paycheck-calculator/` | maryland paycheck calculator | 2%-6.5% brackets + county tax input + 0.45% FAMLI |
+| `/connecticut-paycheck-calculator/` | connecticut paycheck calculator | 2%-6.99% brackets, exemption phase-out, add-back, recapture, credit + 0.5% Paid Leave |
+| `/utah-paycheck-calculator/` | utah paycheck calculator | 4.45% flat rate minus phase-out withholding allowance |
+| `/iowa-paycheck-calculator/` | iowa paycheck calculator | 3.8% flat rate after 2027 withholding deduction ($13,400-$26,800) |
+| `/kentucky-paycheck-calculator/` | kentucky paycheck calculator | 3.5% flat rate after $3,470 + optional local occupational tax |
+| `/louisiana-paycheck-calculator/` | louisiana paycheck calculator | Flat 3% tax with 3.09% withholding after L-4 standard deduction |
+| `/nevada-paycheck-calculator/` | nevada paycheck calculator | No state income tax - federal and FICA only |
+| `/tennessee-paycheck-calculator/` | tennessee paycheck calculator | No state income tax on wages - federal and FICA only |
+| `/indiana-paycheck-calculator/` | indiana paycheck calculator | 2.9% state rate after $1,000 personal exemptions + county tax |
+| `/oklahoma-paycheck-calculator/` | oklahoma paycheck calculator | 0%-4.5% brackets + $6,350/$9,350/$12,700 standard deduction |
+| `/south-carolina-paycheck-calculator/` | south carolina paycheck calculator | 1.99%/5.21% withholding formula + SCIAD (10% up to $3,750) + $2,250 allowance |
+| `/alabama-paycheck-calculator/` | alabama paycheck calculator | 2%-5% brackets after federal tax deduction and sliding standard deduction + local occupational tax |
+| `/kansas-paycheck-calculator/` | kansas paycheck calculator | 5.2%/5.58% brackets + $9,160/$18,320 personal exemption |
+| `/adp-salary-paycheck-calculator/` | adp salary paycheck calculator | Independent salary calculator; 30 state/city calculators + federal-only mode |
 
-### Tools
+### Tools (13)
 
 | URL | Tool |
 | --- | --- |
@@ -46,24 +58,32 @@ Free, independent **2027 paycheck calculators** for 18 state and city tax system
 | `/1099-tax-calculator/` | Self-employment tax, income tax and quarterly set-aside |
 | `/employer-payroll-tax-calculator/` | Employer FICA, FUTA and state unemployment cost |
 | `/401k-calculator/` | 401(k) deferral, tax savings and take-home impact |
+| `/w4-withholding-calculator/` | Federal withholding per paycheck from W-4 Steps 2, 3 and 4 |
+| `/overtime-pay-calculator/` | Time-and-a-half and double-time gross pay with estimated take-home |
+| `/severance-pay-calculator/` | Severance take-home with 22% supplemental withholding, FICA and state tax |
+| `/hsa-fsa-tax-savings-calculator/` | Income tax + FICA savings from HSA/FSA payroll contributions |
+| `/pay-frequency-converter/` | Convert one salary into weekly, biweekly, semimonthly and monthly gross and net |
 
 ### Guides and trust pages
 
-- Guides hub: `/guides/` and 8 guides (`hourly-to-salary-chart`, `what-is-fica-on-my-paycheck`, `what-is-oasdi-on-my-paycheck`, `what-is-fit-on-my-paycheck`, `how-many-paychecks-in-a-year`, `how-much-tax-is-taken-out-of-my-paycheck`, `what-does-ytd-mean-on-a-paycheck`, `texas-vs-florida-vs-nyc-paycheck-comparison`).
-- Trust pages: `/about/` (methodology), `/contact/`, `/privacy-policy/`, `/terms/`, `/disclaimer/`.
+- Guides hub `/guides/` and 15 guides: `hourly-to-salary-chart`, `what-is-fica-on-my-paycheck`, `what-is-oasdi-on-my-paycheck`, `what-is-fit-on-my-paycheck`, `how-many-paychecks-in-a-year`, `how-much-tax-is-taken-out-of-my-paycheck`, `what-does-ytd-mean-on-a-paycheck`, `texas-vs-florida-vs-nyc-paycheck-comparison`, `w2-vs-1099-taxes`, `severance-pay-tax`, `how-to-read-pay-stub`, `401k-contribution-limits-2027`, `overtime-pay-rules-2027`, `hsa-vs-fsa-2027`, `tax-refund-under-withholding`.
+- Directory hubs: `/calculators/` and `/es/calculadoras/`.
+- Site search: `/search/` and `/es/buscar/` backed by `/search-index.json`.
+- Trust pages: `/about/` (methodology), `/contact/`, `/privacy-policy/`, `/terms/`, `/disclaimer/`, `/updates/`, `/editorial-policy/`.
+- Page feedback widget (yes/no) pushes a generic `page_feedback` dataLayer event.
 - Embeddable widget: `/embed/` (noindex, no analytics, iframe-friendly).
 - Custom `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt`.
 
 ### Spanish edition (`/es/`)
 
 - Spanish home `/es/` = **Calculadora de cheque de pago de Texas**, with quick Texas / Florida / NYC tabs and a fully translated calculator UI (labels, state-specific fields, breakdown, result card, warnings, share summary and PNG result card).
-- 17 more Spanish state/city calculators at `/es/calculadora-de-cheque-{estado}/` (e.g. `/es/calculadora-de-cheque-california/`, `/es/calculadora-de-cheque-nueva-jersey/`, `/es/calculadora-de-cheque-maryland/`), built from `src/data/es/` with all dollar figures computed by the same 2027 tax engine.
-- Spanish tools hub `/es/herramientas/` and all 8 tools fully localized in UI + page content: bonos, comparar ofertas, pago neto deseado, salario por hora, aumento de sueldo, impuestos 1099, costo de empleador y 401(k) (`src/components/tools/ToolIslandEs.tsx`, `src/data/es/tools.ts`).
-- Spanish guides hub `/es/guias/` and all 8 guides translated/adapted: tabla de salario por hora, qué es FICA, qué es OASDI, qué es FIT, qué significa YTD, cuánto impuesto se quita, cuántos cheques de pago hay en un año y Texas vs. Florida vs. NYC.
-- Spanish trust pages: `/es/metodologia/`, `/es/privacidad/`, `/es/contacto/`, `/es/terminos/` and `/es/aviso-legal/`.
+- 29 more Spanish state/city calculators at `/es/calculadora-de-cheque-.../` — all 30 state and city calculators are available in both languages, built from `src/data/es/` with all dollar figures computed by the same 2027 tax engine.
+- Spanish tools hub `/es/herramientas/` and all 13 tools fully localized in UI + page content (`src/components/tools/ToolIslandEs.tsx`, `src/data/es/tools.ts`).
+- Spanish guides hub `/es/guias/` and all 15 guides translated/adapted.
+- Spanish trust pages: `/es/metodologia/`, `/es/privacidad/`, `/es/contacto/`, `/es/terminos/`, `/es/aviso-legal/`, `/es/actualizaciones/` and `/es/politica-editorial/`.
 - Spanish embeddable widget at `/es/embed/` (`EmbedWidgetEs.tsx`, noindex, no analytics, iframe-friendly).
-- Language switcher (`ES` / `EN`) in the header and mobile menu, `lang="es-US"`, `es_US` Open Graph locale and `hreflang` pairs (`en-US`, `es-US`, `x-default`) generated in `BaseLayout.astro` from the route map in `src/lib/i18n.ts` — including all 8 tools and all 8 guides.
-- Spanish nav, footer, consent banner, privacy policy and cookie-settings button are localized. Spanish pages are listed in `sitemap.xml` (82 indexable URLs total) and in a dedicated section of `llms.txt`.
+- Language switcher (`ES` / `EN`) in the header and mobile menu, `lang="es-US"`, `es_US` Open Graph locale and `hreflang` pairs (`en-US`, `es-US`, `x-default`) generated in `BaseLayout.astro` from the route map in `src/lib/i18n.ts` — including every calculator, tool and guide.
+- Spanish nav, footer, consent banner, privacy policy and cookie-settings button are localized. Every Spanish state, tool and guide has its own Spanish Open Graph image (`public/og/es-*.png`), and Spanish pages are listed in `sitemap.xml` and in a dedicated section of `llms.txt` / `llms-full.txt`.
 
 ### Calculator features
 
@@ -72,7 +92,7 @@ Free, independent **2027 paycheck calculators** for 18 state and city tax system
 - Single, married filing jointly, married filing separately and head of household.
 - Traditional 401(k) percentage (capped at the 2027 $25,500 limit), Section 125 health insurance, HSA/FSA and post-tax deductions.
 - Federal W-4 Steps 2, 3 and 4(a)-(c).
-- State-specific fields: NYC residency/PFL/disability, Ohio city and school rates, Michigan city rates, Oregon local taxes, Pennsylvania local EIT and Maryland county rate.
+- State-specific fields: NYC residency/PFL/disability, Ohio city and school rates, Michigan city rates, Oregon local taxes, Pennsylvania local EIT, Maryland county rate, Indiana county rate and Kentucky/Alabama local occupational tax rates.
 - Live result card with take-home per paycheck and per year, stacked pay breakdown, keep rate, total taxes, tax on the next $100 and an itemized table.
 - Copy link (inputs encoded in the URL, no server storage), copy summary, print view and client-side PNG result download.
 - Mobile sticky take-home bar and accessible navigation/FAQ disclosures.
@@ -82,20 +102,21 @@ Free, independent **2027 paycheck calculators** for 18 state and city tax system
 - No backend, database or user accounts. Calculator inputs stay in the browser.
 - Google Tag Manager container `GTM-T4V92LRX` is the only third-party script; direct GA4 tags are not loaded (GA4 runs inside GTM to avoid double counting).
 - **Google Consent Mode v2** defaults `analytics_storage`, `ad_storage`, `ad_user_data` and `ad_personalization` to `denied` before GTM loads. A cookie banner lets visitors accept analytics or reject non-essential storage; the choice is stored in `localStorage` under `tpc_consent_v1` and can be changed from **Cookie settings** in the footer or privacy policy.
-- Interaction events pushed to the data layer contain only generic labels (calculator state, tool name, action name) - never salary or deduction amounts.
+- Interaction events pushed to the data layer contain only generic labels (calculator state, tool name, action name, share/download actions, feedback yes/no) - never salary or deduction amounts.
 - The `/embed/` widget loads no GTM or analytics scripts.
 - The Google tag `<noscript>` iframe was removed so tracking does not bypass consent when JavaScript is disabled.
 
 ## Tech stack
 
 - [Astro 7](https://astro.build/) static site generation
-- [Preact](https://preactjs.com/) islands for the calculators, tools and embed widget
+- [Preact](https://preactjs.com/) islands for the calculators, tools, search, feedback and embed widgets
 - Pure TypeScript tax engine (`src/lib/tax/`)
 - Hand-written CSS with design tokens (`src/styles/global.css`, scoped component styles)
 - Vitest unit tests for the tax engine and tools
 - `sharp` script for icons and Open Graph images
-- Playwright (`playwright-core`) browser smoke tests
-- GitHub Actions: deploy, static validation, E2E smoke tests and weekly tax source monitor
+- Playwright (`playwright-core`) browser smoke tests + `@axe-core/playwright` accessibility audit
+- Lighthouse CI (`@lhci/cli`) performance/accessibility/SEO checks
+- GitHub Actions: deploy, static validation, E2E smoke tests, accessibility, Lighthouse and weekly tax source monitor
 
 ## Local development
 
@@ -114,10 +135,13 @@ npm run check        # Astro + TypeScript diagnostics (astro check)
 npm run og           # regenerate favicon PNGs and OG images (needs sharp)
 npm run validate     # static validation of dist/ (run after build)
 npm run test:e2e     # Playwright smoke tests against dist/
+npm run test:a11y    # axe-core WCAG 2.1 AA audit against dist/
+npm run test:lighthouse # Lighthouse CI against dist/ (run after build)
+npm run test:links   # external link checker
 npm run check:sources # fetch official sources and compare hashes
 ```
 
-For local E2E tests, the script uses `CHROME_PATH` if set, otherwise Windows Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`, otherwise the `chrome` channel. `scripts/serve-dist.mjs` serves `dist/` with gzip like GitHub Pages for local Lighthouse runs:
+For local E2E/a11y/Lighthouse tests, the scripts use `CHROME_PATH` if set, otherwise Windows Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`, otherwise the `chrome` channel. `scripts/serve-dist.mjs` serves `dist/` with gzip like GitHub Pages for local Lighthouse runs:
 
 ```bash
 npm run build
@@ -131,27 +155,30 @@ src/
   components/
     calculator/Calculator.tsx      Preact calculator island
     calculator/calculator.css      Island styles and responsive rules
-    tools/ToolIsland.tsx           8 tool UIs in one Preact island (English)
+    tools/ToolIsland.tsx           13 tool UIs in one Preact island (English)
     tools/ToolIslandEs.tsx         Spanish tool island
     tools/tools.css                Tool styles
     embed/EmbedWidget.tsx          Embeddable widget island (English)
     embed/EmbedWidgetEs.tsx        Embeddable widget island (Spanish)
+    search/SearchIsland.tsx        Preact site search over /search-index.json
+    FeedbackWidget.astro           Yes/no page feedback event
     CalculatorPage.astro           Calculator page shell, calculator island, guide, FAQ, schema
     EditorialPage.astro            Tool and guide page shell
+    CalculatorIndex.astro          Directory hub for /calculators/ and /es/calculadoras/
     ConsentBanner.astro            Consent Mode v2 cookie banner + footer settings hook
     Header.astro / Footer.astro / Logo.astro / TrustLayout.astro
   data/
     site.ts                        Site metadata, calculator nav, tool/guide nav
-    tools.ts                       8 tool landing pages + FAQs + content
-    guides.ts                      8 paycheck guides + FAQs + content
+    tools.ts                       13 tool landing pages + FAQs + content
+    guides.ts                      15 paycheck guides + FAQs + content
     statePageBuilder.ts            Builds state calculator pages from configs
-    pages/*.ts                     Calculator page data for all 18 state/city pages
+    pages/*.ts                     Calculator page data for all 30 state/city pages + ADP salary
     calculator-pages.ts            Page registry
     es/
       statePageBuilderEs.ts        Spanish state page builder (shared 2027 engine)
-      states-1.ts / -2.ts / -3.ts  18 Spanish state calculator configs
-      guides.ts                    8 Spanish guides
-      tools.ts                     8 Spanish tool pages
+      states-1.ts ... states-5.ts  Spanish state calculator configs (30 total)
+      guides.ts                    15 Spanish guides
+      tools.ts                     13 Spanish tool pages
       index.ts                     Spanish page registry
   layouts/BaseLayout.astro         Meta, canonical, OG, hreflang, Consent Mode, GTM, JSON-LD
   layouts/EmbedLayout.astro        Minimal layout for /embed/
@@ -163,7 +190,7 @@ src/
       engine.ts                    Orchestration, breakdown, marginal tax
       types.ts                     Input/result types
     i18n.ts                        Locale type, EN→ES route/hreflang map, ES state nav, tax labels and EN/ES UI dictionaries
-    tools.ts                       Pure calculations for the 8 tools
+    tools.ts                       Pure calculations for the 13 tools
     track.ts                       Generic dataLayer event helper
     imageCard.ts                   Canvas PNG result card generator
     shareState.ts                  URL-safe share encoding/validation
@@ -173,25 +200,32 @@ src/
     index.astro                    Home = Texas
     [slug].astro                   Calculator + tool dynamic route
     guides/                        Guide hub + guide pages
-    es/                            Spanish home, [slug] state calculators + tools, guias/ hub + guides, herramientas/ hub, embed/, metodologia, privacidad, contacto
+    calculators/                   Directory hub
+    search/                        Site search page
+    updates.astro, editorial-policy.astro
+    es/                            Spanish home, [slug] state calculators + tools, guias/ hub + guides, herramientas/ hub, buscador, calculadoras, embed/, metodologia, privacidad, contacto, terminos, aviso-legal, actualizaciones, politica-editorial
     embed/index.astro              Embed widget page + embed code
     about/contact/privacy/terms/disclaimer, 404.astro
-    sitemap.xml.ts, robots.txt.ts, llms*.txt.ts
+    sitemap.xml.ts, robots.txt.ts, llms*.txt.ts, search-index.json.ts
 public/
   favicon.svg, icon-512.png, apple-touch-icon.png, og/*.png, .nojekyll
 tests/
   tax-engine.test.ts
   tools.test.ts
+lighthouserc.json                  Lighthouse CI assertions (5 URLs; a11y/SEO errors >= 0.9)
 scripts/
-  generate-assets.mjs              Icons + OG images
-  validate-dist.mjs                Static validation (links, schema, consent, sitemap)
+  generate-assets.mjs              Icons + EN/ES OG images
+  validate-dist.mjs                Static validation (links, schema, consent, hreflang, sitemap)
   e2e-smoke.mjs                    Playwright browser smoke tests
+  a11y-audit.mjs                   axe-core WCAG 2.1 AA audit
+  check-external-links.mjs         External link checker
   check-tax-sources.mjs            Source monitor + report generator
   tax-sources.json                 Monitored official URLs + hashes
   static-server.mjs, serve-dist.mjs
 .github/workflows/
-  deploy.yml                       Tests, build, validate, E2E, Pages deploy
+  deploy.yml                       Unit tests, build, validate, E2E, a11y, Lighthouse, Pages deploy
   tax-monitor.yml                  Weekly source monitor -> GitHub issue for manual review
+  link-check.yml                   Weekly external link check
 ```
 
 ## Tax engine notes (2027)
@@ -215,8 +249,19 @@ Every rate is centralized in `src/lib/tax/rates2027.ts` with the review date `20
 - **Washington:** no wage income tax; 0.8484% employee PFML share up to $192,300 and 0.58% WA Cares with no cap.
 - **Massachusetts:** 5% flat after $4,400/$6,800/$8,800 personal exemption, 4% surtax above the 2027 draft threshold of $1,143,700, and 0.46% employee PFML up to $192,300.
 - **Maryland:** 2%-6.5% brackets after $3,500/$7,000 standard deduction and $3,200 personal exemption per taxpayer, editable county tax (default 3.0%, range 2.25%-3.3%) and 0.45% employee FAMLI up to $192,300 starting January 1, 2027.
+- **Connecticut:** 2027 TPG-211 withholding with 2%-6.99% brackets (code F single, C MFJ one earner, B HOH, A MFS), phase-out personal exemption, 2% phase-out add-back, recapture and personal tax credit, plus 0.5% employee CT Paid Leave on wages up to $192,300.
+- **Utah:** 4.45% flat rate minus a phase-out withholding allowance ($485 single / $970 married, reduced by 1.3% of wages above $9,348 / $18,696); no local tax.
+- **Iowa:** 3.8% flat rate after a 2027 withholding deduction of $13,400 single/MFS, $20,125 HOH or $26,800 MFJ one-earner; no local tax.
+- **Kentucky:** 3.5% flat rate after the $3,470 standard deduction, plus editable local occupational license tax rate on gross wages; no state personal exemptions.
+- **Louisiana:** flat 3% income tax with 3.09% withholding after the 2027 L-4 standard deduction ($13,313 single/MFS, $26,626 MFJ/HOH/qualifying surviving spouse); no local tax.
+- **Nevada and Tennessee:** no state income tax on wages, no local wage tax and no employee-paid state leave deduction; federal rules + FICA only.
+- **Indiana:** 2.9% state rate for 2027 after $1,000 per personal exemption (one single/MFS/HOH, two MFJ), plus editable county income tax (0.5%-3%) on the same taxable wages.
+- **Oklahoma:** 0% / 2.5% / 3.5% / 4.5% brackets after the $6,350 single / $9,350 HOH / $12,700 joint standard deduction and $1,000 per personal exemption.
+- **South Carolina:** 2027 withholding formula (WH-1603F): 1.99% below $19,000 and 5.21% minus $611.80 above, $2,250 per assumed allowance (1 single/MFS/HOH, 2 MFJ) and SCIAD of 10% of wages capped at $3,750 when at least one allowance is claimed.
+- **Alabama:** 2% / 4% / 5% brackets (double thresholds MFJ) after federal income tax withheld, a sliding standard deduction ($3,000/$4,250/$5,200/$8,500 max to $2,500/$5,000 floors), a $1,500/$3,000 personal exemption and editable local occupational tax on gross wages.
+- **Kansas:** 5.2% / 5.58% brackets after the standard deduction ($3,605 single / $4,120 MFS / $6,180 HOH / $8,240 joint) and personal exemption ($9,160 single/MFS, $18,320 joint, plus $2,320 extra for HOH); no 2027 rate cut.
 
-Each calculation is an annualized estimate. Per-paycheck values are rounded to the cent; annual values use unrounded totals. Expected simplifications and limits are documented on `/about/#methodology` and on each page.
+Each calculation is an annualized estimate. Per-paycheck values are rounded to the cent; annual values use unrounded totals. Expected simplifications and limits are documented on `/about/#methodology` and on each page. State rules are reviewed manually from official sources; the source monitor never auto-publishes changes.
 
 ## Source monitor (manual review only)
 
@@ -235,8 +280,8 @@ The workflow **never edits rates or publishes changes automatically**. A human r
 - Exact primary keywords in title/H1/URL; secondary variants are handled as H2/H3/FAQ on the same page rather than thin duplicate URLs.
 - Home (`/`) is the Texas calculator and also exposes quick tabs for Florida and NYC.
 - `sitemap.xml` and `robots.txt` are generated at build time from the page registry.
-- `llms.txt` (concise AI index) and `llms-full.txt` (full guide + FAQ text) follow the [llmstxt.org](https://llmstxt.org/) convention for AI crawlers and assistants; both are generated from the same page data.
-- Trust content (methodology, official sources, privacy, terms, disclaimer) supports finance/YMYL E-E-A-T.
+- `llms.txt` (concise AI index) and `llms-full.txt` (full guide + FAQ text in English and Spanish) follow the [llmstxt.org](https://llmstxt.org/) convention for AI crawlers and assistants; both are generated from the same page data.
+- Trust content (methodology, official sources, privacy, terms, disclaimer, updates, editorial policy) supports finance/YMYL E-E-A-T.
 - No competitor copy, images or branding were copied; all guide text and graphics are original.
 
 ### Validation gates
@@ -249,11 +294,11 @@ The workflow **never edits rates or publishes changes automatically**. A human r
 - internal links/assets (including guide, tool and state cross-links) and local OG images,
 - GTM presence, Consent Mode default appearing before GTM loads, and no direct GA4 `gtag/js` script.
 
-`npm run test:e2e` drives Chrome through the English and Spanish editions (state switching, localized calculator/tool labels, consent banner, language switcher, Spanish guides and trust pages, Spanish tools and embed), all 8 English tools, guide hub and guides, embed widget, new state calculators and mobile overflow/navigation.
+`npm run test:e2e` drives Chrome through the English and Spanish editions (all new state calculators and state switching, localized calculator/tool labels, consent banner, language switcher, Spanish guides and trust pages, Spanish tools and embed, search, feedback widget, directory hubs), all 13 English tools, guide hub and guides, embed widget and mobile overflow/navigation. `npm run test:a11y` runs axe-core WCAG 2.1 AA audits; `npm run test:lighthouse` runs Lighthouse CI assertions.
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml`: installs dependencies, runs unit tests, builds the static site, validates `dist/`, installs Chrome and runs the Playwright smoke suite, then deploys `dist/` through GitHub Pages. The repository name `texaspaycheckcalculator.github.io` makes the site root URL `https://texaspaycheckcalculator.github.io/`.
+Pushing to `main` runs `.github/workflows/deploy.yml`: installs dependencies, runs unit tests, builds the static site, validates `dist/`, installs Chrome and runs the Playwright smoke suite, accessibility audit and Lighthouse CI, then deploys `dist/` through GitHub Pages. The repository name `texaspaycheckcalculator.github.io` makes the site root URL `https://texaspaycheckcalculator.github.io/`.
 
 If a custom domain is added later, update `SITE_URL` in the workflow and `src/data/site.ts`, add `public/CNAME`, and update canonical/sitemap URLs before the first deploy on the new domain.
 

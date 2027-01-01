@@ -29,7 +29,7 @@ const COPY: Record<Locale, { placeholder: string; button: string; empty: string;
     empty: 'Try “FICA”, “bonus”, “California”, “401k” or “overtime”.',
     noResults: 'No matching pages found. Try a state name, a pay topic or a tax acronym.',
     results: (n) => `${n} result${n === 1 ? '' : 's'} for`,
-    hint: 'Search across 18 state/city calculators, 8 tools, 8 guides and trust pages in English and Spanish.',
+    hint: 'Search across 30 state/city calculators, 13 tools, 15 guides and trust pages in English and Spanish.',
   },
   es: {
     placeholder: 'Busca calculadoras, herramientas y guías…',
@@ -37,7 +37,7 @@ const COPY: Record<Locale, { placeholder: string; button: string; empty: string;
     empty: 'Prueba “FICA”, “bonus”, “California”, “401k” o “horas extra”.',
     noResults: 'No se encontraron páginas. Prueba con un estado, un tema de pago o una sigla fiscal.',
     results: (n) => `${n} resultado${n === 1 ? '' : 's'} para`,
-    hint: 'Busca entre 18 calculadoras por estado/ciudad, 8 herramientas, 8 guías y páginas de confianza en inglés y español.',
+    hint: 'Busca entre 30 calculadoras por estado/ciudad, 13 herramientas, 15 guías y páginas de confianza en inglés y español.',
   },
 };
 

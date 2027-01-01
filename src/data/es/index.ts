@@ -1,6 +1,16 @@
 import { texasEs, floridaEs, nycEs, illinoisEs, ohioEs, michiganEs } from './states-1';
 import { coloradoEs, oregonEs, californiaEs, newJerseyEs, georgiaEs, arizonaEs } from './states-2';
 import { pennsylvaniaEs, northCarolinaEs, virginiaEs, washingtonEs, massachusettsEs, marylandEs } from './states-3';
+import {
+  connecticutEs,
+  utahEs,
+  iowaEs,
+  kentuckyEs,
+  louisianaEs,
+  nevadaEs,
+  tennesseeEs,
+} from './states-4';
+import { indianaEs, oklahomaEs, southCarolinaEs, alabamaEs, kansasEs } from './states-5';
 
 export const ES_CALCULATOR_PAGES = [
   texasEs,
@@ -21,6 +31,18 @@ export const ES_CALCULATOR_PAGES = [
   washingtonEs,
   massachusettsEs,
   marylandEs,
+  connecticutEs,
+  utahEs,
+  iowaEs,
+  kentuckyEs,
+  louisianaEs,
+  nevadaEs,
+  tennesseeEs,
+  indianaEs,
+  oklahomaEs,
+  southCarolinaEs,
+  alabamaEs,
+  kansasEs,
 ];
 
 export const ES_HOME_PAGE = texasEs;

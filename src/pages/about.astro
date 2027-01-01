@@ -13,18 +13,21 @@ import { SITE } from '../data/site';
 >
   <h2>What we do</h2>
   <p>
-    We build free, privacy-first paycheck calculators for 18 state and city tax systems: Texas, Florida,
+    We build free, privacy-first paycheck calculators for 30 state and city tax systems: Texas, Florida,
     New York City, Illinois, Ohio, Michigan, Colorado, Oregon, California, New Jersey, Georgia, Arizona,
-    Pennsylvania, North Carolina, Virginia, Washington, Massachusetts and Maryland. We also publish eight
-    pay planning tools and eight plain-English paycheck guides. Every calculation runs inside your browser.
-    You do not need an account, and the salary or deduction numbers you type are not sent to a server or
-    stored by us.
+    Pennsylvania, North Carolina, Virginia, Washington, Massachusetts, Maryland, Connecticut, Utah, Iowa,
+    Kentucky, Louisiana, Nevada, Tennessee, Indiana, Oklahoma, South Carolina, Alabama and Kansas. We also
+    publish 13 pay planning tools and 15 plain-English paycheck guides, with a full Spanish edition. Every
+    calculation runs inside your browser. You do not need an account, and the salary or deduction numbers you
+    type are not sent to a server or stored by us.
   </p>
   <p>
     Our goal is simple: give you a clear, fast estimate of what a salary or hourly wage actually pays after
     federal, state and local taxes — and explain the parts that surprise people, such as New York City's
     resident tax, Ohio city taxes, California's uncapped SDI, New Jersey's worker leave contributions,
-    Washington's PFML and WA Cares premiums, Maryland's new FAMLI deduction and Colorado's 2027 rate change.
+    Washington's PFML and WA Cares premiums, Maryland's FAMLI deduction, Connecticut's Paid Leave
+    contribution, Indiana's county income tax, local occupational taxes in Kentucky and Alabama, and
+    Colorado's 2027 rate change.
   </p>
 
   <h2 id="methodology">How our paycheck estimates work</h2>
@@ -63,9 +66,9 @@ import { SITE } from '../data/site';
   <p>
     State paid-leave, disability and family-leave deductions — New York Paid Family Leave and disability,
     Colorado FAMLI, Paid Leave Oregon and the transit tax, California SDI, New Jersey TDI/FLI/UI/WF,
-    Washington PFML and WA Cares, Massachusetts PFML and Maryland FAMLI — are post-tax payroll deductions
-    and do not reduce federal or state income tax. Local taxes may be estimated on gross wages or after
-    state deductions where noted on the state page.
+    Washington PFML and WA Cares, Massachusetts PFML, Maryland FAMLI and Connecticut Paid Leave — are
+    post-tax payroll deductions and do not reduce federal or state income tax. Local taxes may be estimated
+    on gross wages or after state deductions where noted on the state page.
   </p>
 
   <h3>4. State and local taxes</h3>
@@ -87,6 +90,17 @@ import { SITE } from '../data/site';
     <li><strong>Washington:</strong> no state income tax on wages. Includes the 2027 employee PFML share of 0.8484% on wages up to $192,300 and the 0.58% WA Cares premium on all wages. Employees with an approved WA Cares exemption would not pay the 0.58% line.</li>
     <li><strong>Massachusetts:</strong> 5% flat rate after the personal exemption ($4,400 single, $6,800 head of household, $8,800 joint), a 4% surtax above the 2027 draft threshold of $1,143,700, and 0.46% employee PFML on wages up to $192,300.</li>
     <li><strong>Maryland:</strong> ten state brackets from 2% to 6.5% after the $3,500 single / $7,000 joint or head-of-household standard deduction and $3,200 per personal exemption, plus an editable county income tax rate (default 3.0%; range 2.25%–3.3%) and 0.45% employee FAMLI on wages up to $192,300 starting January 1, 2027.</li>
+    <li><strong>Connecticut:</strong> 2027 TPG-211 withholding with 2%–6.99% brackets, a phase-out personal exemption, 2% phase-out add-back, high-income recapture, personal tax credit and 0.5% employee CT Paid Leave on wages up to $192,300.</li>
+    <li><strong>Utah:</strong> 4.45% flat rate minus a phase-out withholding allowance ($485 single / $970 married, reduced by 1.3% of wages above $9,348 / $18,696).</li>
+    <li><strong>Iowa:</strong> 3.8% flat rate after the 2027 withholding deduction of $13,400 single, $20,125 head of household or $26,800 married filing jointly with a nonworking spouse.</li>
+    <li><strong>Kentucky:</strong> 3.5% flat rate after the $3,470 standard deduction, plus an editable local occupational license tax rate for places such as Louisville and Lexington.</li>
+    <li><strong>Louisiana:</strong> flat 3% income tax with 3.09% payroll withholding after the 2027 Form L-4 standard deduction ($13,313 single / $26,626 joint, head of household or surviving spouse).</li>
+    <li><strong>Nevada and Tennessee:</strong> no state income tax on wages, no local wage income tax and no employee-paid state leave deduction; federal rules and FICA only.</li>
+    <li><strong>Indiana:</strong> 2.9% state rate for 2027 after $1,000 per personal exemption, plus an editable county income tax rate (0.5%–3%) on the same taxable wages.</li>
+    <li><strong>Oklahoma:</strong> 0%, 2.5%, 3.5% and 4.5% brackets after the $6,350 single / $9,350 head-of-household / $12,700 joint standard deduction and $1,000 per personal exemption.</li>
+    <li><strong>South Carolina:</strong> 2027 withholding formula with 1.99% up to $19,000 and 5.21% above minus $611.80, a SCIAD of 10% of wages up to $3,750 and $2,250 per allowance.</li>
+    <li><strong>Alabama:</strong> 2%, 4% and 5% brackets after the federal income tax withheld, a sliding standard deduction and a $1,500 single / $3,000 married or head-of-household personal exemption, plus an editable local occupational tax rate.</li>
+    <li><strong>Kansas:</strong> 5.2% and 5.58% brackets after the standard deduction ($3,605 single / $4,120 MFS / $6,180 HOH / $8,240 joint) and personal exemption ($9,160, or $18,320 joint, plus $2,320 extra for head of household).</li>
   </ul>
   <p>
     Where official 2027 guidance has not been finalized (for example, the Massachusetts high-income surtax

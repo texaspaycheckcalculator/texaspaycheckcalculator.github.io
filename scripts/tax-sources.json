@@ -268,7 +268,70 @@
       ],
       "sha256": "4a6783734a6b528b5c19faca93119026081a93d194cca9426b22413c5054278d",
       "baselineAt": "2027-01-01T08:43:50.996Z"
+    },
+    {
+      "id": "ct-tpg-211-2027",
+      "label": "Connecticut DRS: TPG-211 2027 Withholding Calculation Rules",
+      "url": "https://portal.ct.gov/-/media/drs/forms/2026/wth/tpg-211_1226.pdf?rev=28ebdb064a7f45cbaa497a29be68d4ae",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "42fc0049676169c091d80550677e61d0843e4f43dbaaaed74aaa56388cff63ef",
+      "baselineAt": "2027-01-01T12:49:39.243Z"
+    },
+    {
+      "id": "ky-2027-withholding-formula",
+      "label": "Kentucky Department of Revenue: 2027 Withholding Tax Formula",
+      "url": "https://revenue.ky.gov/Forms/2027%20Withholding%20Comp%20Formula%2042A003%20TCF.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "4249b06c7e0be7ca462a2eb44fc32d49d0231883b6cf03fdf75b19c1cde9ab2e",
+      "baselineAt": "2027-01-01T12:49:43.583Z"
+    },
+    {
+      "id": "la-2027-withholding-tables",
+      "label": "Louisiana Department of Revenue: 2027 Withholding Tables",
+      "url": "https://dam.ldr.la.gov/lawspolicies/2027%20Withholding%20Tables.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "9b42e868c61a50c5952812cebd24f893263b93d6ea1d942455a1c1ab3025c60a",
+      "baselineAt": "2027-01-01T12:49:46.840Z"
+    },
+    {
+      "id": "in-dn01-2027",
+      "label": "Indiana Department of Revenue: Departmental Notice #1 (2027)",
+      "url": "https://www.in.gov/dor/files/dn01.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "61adee185e1f66a62d49684f3c51e1c9b1b3040ddc36da6958e2010685d327d4",
+      "baselineAt": "2027-01-01T12:49:49.698Z"
+    },
+    {
+      "id": "ok-withholding-2027",
+      "label": "Oklahoma Tax Commission: 2027 Income Tax Withholding Tables",
+      "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/publications/businesses/withholding-tables/WHTables-2027.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "7920d89c026d15781ef7c02de2a4ed9a27475d8f0c109d1c40324866d318ffa3",
+      "baselineAt": "2027-01-01T12:49:51.183Z"
+    },
+    {
+      "id": "sc-wh1603f-2027",
+      "label": "South Carolina DOR: 2027 Withholding Tax Formula (WH-1603F)",
+      "url": "https://dor.sc.gov/sites/dor/files/forms/WH1603F_2027.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "8b70cfc22d25d144924b0ba5c86f764d516938d931dc0b9386756a15a612786f",
+      "baselineAt": "2027-01-01T12:49:52.757Z"
+    },
+    {
+      "id": "al-whbooklet-2026",
+      "label": "Alabama DOR: Withholding Tax Tables booklet (current for 2027)",
+      "url": "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf",
+      "type": "pdf",
+      "keywords": [],
+      "sha256": "11aa9a42eb1ba920918bcb7ed9356d6b2aad5b446079ac14c170b46c7313f628",
+      "baselineAt": "2027-01-01T12:49:54.052Z"
     }
   ],
-  "lastBaselineUpdate": "2027-01-01T08:43:52.536Z"
+  "lastBaselineUpdate": "2027-01-01T12:50:04.717Z"
 }

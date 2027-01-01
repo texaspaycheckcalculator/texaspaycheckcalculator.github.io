@@ -86,6 +86,18 @@ export const STATE_OPTIONS: StateOption[] = [
   { value: 'WA', label: 'Washington', short: 'WA', tab: false },
   { value: 'MA', label: 'Massachusetts', short: 'MA', tab: false },
   { value: 'MD', label: 'Maryland', short: 'MD', tab: false },
+  { value: 'CT', label: 'Connecticut', short: 'CT', tab: false },
+  { value: 'UT', label: 'Utah', short: 'UT', tab: false },
+  { value: 'IA', label: 'Iowa', short: 'IA', tab: false },
+  { value: 'KY', label: 'Kentucky', short: 'KY', tab: false },
+  { value: 'LA', label: 'Louisiana', short: 'LA', tab: false },
+  { value: 'NV', label: 'Nevada', short: 'NV', tab: false },
+  { value: 'TN', label: 'Tennessee', short: 'TN', tab: false },
+  { value: 'IN', label: 'Indiana', short: 'IN', tab: false },
+  { value: 'OK', label: 'Oklahoma', short: 'OK', tab: false },
+  { value: 'SC', label: 'South Carolina', short: 'SC', tab: false },
+  { value: 'AL', label: 'Alabama', short: 'AL', tab: false },
+  { value: 'KS', label: 'Kansas', short: 'KS', tab: false },
   { value: 'OTHER', label: 'Other state (federal only)', short: 'US', tab: false },
 ];
 
@@ -108,10 +120,22 @@ export const STATE_NAMES: Record<StateKey, string> = {
   WA: 'Washington',
   MA: 'Massachusetts',
   MD: 'Maryland',
+  CT: 'Connecticut',
+  UT: 'Utah',
+  IA: 'Iowa',
+  KY: 'Kentucky',
+  LA: 'Louisiana',
+  NV: 'Nevada',
+  TN: 'Tennessee',
+  IN: 'Indiana',
+  OK: 'Oklahoma',
+  SC: 'South Carolina',
+  AL: 'Alabama',
+  KS: 'Kansas',
   OTHER: 'your state',
 };
 
-export const NO_STATE_TAX_STATES: StateKey[] = ['TX', 'FL', 'WA', 'OTHER'];
+export const NO_STATE_TAX_STATES: StateKey[] = ['TX', 'FL', 'NV', 'TN', 'WA', 'OTHER'];
 
 /* ------------------------------------------------------------------ */
 /* Federal 2027 (IRS Publication 15-T, 2027)                           */
@@ -584,6 +608,195 @@ export const MARYLAND = {
 } as const;
 
 /* ------------------------------------------------------------------ */
+/* 2027 state parameters: CT, UT, IA, KY, LA, NV, TN, IN, OK, SC, AL, KS */
+/* ------------------------------------------------------------------ */
+
+const CT_F = buildBrackets([
+  [0, 10000, 0.02],
+  [10000, 50000, 0.045],
+  [50000, 100000, 0.055],
+  [100000, 200000, 0.06],
+  [200000, 250000, 0.065],
+  [250000, 500000, 0.069],
+  [500000, Infinity, 0.0699],
+]);
+
+const CT_B = buildBrackets([
+  [0, 16000, 0.02],
+  [16000, 80000, 0.045],
+  [80000, 160000, 0.055],
+  [160000, 320000, 0.06],
+  [320000, 400000, 0.065],
+  [400000, 800000, 0.069],
+  [800000, Infinity, 0.0699],
+]);
+
+const CT_C = buildBrackets([
+  [0, 20000, 0.02],
+  [20000, 100000, 0.045],
+  [100000, 200000, 0.055],
+  [200000, 400000, 0.06],
+  [400000, 500000, 0.065],
+  [500000, 1000000, 0.069],
+  [1000000, Infinity, 0.0699],
+]);
+
+/**
+ * Connecticut personal tax credit (TPG-211 Table E) — first salary threshold
+ * that is equal to or greater than the annualized salary sets the credit.
+ * Order matches CT_WITHHOLDING_CODES: single = code F, mfs = code A,
+ * hoh = code B, mfj = code C (married spouse without earned income).
+ */
+const CT_CREDIT_PERCENTS = [
+  0, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1,
+] as const;
+
+const CT_CREDIT_THRESHOLDS: Record<FilingStatus, number[]> = {
+  mfs: [
+    12000, 15000, 15500, 16000, 16500, 17000, 17500, 18000, 18500, 20000, 20500, 21000, 21500, 25000,
+    25500, 26000, 26500, 27000, 48000, 48500, 49000, 49500, 50000, 50500, 51000, 51500, 52000, 52500,
+  ],
+  hoh: [
+    19000, 24000, 24500, 25000, 25500, 26000, 26500, 27000, 27500, 34000, 34500, 35000, 35500, 44000,
+    44500, 45000, 45500, 46000, 74000, 74500, 75000, 75500, 76000, 76500, 77000, 77500, 78000, 78500,
+  ],
+  mfj: [
+    24000, 30000, 30500, 31000, 31500, 32000, 32500, 33000, 33500, 40000, 40500, 41000, 41500, 50000,
+    50500, 51000, 51500, 52000, 96000, 96500, 97000, 97500, 98000, 98500, 99000, 99500, 100000, 100500,
+  ],
+  single: [
+    15000, 18800, 19300, 19800, 20300, 20800, 21300, 21800, 22300, 25000, 25500, 26000, 26500, 31300,
+    31800, 32300, 32800, 33300, 60000, 60500, 61000, 61500, 62000, 62500, 63000, 63500, 64000, 64500,
+  ],
+};
+
+export const CONNECTICUT = {
+  exemptionMax: { single: 15000, mfs: 12000, hoh: 19000, mfj: 24000 } as Record<FilingStatus, number>,
+  exemptionPhaseStart: { single: 30000, mfs: 24000, hoh: 38000, mfj: 48000 } as Record<FilingStatus, number>,
+  brackets: { single: CT_F, mfs: CT_F, hoh: CT_B, mfj: CT_C } as Record<FilingStatus, TaxBracket[]>,
+  /** 2% tax rate phase-out add-back (TPG-211 Table C). */
+  phaseOut: {
+    single: { start: 56500, step: 5000, increment: 25, max: 250 },
+    mfs: { start: 50250, step: 2500, increment: 25, max: 250 },
+    hoh: { start: 78500, step: 4000, increment: 40, max: 400 },
+    mfj: { start: 100500, step: 5000, increment: 50, max: 500 },
+  } as Record<FilingStatus, { start: number; step: number; increment: number; max: number }>,
+  creditPercents: CT_CREDIT_PERCENTS,
+  creditThresholds: CT_CREDIT_THRESHOLDS,
+  paidLeaveRate: 0.005,
+  paidLeaveWageBase: 192300,
+} as const;
+
+export const UTAH = {
+  rate: 0.0445,
+  baseAllowance: { single: 485, mfs: 485, hoh: 485, mfj: 970 } as Record<FilingStatus, number>,
+  phaseStart: { single: 9348, mfs: 9348, hoh: 9348, mfj: 18696 } as Record<FilingStatus, number>,
+  phaseRate: 0.013,
+} as const;
+
+export const IOWA = {
+  rate: 0.038,
+  withholdingDeduction: { single: 13400, mfs: 13400, hoh: 20125, mfj: 26800 } as Record<FilingStatus, number>,
+} as const;
+
+export const KENTUCKY = {
+  rate: 0.035,
+  standardDeduction: 3470,
+} as const;
+
+export const LOUISIANA = {
+  withholdingRate: 0.0309,
+  standardDeduction: { single: 13313, mfs: 13313, hoh: 26626, mfj: 26626 } as Record<FilingStatus, number>,
+} as const;
+
+export const INDIANA = {
+  rate: 0.029,
+  personalExemption: 1000,
+  exemptionCount: { single: 1, mfs: 1, hoh: 1, mfj: 2 } as Record<FilingStatus, number>,
+} as const;
+
+const OK_SINGLE = buildBrackets([
+  [0, 3750, 0],
+  [3750, 4900, 0.025],
+  [4900, 7200, 0.035],
+  [7200, Infinity, 0.045],
+]);
+
+const OK_JOINT = buildBrackets([
+  [0, 7500, 0],
+  [7500, 9800, 0.025],
+  [9800, 14400, 0.035],
+  [14400, Infinity, 0.045],
+]);
+
+export const OKLAHOMA = {
+  standardDeduction: { single: 6350, mfs: 6350, hoh: 9350, mfj: 12700 } as Record<FilingStatus, number>,
+  personalExemption: 1000,
+  exemptionCount: { single: 1, mfs: 1, hoh: 1, mfj: 2 } as Record<FilingStatus, number>,
+  brackets: { single: OK_SINGLE, mfs: OK_SINGLE, hoh: OK_JOINT, mfj: OK_JOINT } as Record<
+    FilingStatus,
+    TaxBracket[]
+  >,
+} as const;
+
+/**
+ * South Carolina 2027 withholding formula (WH-1603F, Rev. 10/28/26).
+ * The return-level SCIAD differs; this mirrors the paycheck withholding formula.
+ */
+export const SOUTH_CAROLINA = {
+  lowRate: 0.0199,
+  highRate: 0.0521,
+  bracketThreshold: 19000,
+  highRateOffset: 611.8,
+  allowance: 2250,
+  sciadRate: 0.1,
+  sciadMax: 3750,
+  /** Assumed SC W-4 allowances: 1 single/MFS/HOH, 2 married filing jointly. */
+  defaultAllowances: { single: 1, mfs: 1, hoh: 1, mfj: 2 } as Record<FilingStatus, number>,
+} as const;
+
+const AL_SINGLE = buildBrackets([
+  [0, 500, 0.02],
+  [500, 3000, 0.04],
+  [3000, Infinity, 0.05],
+]);
+
+const AL_MFJ = buildBrackets([
+  [0, 1000, 0.02],
+  [1000, 6000, 0.04],
+  [6000, Infinity, 0.05],
+]);
+
+export const ALABAMA = {
+  brackets: { single: AL_SINGLE, mfs: AL_SINGLE, hoh: AL_SINGLE, mfj: AL_MFJ } as Record<
+    FilingStatus,
+    TaxBracket[]
+  >,
+  standardDeductionMax: { single: 3000, mfs: 4250, hoh: 5200, mfj: 8500 } as Record<FilingStatus, number>,
+  standardDeductionFloor: { single: 2500, mfs: 2500, hoh: 2500, mfj: 5000 } as Record<FilingStatus, number>,
+  personalExemption: { single: 1500, mfs: 1500, hoh: 3000, mfj: 3000 } as Record<FilingStatus, number>,
+} as const;
+
+const KS_SINGLE = buildBrackets([
+  [0, 23000, 0.052],
+  [23000, Infinity, 0.0558],
+]);
+
+const KS_MFJ = buildBrackets([
+  [0, 46000, 0.052],
+  [46000, Infinity, 0.0558],
+]);
+
+export const KANSAS = {
+  standardDeduction: { single: 3605, mfs: 4120, hoh: 6180, mfj: 8240 } as Record<FilingStatus, number>,
+  personalExemption: { single: 9160, mfs: 9160, hoh: 11480, mfj: 18320 } as Record<FilingStatus, number>,
+  brackets: { single: KS_SINGLE, mfs: KS_SINGLE, hoh: KS_SINGLE, mfj: KS_MFJ } as Record<
+    FilingStatus,
+    TaxBracket[]
+  >,
+} as const;
+
+/* ------------------------------------------------------------------ */
 /* Public metadata used by UI copy                                     */
 /* ------------------------------------------------------------------ */
 
@@ -609,6 +822,18 @@ export const STATE_TAX_SUMMARY: Record<
   WA: { name: 'Washington', taxLine: 'No income tax · PFML + WA Cares', hasStateIncomeTax: false },
   MA: { name: 'Massachusetts', taxLine: '5% flat + PFML (4% surtax >$1.14M)', hasStateIncomeTax: true },
   MD: { name: 'Maryland', taxLine: '2%–6.5% + county tax + FAMLI', hasStateIncomeTax: true },
+  CT: { name: 'Connecticut', taxLine: '2%–6.99% + 0.5% paid leave', hasStateIncomeTax: true },
+  UT: { name: 'Utah', taxLine: '4.45% flat minus withholding allowance', hasStateIncomeTax: true },
+  IA: { name: 'Iowa', taxLine: '3.8% flat state income tax', hasStateIncomeTax: true },
+  KY: { name: 'Kentucky', taxLine: '3.5% flat state income tax', hasStateIncomeTax: true },
+  LA: { name: 'Louisiana', taxLine: '3% income tax (3.09% withholding)', hasStateIncomeTax: true },
+  NV: { name: 'Nevada', taxLine: 'No state income tax', hasStateIncomeTax: false },
+  TN: { name: 'Tennessee', taxLine: 'No state income tax on wages', hasStateIncomeTax: false },
+  IN: { name: 'Indiana', taxLine: '2.9% flat + county income tax', hasStateIncomeTax: true },
+  OK: { name: 'Oklahoma', taxLine: '0%–4.5% brackets', hasStateIncomeTax: true },
+  SC: { name: 'South Carolina', taxLine: '1.99%–5.21% withholding + SCIAD', hasStateIncomeTax: true },
+  AL: { name: 'Alabama', taxLine: '2%–5% + federal tax deduction', hasStateIncomeTax: true },
+  KS: { name: 'Kansas', taxLine: '5.2%–5.58% brackets', hasStateIncomeTax: true },
   OTHER: { name: 'Other state', taxLine: 'Federal only — state tax not included', hasStateIncomeTax: false },
 };
 

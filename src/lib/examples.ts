@@ -64,6 +64,7 @@ export function buildStateComparisonTable(): string {
   const states: StateKey[] = [
     'TX', 'FL', 'NYC', 'IL', 'OH', 'MI', 'CO', 'OR',
     'CA', 'NJ', 'GA', 'AZ', 'PA', 'NC', 'VA', 'WA', 'MA', 'MD',
+    'CT', 'UT', 'IA', 'KY', 'LA', 'NV', 'TN', 'IN', 'OK', 'SC', 'AL', 'KS',
   ];
   const rows = states
     .map((state) => {
@@ -83,7 +84,7 @@ export function buildStateComparisonTable(): string {
   return `<div class="table-wrap"><table class="example-table">
 <thead><tr><th scope="col">State</th><th scope="col">State, local &amp; leave</th><th scope="col">Total taxes</th><th scope="col">Take-home per year</th><th scope="col">Every 2 weeks</th></tr></thead>
 <tbody>${rows}</tbody>
-</table></div><p class="note">$60,000 salary, single filer, paid every two weeks, no pre-tax deductions. New York City includes NYC resident tax, NY Paid Family Leave and disability. Colorado includes FAMLI; Washington includes PFML and WA Cares; Massachusetts includes PFML; Maryland includes FAMLI and a default 3.0% county rate; New Jersey includes TDI, FLI, UI and WF/SWF. Oregon includes Paid Leave Oregon and the Statewide Transit Tax. California includes SDI. Pennsylvania includes a default 1% local EIT. Ohio and Michigan examples exclude city and school district taxes. Rounding may vary by a few cents.</p>`;
+</table></div><p class="note">$60,000 salary, single filer, paid every two weeks, no pre-tax deductions. New York City includes NYC resident tax, NY Paid Family Leave and disability. Colorado includes FAMLI; Washington includes PFML and WA Cares; Massachusetts includes PFML; Maryland includes FAMLI and a default 3.0% county rate; Connecticut includes 0.5% Paid Leave; New Jersey includes TDI, FLI, UI and WF/SWF. Oregon includes Paid Leave Oregon and the Statewide Transit Tax. California includes SDI. Pennsylvania includes a default 1% local EIT. Indiana, Kentucky and Alabama use no county, city or occupational tax unless entered; South Carolina uses its 2027 withholding formula. Ohio and Michigan examples exclude city and school district taxes. Rounding may vary by a few cents.</p>`;
 }
 
 /** Compact example used inside prose, e.g. "$60,000 salary" figures. */

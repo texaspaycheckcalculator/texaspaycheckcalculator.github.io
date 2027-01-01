@@ -103,5 +103,8 @@ export function normalizeInput(raw: Record<string, unknown>, fallback: Calculato
     oregonArea: pick<OregonArea>(raw.oregonArea, OR_VALUES, fallback.oregonArea),
     paLocalRate: num(raw.paLocalRate, fallback.paLocalRate, 0, 20),
     mdCountyRate: num(raw.mdCountyRate, fallback.mdCountyRate, 0, 20),
+    indianaCountyRate: num(raw.indianaCountyRate, fallback.indianaCountyRate, 0, 3),
+    kentuckyLocalRate: num(raw.kentuckyLocalRate, fallback.kentuckyLocalRate, 0, 6),
+    alabamaLocalRate: num(raw.alabamaLocalRate, fallback.alabamaLocalRate, 0, 6),
   };
 }
